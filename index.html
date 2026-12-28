@@ -26,10 +26,16 @@
 </header>
 <button type="button" id="reset">처음 화면</button>
 <script>
-  document.getElementById('reset').addEventListener('click',()=>{
-    const m=document.getElementById('mv');
-    m.cameraTarget='0m 0.55m 0m'; m.cameraOrbit='35deg 65deg 3.4m'; m.fieldOfView='30deg';
-  });
+  const m=document.getElementById('mv');
+  // 세로 화면(휴대폰)에서는 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='0m 0.55m 0m';
+    m.cameraOrbit='35deg 65deg '+(a<1?Math.min(6.5,Math.max(3.4,2.5/a)):3.4).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal();},{once:true});
+  document.getElementById('reset').addEventListener('click',home);
 </script>
 </body>
 </html>
