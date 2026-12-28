@@ -6,6 +6,14 @@
 3D models of the tabernacle furnishings, built from biblical dimensions. The first is the Table of Showbread (Ex 25:23-30).
 The models are dimensioned references for previz and StoryMap embeds.
 
+## 3D 보기 / Interactive viewer
+
+마우스나 손가락으로 돌리고 확대해서 볼 수 있습니다 / Orbit, zoom and pan in the browser:
+https://ohguitar58.github.io/tabernacle-3d/
+
+뷰어 모델(`showbread-table.glb`)은 웹용으로 단순화했고, 휘장·모래 바닥·렌더 조명은 뺐습니다.
+The viewer model is simplified for the web (no curtain, ground or render lighting).
+
 ## Files / 파일
 
 | File | 설명 / Description |
