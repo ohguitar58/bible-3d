@@ -31,7 +31,7 @@
   const home=()=>{
     const a=innerWidth/innerHeight;
     m.cameraTarget='0m 0.55m 0m';
-    m.cameraOrbit='35deg 65deg '+(a<1?Math.min(6.5,Math.max(3.4,2.5/a)):3.4).toFixed(2)+'m';
+    m.cameraOrbit='35deg 65deg '+(a<1?Math.min(6.5,Math.max(3.4,1.95/a)):3.4).toFixed(2)+'m';
     m.fieldOfView='30deg';
   };
   home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal();},{once:true});
