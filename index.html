@@ -7,35 +7,91 @@
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
   html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
   header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
-  h1{margin:0;font-size:18px} p{margin:4px 0 0;font-size:13px;opacity:.85}
-  button{position:fixed;right:12px;bottom:12px;padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="showbread-table.glb?v=2" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개"
+<model-viewer id="mv" src="showbread-table.glb?v=3" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개, 옆에 키 170cm 사람"
   camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="35deg 65deg 3.4m" camera-target="0m 0.55m 0m" field-of-view="30deg"
-  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 7m" min-field-of-view="15deg" max-field-of-view="40deg"
+  camera-orbit="35deg 68deg 4.6m" camera-target="0m 0.75m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 8m" min-field-of-view="15deg" max-field-of-view="40deg"
   environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-gold" data-position="0 0.769 0.08" data-normal="0 1 0" data-visibility-attribute="visible" data-card="gold" aria-label="순금으로 싼 상 · Pure gold overlay">1</button>
+  <button class="dot" slot="hotspot-mold" data-position="-0.27 0.735 0.292" data-normal="0 0 1" data-visibility-attribute="visible" data-card="mold" aria-label="금테와 턱 · Gold molding and rim">2</button>
+  <button class="dot" slot="hotspot-ring" data-position="0.489 0.576 0.338" data-normal="0 0 1" data-visibility-attribute="visible" data-card="ring" aria-label="금 고리 넷 · Four gold rings">3</button>
+  <button class="dot" slot="hotspot-pole" data-position="-0.76 0.60 0.315" data-normal="0 0.5 0.87" data-visibility-attribute="visible" data-card="pole" aria-label="채 두 개 · Two carrying poles">4</button>
+  <button class="dot" slot="hotspot-bread" data-position="-0.25 0.918 0" data-normal="0 1 0" data-visibility-attribute="visible" data-card="bread" aria-label="진설병 열두 개 · Twelve loaves">5</button>
+  <div class="end" slot="hotspot-len-a" data-position="-0.525 0 0.46"></div><div class="end" slot="hotspot-len-b" data-position="0.525 0 0.46"></div>
+  <div class="tag" id="tag-len" slot="hotspot-len-m" data-position="0.0000 0.0000 0.4600">길이 Length · 2규빗 cubits<br>105 cm · 41.3 in</div>
+  <div class="end" slot="hotspot-wid-a" data-position="0.70 0 -0.262"></div><div class="end" slot="hotspot-wid-b" data-position="0.70 0 0.262"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.7000 0.0000 0.0000">너비 Width · 1규빗 cubit<br>52.5 cm · 20.7 in</div>
+  <div class="end" slot="hotspot-hei-a" data-position="0.60 0 0.42"></div><div class="end" slot="hotspot-hei-b" data-position="0.60 0.7875 0.42"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.6000 0.3937 0.4200">높이 Height · 1.5규빗 cubits<br>78.8 cm · 31 in</div>
+  <div class="tag man" slot="hotspot-man" data-position="-1.48 1.80 0">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
 </model-viewer>
 <header>
   <h1>진설병 상 (출 25:23-30) · Table of Showbread</h1>
-  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 오른쪽 버튼 끌기/두 손가락으로 이동</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
 </header>
-<button type="button" id="reset">처음 화면</button>
+<div class="note">1규빗 ≈ 52.5 cm (긴 규빗 기준, 추정)<br>1 cubit ≈ 52.5 cm (long cubit, estimate)</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="gold" hidden><h2>순금으로 싼 상 · Pure gold overlay</h2><p>조각목(아카시아 나무)으로 만들고 순금으로 쌌습니다. (출 25:23-24)</p><p class="en">A table of acacia wood, overlaid with pure gold. (Ex 25:23-24)</p></div>
+<div class="c" data-for="mold" hidden><h2>금테와 턱 · Gold molding and rim</h2><p>둘레에 금테를 두르고, 손바닥 너비(약 7.5 cm · 3 in)의 턱을 만든 뒤 그 턱에도 금테를 둘렀습니다. (출 25:24-25)</p><p class="en">A gold molding around it, and a rim a handbreadth wide (about 7.5 cm · 3 in) with its own gold molding. (Ex 25:24-25)</p></div>
+<div class="c" data-for="ring" hidden><h2>금 고리 넷 · Four gold rings</h2><p>네 발 위 네 모퉁이, 턱 가까이에 달아 채를 꿰게 했습니다. (출 25:26-27)</p><p class="en">Four rings at the four corners by the legs, close to the rim, to hold the poles. (Ex 25:26-27)</p></div>
+<div class="c" data-for="pole" hidden><h2>채 두 개 · Two carrying poles</h2><p>조각목으로 만들어 금으로 쌌고, 이 채로 상을 멥니다. (출 25:28)</p><p class="en">Acacia poles overlaid with gold, used to carry the table. (Ex 25:28)</p></div>
+<div class="c" data-for="bread" hidden><h2>진설병 열두 개 · Twelve loaves</h2><p>고운 가루로 구운 떡 열두 개를 두 줄로, 한 줄에 여섯씩 놓아 항상 여호와 앞에 두었습니다. (레 24:5-6, 출 25:30)</p><p class="en">Twelve loaves of fine flour in two rows (stacks) of six, set before the Lord always. (Lev 24:5-6, Ex 25:30)</p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
 <script>
-  const m=document.getElementById('mv');
-  // 세로 화면(휴대폰)에서는 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
   const home=()=>{
     const a=innerWidth/innerHeight;
-    m.cameraTarget='0m 0.55m 0m';
-    m.cameraOrbit='35deg 65deg '+(a<1?Math.min(6.5,Math.max(3.4,1.95/a)):3.4).toFixed(2)+'m';
+    m.cameraTarget='0m 0.75m 0m';
+    m.cameraOrbit='35deg 68deg '+(a<1?Math.min(7.5,Math.max(4.6,2.7/a)):4.6).toFixed(2)+'m';
     m.fieldOfView='30deg';
   };
-  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal();},{once:true});
-  document.getElementById('reset').addEventListener('click',home);
+  const draw=()=>{
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
 </script>
 </body>
 </html>
