@@ -20,6 +20,12 @@
   #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
   .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
   #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
   #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
   #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
@@ -27,7 +33,7 @@
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="showbread-table.glb?v=4" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개, 옆에 키 170cm 사람"
+<model-viewer id="mv" src="showbread-table.glb?v=5" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개, 옆에 키 170cm 사람"
   camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="35deg 70deg 5.0m" camera-target="0m 0.85m 0m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 8m" min-field-of-view="15deg" max-field-of-view="40deg"
@@ -38,11 +44,11 @@
   <button class="dot" slot="hotspot-pole" data-position="-0.76 0.60 0.315" data-normal="0 0.5 0.87" data-visibility-attribute="visible" data-card="pole" aria-label="채 두 개 · Two carrying poles">4</button>
   <button class="dot" slot="hotspot-bread" data-position="-0.25 0.918 0" data-normal="0 1 0" data-visibility-attribute="visible" data-card="bread" aria-label="진설병 열두 개 · Twelve loaves">5</button>
   <div class="end" slot="hotspot-len-a" data-position="-0.525 0 0.46"></div><div class="end" slot="hotspot-len-b" data-position="0.525 0 0.46"></div>
-  <div class="tag" id="tag-len" slot="hotspot-len-m" data-position="0.0000 0.0000 0.4600">길이 Length · 2규빗 cubits<br>105 cm · 41.3 in</div>
+  <div class="tag" id="tag-len" slot="hotspot-len-m" data-position="0.0000 0.0000 0.4600"><span class="full">길이 Length · 2규빗 cubits<br>105 cm · 41.3 in</span><span class="short">길이 105 cm</span></div>
   <div class="end" slot="hotspot-wid-a" data-position="0.70 0 -0.262"></div><div class="end" slot="hotspot-wid-b" data-position="0.70 0 0.262"></div>
-  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.7000 0.0000 0.0000">너비 Width · 1규빗 cubit<br>52.5 cm · 20.7 in</div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.7000 0.0000 0.0000"><span class="full">너비 Width · 1규빗 cubit<br>52.5 cm · 20.7 in</span><span class="short">너비 52.5 cm</span></div>
   <div class="end" slot="hotspot-hei-a" data-position="0.82 0 -0.45"></div><div class="end" slot="hotspot-hei-b" data-position="0.82 0.7875 -0.45"></div>
-  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.8200 0.3937 -0.4500">높이 Height · 1.5규빗 cubits<br>78.8 cm · 31 in</div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.8200 0.3937 -0.4500"><span class="full">높이 Height · 1.5규빗 cubits<br>78.8 cm · 31 in</span><span class="short">높이 78.8 cm</span></div>
   <div class="tag man" slot="hotspot-man" data-position="-1.48 -0.14 0">사람 Adult man<br>170 cm · 5′7″</div>
   <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
 </model-viewer>
@@ -50,6 +56,7 @@
   <h1>진설병 상 (출 25:23-30) · Table of Showbread</h1>
   <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
 </header>
+<div id="dims">길이 Length · 2규빗 cubits · 105 cm · 41.3 in<br>너비 Width · 1규빗 cubit · 52.5 cm · 20.7 in<br>높이 Height · 1.5규빗 cubits · 78.8 cm · 31 in</div>
 <div class="note">1규빗 ≈ 52.5 cm (긴 규빗 기준, 추정)<br>1 cubit ≈ 52.5 cm (long cubit, estimate)</div>
 <div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
 <div class="c" data-for="gold" hidden><h2>순금으로 싼 상 · Pure gold overlay</h2><p>조각목(아카시아 나무)으로 만들고 순금으로 쌌습니다. (출 25:23-24)</p><p class="en">A table of acacia wood, overlaid with pure gold. (Ex 25:23-24)</p></div>
@@ -66,7 +73,7 @@
   const home=()=>{
     const a=innerWidth/innerHeight;
     m.cameraTarget='0m 0.85m 0m';
-    m.cameraOrbit='35deg 70deg '+(a<1?Math.min(7.5,Math.max(5.0,2.8/a)):5.0).toFixed(2)+'m';
+    m.cameraOrbit='35deg 70deg '+(a<1?Math.min(7.5,Math.max(5.0,2.5/a)):5.0).toFixed(2)+'m';
     m.fieldOfView='30deg';
   };
   const draw=()=>{
