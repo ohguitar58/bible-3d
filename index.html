@@ -27,9 +27,9 @@
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="showbread-table.glb?v=3" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개, 옆에 키 170cm 사람"
+<model-viewer id="mv" src="showbread-table.glb?v=4" alt="진설병 상 3D 모델, 금 상 위에 떡 열두 개, 옆에 키 170cm 사람"
   camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="35deg 68deg 4.6m" camera-target="0m 0.75m 0m" field-of-view="30deg"
+  camera-orbit="35deg 70deg 5.0m" camera-target="0m 0.85m 0m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 8m" min-field-of-view="15deg" max-field-of-view="40deg"
   environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
   <button class="dot" slot="hotspot-gold" data-position="0 0.769 0.08" data-normal="0 1 0" data-visibility-attribute="visible" data-card="gold" aria-label="순금으로 싼 상 · Pure gold overlay">1</button>
@@ -41,8 +41,8 @@
   <div class="tag" id="tag-len" slot="hotspot-len-m" data-position="0.0000 0.0000 0.4600">길이 Length · 2규빗 cubits<br>105 cm · 41.3 in</div>
   <div class="end" slot="hotspot-wid-a" data-position="0.70 0 -0.262"></div><div class="end" slot="hotspot-wid-b" data-position="0.70 0 0.262"></div>
   <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.7000 0.0000 0.0000">너비 Width · 1규빗 cubit<br>52.5 cm · 20.7 in</div>
-  <div class="end" slot="hotspot-hei-a" data-position="0.60 0 0.42"></div><div class="end" slot="hotspot-hei-b" data-position="0.60 0.7875 0.42"></div>
-  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.6000 0.3937 0.4200">높이 Height · 1.5규빗 cubits<br>78.8 cm · 31 in</div>
+  <div class="end" slot="hotspot-hei-a" data-position="-0.66 0 0.40"></div><div class="end" slot="hotspot-hei-b" data-position="-0.66 0.7875 0.40"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="-0.6600 0.3937 0.4000">높이 Height · 1.5규빗 cubits<br>78.8 cm · 31 in</div>
   <div class="tag man" slot="hotspot-man" data-position="-1.48 1.80 0">사람 Adult man<br>170 cm · 5′7″</div>
   <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
 </model-viewer>
@@ -65,8 +65,8 @@
   // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
   const home=()=>{
     const a=innerWidth/innerHeight;
-    m.cameraTarget='0m 0.75m 0m';
-    m.cameraOrbit='35deg 68deg '+(a<1?Math.min(7.5,Math.max(4.6,2.7/a)):4.6).toFixed(2)+'m';
+    m.cameraTarget='0m 0.85m 0m';
+    m.cameraOrbit='35deg 70deg '+(a<1?Math.min(7.5,Math.max(5.0,2.8/a)):5.0).toFixed(2)+'m';
     m.fieldOfView='30deg';
   };
   const draw=()=>{
