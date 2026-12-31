@@ -1,15 +1,13 @@
-# tabernacle-3d
+# bible-3d
 
-성경에 기록된 치수를 바탕으로 만드는 성막 기구 3D 모델 모음입니다. 첫 번째는 진설병 상(출 25:23-30)입니다.
-모델은 프리비즈(영상 사전 시각화)와 스토리맵 삽입에 쓰는 치수 참고용입니다.
+성경과 관련된 3D 모델과 웹 뷰어 모음입니다. 첫 번째는 진설병 상(출 25:23-30)입니다.
 
-3D models of the tabernacle furnishings, built from biblical dimensions. The first is the Table of Showbread (Ex 25:23-30).
-The models are dimensioned references for previz and StoryMap embeds.
+3D models and web viewers for Bible study. The first is the Table of Showbread (Ex 25:23-30).
 
 ## 3D 보기 / Interactive viewer
 
 마우스나 손가락으로 돌리고 확대해서 볼 수 있습니다 / Orbit, zoom and pan in the browser:
-https://ohguitar58.github.io/tabernacle-3d/
+https://ohguitar58.github.io/bible-3d/showbread/
 
 뷰어 모델(`showbread-table.glb`)은 웹용으로 단순화했고, 휘장·모래 바닥·렌더 조명은 뺐습니다.
 The viewer model is simplified for the web (no curtain, ground or render lighting).
