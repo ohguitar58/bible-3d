@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temple of Artemis at Ephesus</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:46%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="artemis.glb" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-38deg 70deg 270m" camera-target="0m 8m 8m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 88deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.68" shadow-intensity="0.9"></model-viewer>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const PL='https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0137%3Abook%3D36%3Achapter%3D21',
+ PE='https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.04.0006%3Aentry%3Dephesos',
+ IS='https://isprs-annals.copernicus.org/articles/X-M-1-2023/63/2023/isprs-annals-X-M-1-2023-63-2023.pdf',
+ CH='https://chronique-archi-grecque.huma-num.fr/chronique/2012_061_4944/',
+ ER='https://penelope.uchicago.edu/encyclopaedia_romana/greece/paganism/artemis.html',
+ BM='https://www.britishmuseum.org/collection/object/G_1872-0803-19',
+ AC='https://www.biblegateway.com/passage/?search=Acts+19%3A23-41&version=';
+// position (glTF), orbit, target, hide roof
+const S=[
+ {p:'-12 1.4 61.2',o:'-25deg 72deg 75m',t:'-10m 3m 55m',src:['Princeton Encyclopedia',PE],
+  en:['Stepped platform','The column floor measured about 115 × 55 m ○, and the 4th-century floor stood 2.68 m higher than the older temple\'s ○. The number of steps is uncertain; ten is shown △.'],
+  ko:['계단식 기단','기둥이 서는 바닥은 약 115 × 55 m ○이고, 주전 4세기 신전의 바닥은 옛 신전보다 2.68 m 높았습니다 ○. 계단 수는 확실하지 않아 10단으로 그렸습니다 △.']},
+ {p:'-26 12 20',o:'0deg 8deg 250m',t:'0m 0m 0m',roof:1,src:['Ohnesorg review',CH],
+  en:['A double ring of columns','Two rows of columns surrounded the temple, with 8 across the front ◎. Pliny counts 127; modern studies give 104 to 109. This model has 106 ○, and where each one stands is our reconstruction △. The roof is lifted here.'],
+  ko:['두 겹 열주','신전을 기둥이 두 줄로 둘러쌌고 정면에는 8개가 섰습니다 ◎. 플리니우스는 127개라고 했지만 현대 연구는 104~109개로 봅니다. 이 모형은 106개이며 ○, 기둥 하나하나의 자리는 복원 추정입니다 △. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:'-19.3 4.9 57.3',o:'8deg 82deg 24m',t:'-19.3m 5m 56m',src:['British Museum drum',BM],
+  en:['Carved columns','Pliny says 36 columns were carved, one by the sculptor Scopas. Carved drums survive in the British Museum ◎. Which columns carried them, and the exact figures shown here, are our reconstruction △.'],
+  ko:['조각 기둥','플리니우스는 기둥 36개에 조각이 있었고 그중 하나는 조각가 스코파스의 작품이라고 했습니다. 조각된 기둥 토막이 대영박물관에 남아 있습니다 ◎. 어느 기둥에 있었는지와 여기 새긴 인물 모습은 추정입니다 △.']},
+ {p:'19.3 18.9 57.3',o:'18deg 88deg 26m',t:'19.3m 18.5m 56m',src:['2023 reconstruction',IS],
+  en:['Ionic capitals','The twin scrolls mark the Ionic order ◎. The columns were about 18 m high (Pliny: 60 Roman feet) and about 2 m thick at the base ○.'],
+  ko:['이오니아식 기둥머리','양쪽의 소용돌이 장식이 이오니아식입니다 ◎. 기둥 높이는 약 18 m(플리니우스: 60로마피트), 밑지름은 약 2 m였습니다 ○.']},
+ {p:'0 26 57.2',o:'0deg 86deg 70m',t:'0m 24m 55m',src:['Encyclopaedia Romana',ER],src2:['Macquarie coin studies','http://humanities.mq.edu.au/acans/ephesus/chapters/chapter09.htm'],src3:['Bingöl summary',CH.replace('2012_061_4944','2002_194_2782')],
+  en:['Three windows in the gable','Three open holes, not glazed; Roman coins show a larger one in the centre and smaller ones at the sides ○. What was inside is uncertain. Proposed uses △: an epiphany window where the image or a priestess appeared to crowds at the altar, letting light in, and taking weight off the beam below. Statues of the Amazons of Greek myth may have stood between them △. Sizes are estimated.'],
+  ko:['박공의 창 세 개','유리 없이 뚫린 구멍 세 개입니다. 로마 동전에는 가운데는 크게, 양옆은 작게 나타납니다 ○. 안에 무엇이 있었는지는 확실하지 않습니다. 추정되는 쓰임은 △ 신상이나 여사제가 제단의 군중에게 모습을 보이던 현현(顯現)의 창, 지붕 속으로 드는 빛, 아래 보의 무게 덜기입니다. 창 사이에 그리스 신화의 아마존 상이 서 있었을 수도 있습니다 △. 창의 크기는 추정입니다.']},
+ {p:'0 6.5 -25.6',o:'8deg 72deg 34m',t:'0m 6m -26.4m',roof:1,src:['Acts 19:35',AC+'NIV'],kosrc:['사도행전 19:35',AC+'KLB'],
+  en:['The image of Artemis','The town clerk spoke of her image "which fell from heaven" (Acts 19:35). This figure follows later Roman copies; its size, colours and place inside are uncertain △. The roof is lifted here.'],
+  ko:['아데미 신상','서기장은 "제우스에게서 내려온 우상"을 말합니다 (행 19:35). 이 모습은 후대 로마 복제상을 따른 것이며 크기, 색, 놓인 자리는 추정입니다 △. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:'0 3 94.5',o:'-35deg 55deg 95m',t:'0m 2m 90m',src:['Princeton Encyclopedia',PE],
+  en:['The altar','West of the temple, on its axis, the foundation of a U-shaped altar about 40 m wide was found ◎. Its walls, height and distance from the temple are reconstructed △.'],
+  ko:['제단','신전 서쪽 같은 축 위에서 폭 약 40 m의 ㄷ자 제단 기초가 발견되었습니다 ◎. 벽과 높이, 신전과의 거리는 추정입니다 △.']},
+ {p:'-5 2.3 63.6',o:'-12deg 82deg 17m',t:'-3m 1.8m 62m',src:['Acts 19:23-41',AC+'NIV'],kosrc:['사도행전 19:23-41',AC+'KLB'],
+  en:['People for scale','Each figure is 1.70 m tall: in front of the temple, on the steps, at a column base, beside the image and at the altar. In this city Demetrius the silversmith made silver shrines of Artemis (Acts 19:24).'],
+  ko:['사람 크기','서 있는 사람은 모두 170 cm입니다. 신전 앞, 계단, 기둥 밑, 신상 옆, 제단에 세웠습니다. 이 도시의 은장색 데메드리오는 은으로 아데미의 신상 모형을 만들었습니다 (행 19:24).']},
+ {p:'26 24 -50',o:'142deg 66deg 230m',t:'0m 10m -10m',src:['Wikipedia',"https://en.wikipedia.org/wiki/Temple_of_Artemis"],src2:['World History Encyclopedia','https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/'],
+  en:['Why the temple disappeared','Herostratus burned the earlier temple in 356 BC, and the temple of Paul\'s day is the rebuild. Goths plundered and burned it in the AD 260s; how badly, and how far it was repaired, is uncertain. Around AD 400 it was closed and torn down (401 is one proposed date, disputed). Its stones were reused and river silt buried the site. Today a single column, put back up from fragments, marks the place.'],
+  ko:['신전은 왜 사라졌나','주전 356년 헤로스트라투스가 이전 신전에 불을 질렀고, 바울 시대의 신전은 그 뒤에 다시 지은 것입니다. 주후 260년대에 고트족이 약탈하고 불태웠는데, 피해가 어느 정도였고 얼마나 복구했는지는 확실하지 않습니다. 주후 400년 무렵부터는 폐쇄되고 헐렸습니다(401년이라는 설이 있지만 논란이 있습니다). 돌은 다른 건축에 다시 쓰였고 터는 강의 퇴적토에 묻혔습니다. 지금은 조각들을 모아 다시 세운 기둥 하나가 그 자리를 알려 줍니다.']}
+];
+const UI={
+ en:{title:'Temple of Artemis at Ephesus',other:'한국어',reset:'Reset',specs:'Column floor  115 × 55 m\nColumn height  about 18 m\n106 columns (reconstruction)\nPerson  1.70 m',foot:'◎ confirmed by finds or records  ○ scholars\' reconstruction  △ our estimate · The temple of Paul\'s day (Acts 19), rebuilt in the 4th century BC'},
+ ko:{title:'에베소 아데미 신전',other:'EN',reset:'처음',specs:'기둥 바닥  115 × 55 m\n기둥 높이  약 18 m\n기둥 106개 (복원안)\n사람  170 cm',foot:'◎ 유물·기록으로 확인  ○ 학자 복원  △ 추정 · 바울 시대(행 19장)의 신전, 주전 4세기에 다시 지음'}
+};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+function roof(hidden){
+  if(!mv.model)return;
+  for(const m of mv.model.materials){ if(['marble_roof','roof_tile','roof_marble','roof_dark','accent'].includes(m.name)){
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
+}
+function fill(){
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  if(cur<0){card.hidden=true;return;}
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('a');
+  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
+  card.querySelectorAll('a.more').forEach(x=>x.remove());
+  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+}
+function home(){
+  const r=$('mv').clientWidth/$('mv').clientHeight;
+  mv.cameraTarget='0m 8m 12m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=r<0.9?'-22deg 68deg 360m':'-38deg 70deg 270m';
+}
+function show(i){
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  $('specs').style.visibility=innerWidth<600?'hidden':'';
+}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();$('specs').style.visibility='';}
+$('close').onclick=close;
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof);});
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
