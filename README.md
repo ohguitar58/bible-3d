@@ -25,3 +25,10 @@ The viewer model is simplified for the web (no curtain, ground or render lightin
 - 모델: 상판 약 1.05 × 0.52 m, 상판 윗면 높이 약 0.77 m (1규빗 ≈ 0.5 m 근사)
 - Model: top about 1.05 × 0.52 m, top surface about 0.77 m high (approximating 1 cubit ≈ 0.5 m)
 - 떡 12개, 6개씩 두 줄 (레 24:5-6) / Twelve loaves in two stacks of six (Lev 24:5-6)
+
+## 뷰어 QA 체크리스트 / Viewer QA checklist
+
+모든 3D 웹 뷰어는 전달하기 전에 확인합니다. / Check every 3D web viewer before delivering it.
+
+- [ ] **휴대폰 위아래 스크롤 / Vertical scrolling on a phone**: 3D 화면 위와 설명 글 위에서 손가락을 위아래로 밀면 페이지가 스크롤되어야 합니다 (한국어, 영어 모두). / Swiping up and down on the 3D view and on the text scrolls the page, in Korean and English.
+  - 구현 / How: 휴대폰에서는 `model-viewer`에 `touch-action="pan-y"`, `html`/`body`에 `overflow:hidden`을 쓰지 않습니다. / On phones use `touch-action="pan-y"` on `model-viewer` and do not set `overflow:hidden` on `html`/`body`.
