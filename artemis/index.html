@@ -22,6 +22,19 @@
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
   footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
   @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a normal scrolling page. Swipe up or down to scroll, sideways to turn the model, pinch to zoom. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:78vh;height:78svh}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:56vh;height:56svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -103,13 +116,14 @@ function home(){
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
-  $('specs').style.visibility=innerWidth<600?'hidden':'';
 }
-function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();$('specs').style.visibility='';}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
 mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof);});
+const phone=matchMedia('(max-width:600px),(max-height:500px)');
+const touch=()=>mv.setAttribute('touch-action',phone.matches?'pan-y':'none'); phone.addEventListener('change',touch); touch();
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
 </body>
