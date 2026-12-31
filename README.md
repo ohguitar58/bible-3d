@@ -30,5 +30,7 @@ The viewer model is simplified for the web (no curtain, ground or render lightin
 
 모든 3D 웹 뷰어는 전달하기 전에 확인합니다. / Check every 3D web viewer before delivering it.
 
-- [ ] **휴대폰 위아래 스크롤 / Vertical scrolling on a phone**: 3D 화면 위와 설명 글 위에서 손가락을 위아래로 밀면 페이지가 스크롤되어야 합니다 (한국어, 영어 모두). / Swiping up and down on the 3D view and on the text scrolls the page, in Korean and English.
-  - 구현 / How: 휴대폰에서는 `model-viewer`에 `touch-action="pan-y"`, `html`/`body`에 `overflow:hidden`을 쓰지 않습니다. / On phones use `touch-action="pan-y"` on `model-viewer` and do not set `overflow:hidden` on `html`/`body`.
+- [ ] **바닥에서 올려다보기 / Ground-level view**: 휴대폰에서 3D 화면을 손가락으로 위아래로 끌면 시점이 기울고, 땅 높이까지 내려가 건물을 올려다볼 수 있어야 합니다. 카메라가 땅 밑으로 가면 안 됩니다. / Dragging up and down on the 3D view tilts it, down to ground level looking up at the building. The camera never goes under the ground.
+- [ ] **휴대폰 페이지 스크롤 / Page scrolling on a phone**: 3D 화면 아래의 글에서 손가락을 위아래로 밀면 페이지가 스크롤되어야 합니다. / Swiping on the text below the 3D view scrolls the page.
+- [ ] **휴대폰 폭, 한국어와 영어 / Phone width, Korean and English**: 390 px에서 두 언어 모두 확인합니다. / Check both languages at 390 px.
+  - 구현 / How: `model-viewer`는 `touch-action="none"`, 글은 3D 화면 밖에 두고, `html`/`body`에 `overflow:hidden`을 휴대폰에서 쓰지 않습니다. / Keep `touch-action="none"` on `model-viewer`, put the text outside it, and do not set `overflow:hidden` on `html`/`body` on phones.
