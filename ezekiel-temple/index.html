@@ -48,15 +48,21 @@
   }
   #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
   @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="-90deg 40deg 700m" camera-target="0m 5m 0m" field-of-view="30deg"
+<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 900m" camera-target="0m 5m 0m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -91,16 +97,24 @@ const S=[
   ko:['3층 골방','성전 둘레에 3층 골방이 있고 층마다 30칸입니다(41:5-11) ◎. 칸을 어떻게 나누었는지는 분명하지 않아 여기 그린 배치는 추정입니다 △.']},
  {p:at(0,-249,14),o:'0deg 78deg 70m',t:tg(0,-240,8),...V('Ezekiel 43:1-5','에스겔 43:1-5','Ezekiel+43%3A1-5'),src2:['Ezekiel 44:1-2',BG('NIV','Ezekiel+44%3A1-2')],
   en:['The glory returns; the east gate is shut','Ezekiel saw the glory of the Lord come back from the east and fill the temple (43:1-5) ◎. Because the Lord had entered through it, the outer east gate was to stay shut (44:1-2) ◎.'],
-  ko:['돌아온 영광과 닫힌 동문','에스겔은 여호와의 영광이 동쪽에서 돌아와 성전에 가득한 것을 보았습니다(43:1-5) ◎. 여호와께서 그 문으로 들어오셨으므로 바깥 동문은 닫아 두라고 했습니다(44:1-2) ◎.']}
+  ko:['돌아온 영광과 닫힌 동문','에스겔은 여호와의 영광이 동쪽에서 돌아와 성전에 가득한 것을 보았습니다(43:1-5) ◎. 여호와께서 그 문으로 들어오셨으므로 바깥 동문은 닫아 두라고 했습니다(44:1-2) ◎.']},
+ {fate:1,p:'0 0 0',o:"-65deg 57deg 900m",t:'0m 0m 0m',src:["Ezekiel 40:1-4","https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+40%3A1-4"],kosrc:["에스겔 40:1-4","https://www.biblegateway.com/passage/?version=KLB&search=Ezekiel+40%3A1-4"],src2:["Ezekiel 43:10-11","https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+43%3A10-11"],src3:["Exodus 25:40","https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A40"],src4:["1 Chronicles 28:11-19","https://www.biblegateway.com/passage/?version=NIV&search=1+Chronicles+28%3A11-19"],
+  en:["What happened to this temple","It was never built. The text says God showed Ezekiel this temple in a vision on a very high mountain (40:1-4) and told him to describe it to Israel, so that they would be ashamed of their sins and follow its design (43:10-11). Moses was also shown a pattern for the tabernacle (Ex 25:40), and David said the plans for Solomon's temple came from the Lord's hand (1 Chr 28:11-19) ◎. Readers differ on whether it is a plan still to be built or a picture of restoration ○."],
+  ko:["이 성전은 어떻게 되었나","실제로 지어진 적이 없습니다. 본문에 따르면 하나님이 에스겔을 매우 높은 산으로 데려가 환상으로 이 성전을 보여 주셨고(40:1-4), 이스라엘에게 알려 그들이 죄를 부끄러워하고 그 설계를 따르게 하라고 하셨습니다(43:10-11). 모세도 성막의 양식을 보았고(출 25:40), 다윗은 솔로몬 성전의 설계를 여호와의 손으로 알게 되었다고 말했습니다(대상 28:11-19) ◎. 앞으로 지어질 설계도인지, 회복을 그린 상징인지는 해석이 갈립니다 ○."]}
 ];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 북문으로 들어가 남문으로<br><b style=\"color:#55a0ff\">▶</b> 남문으로 들어가 북문으로<br><a href=\"https://www.biblegateway.com/passage/?version=KLB&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">겔 46:9</a> ◎ · 길 모양 △", "en": "<b style=\"color:#ff5348\">▶</b> In north, out south<br><b style=\"color:#55a0ff\">▶</b> In south, out north<br><a href=\"https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">Ezek 46:9</a> ◎ · path △"};
 const UI={
- en:{title:"Ezekiel's Temple",sub:'Never built: a temple seen in a vision',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'This temple was never built.\nEzekiel saw it in a vision (Ezek 40-42).\nOuter square  500 × 500 cubits (262 m)\n1 long cubit  52.5 cm\nPerson  1.70 m\nStart view: north is up, east is right',foot:'A vision, never built · ◎ the text  ○ scholars\' reading  △ hard text or our estimate'},
- ko:{title:'에스겔 성전',sub:'실제로 지어진 적 없는 환상의 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'이 성전은 실제로 지어진 적이 없습니다.\n에스겔이 환상으로 본 성전입니다(겔 40-42장).\n바깥 사각형  500 × 500규빗 (262 m)\n긴 1규빗  52.5 cm\n사람  1.70 m\n처음 화면: 위가 북쪽, 오른쪽이 동쪽',foot:'지어진 적 없는 환상 · ◎ 본문  ○ 학자 해석  △ 본문 난해·추정'}
+ en:{title:"Ezekiel's Temple",sub:'Never built: a temple seen in a vision',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'This temple was never built.\nEzekiel saw it in a vision (Ezek 40-42).\nOuter square  500 × 500 cubits (262 m)\n1 long cubit  52.5 cm\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'A vision, never built · ◎ the text  ○ scholars\' reading  △ hard text or our estimate'},
+ ko:{title:'에스겔 성전',sub:'실제로 지어진 적 없는 환상의 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'이 성전은 실제로 지어진 적이 없습니다.\n에스겔이 환상으로 본 성전입니다(겔 40-42장).\n바깥 사각형  500 × 500규빗 (262 m)\n긴 1규빗  52.5 cm\n사람  1.70 m\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'지어진 적 없는 환상 · ◎ 본문  ○ 학자 해석  △ 본문 난해·추정'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "181.12 0.79 0.00", "E": "0.00 0.79 157.50", "S": "-181.12 0.79 0.00", "W": "0.00 0.79 -157.50"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
 const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
 const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
 function pics(s){
   const box=card.querySelector('.pics'); box.textContent='';
   for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
@@ -115,26 +129,26 @@ function roof(hidden){
 }
 // the two interior numbers would pile onto the sanctuary from far away; they appear when you come closer
 mv.addEventListener('camera-change',()=>{const far=mv.getCameraOrbit().radius>300; dots[5].style.display=far?'none':'';});
-function fill(){
-  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').innerHTML=u.title+'<small>'+u.sub+'</small>'; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+function fill(){ setTimeout(()=>window.ghost&&ghost(),0);
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').innerHTML=u.title+'<small>'+u.sub+'</small>'; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
   items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
   if(cur<0){card.hidden=true;return;}
   pics(S[cur]);
   const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
-  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
   a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
   card.querySelectorAll('a.more').forEach(x=>x.remove());
-  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
 function home(){
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='0m 5m 0m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<1.15?'-90deg 34deg 900m':'-90deg 45deg 620m';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 900m':'-65deg 57deg 560m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
-  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
@@ -145,9 +159,14 @@ function ground(){
   mv.cameraTarget='0m 10m -10m'; mv.cameraOrbit='0deg 95deg 55m'; mv.fieldOfView='45deg';
 }
 $('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
-mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// never built: the buildings are drawn see-through, the ground and route arrows stay solid
+function ghost(){ if(!mv.model)return; for(const m of mv.model.materials){ if(['ground','pave','pave_b'].includes(m.name)||m.name.startsWith('route'))continue;
+  const c=m.pbrMetallicRoughness.baseColorFactor; if(c[3]===0)continue; m.setAlphaMode('BLEND'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],.5]); } }
+mv.addEventListener('load',()=>{setTimeout(ghost,0);roof(cur>=0&&!!S[cur].roof); under(true);});
 // The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
 // seen from below.
 const FLOOR=['ground','pave','pave_b','floor_a','terrace','terrace_step'];
@@ -158,7 +177,7 @@ function under(force){
   if(b===below&&!force)return; below=b;
   for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
     const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
-  mv.shadowIntensity=b?0:1.1; mv.exposure=b?2.2:1.2;
+  mv.shadowIntensity=b?0:.4; mv.exposure=b?2.2:1.2;
 }
 mv.addEventListener('camera-change',()=>under());
 fill(); customElements.whenDefined('model-viewer').then(home);
