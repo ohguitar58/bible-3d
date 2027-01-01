@@ -63,7 +63,7 @@
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=2" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 310m" camera-target="0m 3m 37m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button><button type="button" id="inside"></button></model-viewer>
@@ -184,17 +184,17 @@ function under(force){
 mv.addEventListener('camera-change',()=>under());
 
 // Stand inside the sanctuary at eye height and turn around by dragging.
-const EYE=[0,3.3,13];
-let isIn=false;
+const EYE=[0,3.3,5.25];
+let isIn=false; const MAXO=mv.getAttribute('max-camera-orbit');
 function label(){ $('inside').textContent=isIn?(lang==='ko'?'밖으로 나가기':'Go outside'):(lang==='ko'?'성전 안에서 보기':'Look inside'); }
 function leave(){
   if(!isIn)return; isIn=false; mv.classList.remove('in'); mv.removeAttribute('disable-pan');
-  mv.minCameraOrbit='auto 0deg 4m'; mv.maxFieldOfView='45deg'; label();
+  mv.minCameraOrbit='auto 0deg 4m'; mv.maxCameraOrbit=MAXO; mv.maxFieldOfView='45deg'; label();
 }
 $('inside').onclick=()=>{
   if(isIn){close();home();mv.jumpCameraToGoal();return;}
   close(); isIn=true; mv.classList.add('in'); mv.setAttribute('disable-pan','');
-  mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxFieldOfView='80deg';
+  mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxCameraOrbit='auto 170deg 0.1m'; mv.maxFieldOfView='80deg';
   mv.cameraTarget=EYE[0]+'m '+EYE[1]+'m '+(EYE[2]-0.1)+'m'; mv.cameraOrbit='0deg 90deg 0.1m'; mv.fieldOfView='75deg';
   requestAnimationFrame(()=>mv.jumpCameraToGoal()); label();
 };
