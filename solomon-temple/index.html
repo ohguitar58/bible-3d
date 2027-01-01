@@ -54,12 +54,13 @@
   #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
   #mv.near .cmp{display:none!important}
+  model-viewer.stood .dot,model-viewer.stood .cmp{display:none}
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=14" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=15" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 200m" camera-target="0m 3m 13m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
@@ -91,9 +92,9 @@ const S=[
  {p:at(-30,-38,9),o:'-55deg 62deg 24m',t:tg(-31,-28,4),...V('1 Kings 7:23-39','열왕기상 7:23-39','1+Kings+7%3A23-39'),
   en:['The Sea and the basins','A great bronze basin on twelve bulls, and ten basins on stands (1 Kgs 7:23-39). Kings says 2,000 baths, Chronicles 3,000 (2 Chr 4:5). ◎ / △ decoration details'],
   ko:['놋바다와 물두멍','소 열두 마리가 받친 큰 놋 물통과 받침 위 물두멍 열 개(왕상 7:23-39). 용량은 2,000밧, 역대하는 3,000밧입니다(대하 4:5). ◎ / △ 장식 세부']},
- {p:at(4.6,-12,7),o:'0deg 30deg 24m',t:tg(0,-4,2),roof:1,...V('1 Kings 7:48-49','열왕기상 7:48-49','1+Kings+7%3A48-49'),
-  en:['The Holy Place','Cedar walls overlaid with gold, the gold altar, the table of showbread and ten lampstands (1 Kgs 6:15-22; 7:48-49). Chronicles counts ten tables (2 Chr 4:8); one is shown. The walls were carved with cherubim, palm trees and open flowers (1 Kgs 6:29) ◎. △ the winged-lion form of the cherubim (after ancient ivories) and how the carvings are laid out. ◎ / △ layout. The roof is lifted here.'],
-  ko:['성소','백향목에 금을 입힌 방, 금 분향단, 진설병 상, 등잔대 열 개(왕상 6:15-22; 7:48-49). 역대하는 상도 열 개라고 합니다(대하 4:8). 여기서는 하나만 그렸습니다. 벽에는 그룹과 종려나무와 핀 꽃을 새겼습니다(왕상 6:29) ◎. △ 그룹을 사자 몸의 날개 달린 형상으로 그린 것(고대 상아 조각 참고)과 새김의 배치. ◎ / △ 배치. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:at(4.6,-12,7),o:'0deg 30deg 24m',t:tg(0,-4,2),stand:1,...V('1 Kings 7:48-49','열왕기상 7:48-49','1+Kings+7%3A48-49'),
+  en:['The Holy Place','Cedar walls overlaid with gold, the gold altar, the table of showbread and ten lampstands (1 Kgs 6:15-22; 7:48-49). Chronicles counts ten tables (2 Chr 4:8); one is shown. The walls were carved with cherubim, palm trees and open flowers (1 Kgs 6:29) ◎. △ the winged-lion form of the cherubim (after ancient ivories) and how the carvings are laid out. ◎ / △ layout. You are standing in the middle of the Holy Place. Drag to look around.'],
+  ko:['성소','백향목에 금을 입힌 방, 금 분향단, 진설병 상, 등잔대 열 개(왕상 6:15-22; 7:48-49). 역대하는 상도 열 개라고 합니다(대하 4:8). 여기서는 하나만 그렸습니다. 벽에는 그룹과 종려나무와 핀 꽃을 새겼습니다(왕상 6:29) ◎. △ 그룹을 사자 몸의 날개 달린 형상으로 그린 것(고대 상아 조각 참고)과 새김의 배치. ◎ / △ 배치. 지금 성소 한가운데에 서 있습니다. 화면을 끌면 둘러볼 수 있습니다.']},
  {p:at(0,23,15),o:'0deg 14deg 20m',t:tg(0,20,6),roof:1,...V('1 Kings 8:6-9','열왕기상 8:6-9','1+Kings+8%3A6-9'),
   en:['The Most Holy Place and the Ark','A 20-cubit cube. Two cherubim 10 cubits high spread their wings over the Ark (1 Kgs 6:19-28; 8:6-9). These great cherubim of olive wood overlaid with gold (10 cubits tall, each with a 10-cubit wingspan) were unique to Solomon’s temple (1 Kgs 6:23-28; 2 Chr 3:10-13) ◎, distinct from the two small cherubim on the mercy seat of the tabernacle (Exod 25:18-20). ◎ The Ark follows Exod 25:10-22: 2.5 × 1.5 × 1.5 cubits, acacia overlaid with gold, gold rings on its four feet with poles, and the mercy seat with its two small cherubim ◎ / △ how the cherubim looked, and the molding. The roof is lifted here.'],
   ko:['지성소와 언약궤','가로·세로·높이 20규빗. 10규빗 높이의 그룹 둘이 날개를 펴고, 그 아래 언약궤가 있었습니다(왕상 6:19-28; 8:6-9). 감람나무에 금을 입힌 이 큰 그룹(높이 10규빗, 날개 폭 각 10규빗)은 솔로몬 성전에만 있었고(왕상 6:23-28; 대하 3:10-13) ◎, 성막의 속죄소 위 작은 그룹 둘(출 25:18-20)과는 다릅니다. ◎ 언약궤는 출애굽기 25:10-22를 따랐습니다: 2.5 × 1.5 × 1.5규빗, 금을 입힌 조각목, 네 발의 금고리와 채, 속죄소와 작은 그룹 둘 ◎ / △ 그룹의 모습과 장식. 여기서는 지붕을 걷어 냈습니다.']},
@@ -146,13 +147,26 @@ function home(){
   mv.cameraTarget='0m 4m 13m'; mv.fieldOfView='30deg';
   mv.cameraOrbit=r<1.15?'-65deg 57deg 200m':'-65deg 57deg 108m';
 }
+// The Holy Place point puts you in the middle of that room at eye height; drag to turn around.
+const HOLY=[0,3.3,5.25]; let stood=false;
+// the viewer's near clip plane sits about 2 m out on these large models, which would cut the floor at our feet
+function clip(v){ const k=Object.getOwnPropertySymbols(mv).find(x=>x.description==='scene'), sc=k&&mv[k]; if(!sc)return; const n=v||sc.camera.far/1000; if(sc.camera.near!==n){sc.camera.near=n;sc.camera.updateProjectionMatrix();sc.queueRender();} }
+function keep(){ if(stood){clip(0.1);requestAnimationFrame(keep);} }
+function unstand(){ if(!stood)return; stood=false; mv.classList.remove('stood'); mv.removeAttribute('disable-pan'); clip(0); mv.minCameraOrbit='auto 0deg 4m'; mv.maxCameraOrbit='auto 170deg 600m'; mv.maxFieldOfView='45deg'; }
+function stand(){
+  stood=true; mv.classList.add('stood'); mv.setAttribute('disable-pan','');
+  mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxCameraOrbit='auto 170deg 0.1m'; mv.maxFieldOfView='80deg';
+  mv.cameraTarget=HOLY[0]+'m '+HOLY[1]+'m '+(HOLY[2]-0.1)+'m'; mv.cameraOrbit='0deg 80deg 0.1m'; mv.fieldOfView='78deg';
+  requestAnimationFrame(()=>mv.jumpCameraToGoal()); keep();
+}
 function show(i){
+  unstand();
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   mv.classList.toggle('near',!s.fate&&parseFloat(s.o.split(' ')[2])<60);
-  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
+  if(s.fate){home();} else if(s.stand){stand();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
-function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+function close(){unstand();cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
 // one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
 function ground(){
