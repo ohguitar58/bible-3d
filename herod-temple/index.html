@@ -18,7 +18,7 @@
   .dot.on{background:#e9c46a;color:#201810}
   #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
   #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
-  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{white-space:pre-line;margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
   #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
   #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
@@ -58,7 +58,7 @@
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=5" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 1200m" camera-target="-16m 8m 5m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
@@ -74,9 +74,9 @@ const both=(en,ko,ref)=>({src:[en,BG('NIV',ref)],kosrc:[ko,BG('KLB',ref)]});
 const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
 // p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
 const S=[
- {p:at(330,-90,2),o:'-90deg 42deg 1150m',t:tg(-30,-10,0),src:['Temple Mount, measurements','https://en.wikipedia.org/wiki/Temple_Mount'],src2:['Israel Museum: trumpeting stone','https://www.imj.org.il/en/node/6580950'],src3:['Mishnah Middot 2:1',MD(2)],
-  en:['The Temple Mount platform','Herod widened the hilltop into a vast platform held by stone walls: about 488 m on the west, 470 east, 315 north, 280 south ◎. The Mishnah speaks of a square of 500 × 500 cubits, about 262 m (Middot 2:1) ○; the excavated size is drawn. A stone inscribed "to the place of trumpeting" fell from the south-west corner ◎.'],
-  ko:['성전산 기단','헤롯은 산꼭대기를 거대한 석축 위의 평지로 넓혔습니다. 서쪽 약 488 m, 동쪽 470 m, 북쪽 315 m, 남쪽 280 m입니다 ◎. 미쉬나는 500×500규빗(약 262 m)의 정사각형을 말합니다(미돗 2:1) ○. 여기서는 발굴된 실제 크기로 그렸습니다. 남서쪽 모퉁이에서 "나팔 부는 곳"이라 새긴 돌이 나왔습니다 ◎.']},
+ {p:at(330,-90,2),o:'-90deg 42deg 1150m',t:tg(-30,-10,0),src:['Temple Mount, measurements','https://en.wikipedia.org/wiki/Temple_Mount'],src2:['Israel Museum: trumpeting stone','https://www.imj.org.il/en/node/6580950'],src3:['Mishnah Middot 2:1',MD(2)],src4:['Josephus, Antiquities 15.380-390',A('15.380-15.390')],src5:['Antiquities 14.403',A('14.403')],
+  en:['The Temple Mount platform','Herod widened the hilltop into a vast platform held by stone walls: about 488 m on the west, 470 east, 315 north, 280 south ◎. The Mishnah speaks of a square of 500 × 500 cubits, about 262 m (Middot 2:1) ○; the excavated size is drawn. A stone inscribed "to the place of trumpeting" fell from the south-west corner ◎.\n\nWhy did Herod rebuild the temple? He was an Idumean made king by Rome, and many did not accept him (his rival called him a "half Jew", Ant. 14.403) ○. He saw the work as his most glorious deed and an everlasting memorial (Ant. 15.380) ○. Like other Hellenistic kings, he likely also sought honour by building for a god △. In his speech he said the temple built about 500 years earlier by those returning from Babylon was 60 cubits lower than Solomon\'s, and that he was thanking God for his kingdom (15.385-387) ○. The people feared he would pull it down and not manage to rebuild it, so he promised to have everything ready first. He got priestly garments for 1,000 priests and had some of them taught stonecutting and carpentry (15.388-390) ○.'],
+  ko:['성전산 기단','헤롯은 산꼭대기를 거대한 석축 위의 평지로 넓혔습니다. 서쪽 약 488 m, 동쪽 470 m, 북쪽 315 m, 남쪽 280 m입니다 ◎. 미쉬나는 500×500규빗(약 262 m)의 정사각형을 말합니다(미돗 2:1) ○. 여기서는 발굴된 실제 크기로 그렸습니다. 남서쪽 모퉁이에서 "나팔 부는 곳"이라 새긴 돌이 나왔습니다 ◎.\n\n헤롯은 왜 성전을 다시 지었을까? 그는 이두메 출신으로 로마가 세운 왕이어서 많은 사람이 인정하지 않았습니다(경쟁자는 그를 "반쪽 유대인"이라 불렀습니다, 요세푸스 Ant. 14.403) ○. 그는 이 공사를 가장 영광스러운 일이자 영원한 기념이 될 일로 여겼습니다(Ant. 15.380) ○. 다른 헬레니즘 왕들처럼 신전을 지어 명예를 얻으려는 뜻도 있었을 것입니다 △. 연설에서는 바벨론에서 돌아온 이들이 약 500년 전에 지은 성전이 솔로몬 성전보다 60규빗 낮다며, 왕위를 주신 하나님께 보답하겠다고 말했습니다(15.385-387) ○. 백성은 헐기만 하고 다시 짓지 못할까 두려워했고, 헤롯은 모든 준비를 마친 뒤에 헐겠다고 약속했습니다. 그리고 제사장 1,000명의 예복을 마련하고 그중 일부에게 석공과 목수 일을 가르쳤습니다(15.388-390) ○.']},
  {p:at(-459,40,62),o:'58deg 68deg 270m',t:tg(-455,0,20),src:['Josephus, Antiquities 15.411-416',A('15.411-15.416')],src2:['BAS: Royal Portico','https://www.biblicalarchaeology.org/daily/king-herods-impressive-construction-project/'],
   en:['The Royal Stoa','Along the south wall stood a huge hall with four rows of columns, 162 in all, the middle aisle twice as high as the sides ○. Carved fragments of it have been found ◎. Column spacing and roof shape are our estimate △.'],
   ko:['왕의 주랑','남쪽 끝에는 기둥 네 줄, 모두 162개의 큰 주랑이 있었고 가운데 통로는 양옆보다 두 배 높았습니다 ○. 건물의 조각 파편들이 발굴되었습니다 ◎. 기둥 간격과 지붕 모양은 추정입니다 △.']},
