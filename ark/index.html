@@ -32,10 +32,14 @@
   .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
   #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
   @media (max-width:600px){ h1{font-size:16px} }
+  model-viewer:not(.opened) .dot.in,model-viewer.opened .dot[data-card="seat"],model-viewer.opened .dot[data-card="chest"],model-viewer.opened .dot[data-card="mold"],model-viewer.opened .dot[data-card="cher"]{display:none}
+  body.isopen .end,body.isopen #lines,body.isopen #tag-len,body.isopen #tag-wid,body.isopen #tag-hei,body.isopen #dims{display:none!important} body.isopen #card{max-height:34vh;max-height:34svh}
+  nav button#open{background:#e9c46a;color:#201810;font-weight:600}
+  @media (max-width:600px){ nav{left:12px;justify-content:flex-end} nav button{padding:10px 10px;white-space:nowrap} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px} }
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="ark.glb?v=2" alt="언약궤 3D 모델, 금궤와 속죄소, 그룹 둘, 채, 옆에 키 170cm 사람"
+<model-viewer id="mv" animation-name="open" src="ark.glb?v=5" alt="언약궤 3D 모델, 금궤와 속죄소, 그룹 둘, 채, 옆에 키 170cm 사람"
   camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="55deg 74deg 5.0m" camera-target="-0.15m 0.72m 0.1m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 0.8m" max-camera-orbit="auto 180deg 8m" min-field-of-view="10deg" max-field-of-view="40deg"
@@ -52,6 +56,9 @@
   <div class="end" slot="hotspot-hei-a" data-position="0.56 0.116 -0.80"></div><div class="end" slot="hotspot-hei-b" data-position="0.56 0.903 -0.80"></div>
   <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.5600 0.5095 -0.8000"><span class="full">궤 높이 Chest · 1.5규빗 cubits<br>79 cm · 31 in</span><span class="short">높이 79 cm</span></div>
   <div class="tag man" slot="hotspot-man" data-position="-0.98 -0.14 0.95">사람 Adult man<br>170 cm · 5′7″</div>
+  <button class="dot in" slot="hotspot-tab" data-position="-0.06 0.26 0.42" data-normal="0 1 0" data-visibility-attribute="visible" data-card="tab" aria-label="두 돌판 · The two tablets">6</button>
+  <button class="dot in" slot="hotspot-jar" data-position="-0.105 0.49 -0.26" data-normal="0 1 0" data-visibility-attribute="visible" data-card="jar" aria-label="만나 항아리 · Jar of manna">7</button>
+  <button class="dot in" slot="hotspot-rod" data-position="0.18 0.22 -0.36" data-normal="0 1 0" data-visibility-attribute="visible" data-card="rod" aria-label="아론의 지팡이 · Aaron's rod">8</button>
   <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
 </model-viewer>
 <header>
@@ -61,16 +68,33 @@
 <div id="dims">길이 Length · 2.5규빗 cubits · 131 cm · 51.7 in<br>너비 Width · 1.5규빗 cubits · 79 cm · 31 in<br>궤 높이 Chest height · 1.5규빗 cubits · 79 cm · 31 in</div>
 <div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm (estimate)</div>
 <div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
-<div class="c" data-for="chest" hidden><h2>궤 · The chest</h2><p>조각목(아카시아 나무)으로 만들고 안팎을 순금으로 쌌습니다. 길이 2.5, 너비와 높이 1.5규빗입니다 (출 25:10-11) ◎. 안에는 증거판을 넣었습니다 (출 25:16) ◎. 히브리서 9:4은 만나 항아리와 아론의 지팡이도 말하지만, 솔로몬 때에는 두 돌판뿐이었습니다 (왕상 8:9) ◎. 옆면의 틀 장식은 추정입니다 △.</p><p class="en">Acacia wood overlaid with pure gold inside and out, 2.5 cubits long, 1.5 wide and 1.5 high (Exod 25:10-11) ◎. The tablets of the covenant went inside (Exod 25:16) ◎. Hebrews 9:4 also names the jar of manna and Aaron's staff, while in Solomon's day only the two tablets were there (1 Kgs 8:9) ◎. The side panels are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A10-16" target="_blank" rel="noopener">출 25:10-16</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A10-16" target="_blank" rel="noopener">Exod 25:10-16</a></p></div>
+<div class="c" data-for="chest" hidden><h2>궤 · The chest</h2><p>조각목(아카시아 나무)으로 만들고 안팎을 순금으로 쌌습니다. 길이 2.5, 너비와 높이 1.5규빗입니다 (출 25:10-11) ◎. 안에는 증거판을 넣었습니다 (출 25:16) ◎. 히브리서 9:4은 만나 항아리와 아론의 지팡이도 말하지만, 솔로몬 때에는 두 돌판뿐이었습니다 (왕상 8:9) ◎. 옆면의 틀 장식은 추정입니다 △.</p><p class="en">Acacia wood overlaid with pure gold inside and out, 2.5 cubits long, 1.5 wide and 1.5 high (Exod 25:10-11) ◎. The tablets of the covenant went inside (Exod 25:16) ◎. Hebrews 9:4 also names the jar of manna and Aaron's staff, while in Solomon's day only the two tablets were there (1 Kgs 8:9) ◎. The side panels are our estimate △.</p><p><b>이후의 행방</b> 기록상 마지막 위치는 솔로몬 성전 지성소. 이후 행방은 알 수 없고, 숨겼다는 전승만 여럿 ○ (예레미야가 느보산에 숨겼다: 마카베오하 2:4-8 · 요시야가 숨겼다: 바빌론 탈무드 요마 53b · 에티오피아 악숨에 있다는 주장).</p><p class="en"><b>What became of it</b> The last recorded place is the Most Holy Place of Solomon's temple. Its fate after that is unknown; there are only traditions that it was hidden ○ (Jeremiah hid it on Mount Nebo: 2 Macc 2:4-8; Josiah hid it: Babylonian Talmud, Yoma 53b; the claim that it is at Aksum in Ethiopia).</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A10-16" target="_blank" rel="noopener">출 25:10-16</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A10-16" target="_blank" rel="noopener">Exod 25:10-16</a></p></div>
 <div class="c" data-for="mold" hidden><h2>금테 · Gold molding</h2><p>윗가장자리를 돌아가며 금테를 둘렀습니다 (출 25:11) ◎. 테의 모양은 본문에 없어 추정입니다 △.</p><p class="en">A gold molding runs all around it (Exod 25:11) ◎. The text does not give its shape; ours is an estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A11" target="_blank" rel="noopener">출 25:11</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A11" target="_blank" rel="noopener">Exod 25:11</a></p></div>
 <div class="c" data-for="ring" hidden><h2>고리와 채 · Rings and poles</h2><p>네 발에 금고리 넷을 달고, 금으로 싼 조각목 채를 꿰었습니다. 채는 고리에 꿴 채 빼지 않았습니다 (출 25:12-15) ◎. 고핫 자손이 어깨에 메고 옮겼습니다 (민 4:15; 7:9) ◎. 채의 길이는 기록이 없습니다 △.</p><p class="en">Four gold rings on its four feet held two gold-covered acacia poles, which were never taken out (Exod 25:12-15) ◎. The Kohathites carried it on their shoulders (Num 4:15; 7:9) ◎. The length of the poles is not recorded △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A12-15%3B+Numbers+4%3A15%3B+Numbers+7%3A9" target="_blank" rel="noopener">출 25:12-15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A12-15%3B+Numbers+4%3A15%3B+Numbers+7%3A9" target="_blank" rel="noopener">Exod 25:12-15</a></p></div>
 <div class="c" data-for="seat" hidden><h2>속죄소 · Mercy seat (atonement cover)</h2><p>궤와 같은 길이와 너비의 순금 덮개입니다. 여호와께서 여기서 모세를 만나 말씀하시겠다고 하셨습니다 (출 25:17, 21-22) ◎. 대속죄일에 대제사장이 피를 뿌렸습니다 (레 16:14-15) ◎. 로마서 3:25의 "화목제물"은 헬라어 성경에서 속죄소를 가리키는 말과 같습니다 ○.</p><p class="en">A cover of pure gold, as long and wide as the chest. There God said he would meet with Moses (Exod 25:17, 21-22) ◎. On the Day of Atonement the high priest sprinkled blood on it (Lev 16:14-15) ◎. Romans 3:25 uses the Greek word the Septuagint uses for this cover ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A17-22%3B+Leviticus+16%3A14-15" target="_blank" rel="noopener">출 25:17-22 · 레 16:14-15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A17-22%3B+Leviticus+16%3A14-15" target="_blank" rel="noopener">Exod 25:17-22; Lev 16</a></p></div>
 <div class="c" data-for="cher" hidden><h2>그룹 · Cherubim</h2><p>속죄소 두 끝에 금을 쳐서 한 덩이로 만들었습니다. 날개를 높이 펴 속죄소를 덮고, 얼굴은 서로 마주하며 속죄소를 향했습니다 (출 25:18-20) ◎. 몸의 자세와 얼굴 모습은 기록이 없어 추정입니다 △.</p><p class="en">Two cherubim of hammered gold, of one piece with the cover at its two ends, wings spread upward over it, facing each other and looking toward the cover (Exod 25:18-20) ◎. Their bodies, posture and faces are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A18-20" target="_blank" rel="noopener">출 25:18-20</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A18-20" target="_blank" rel="noopener">Exod 25:18-20</a></p></div>
+<div class="c" data-for="inside" hidden><h2>궤 안에 든 것 · What was inside</h2><p>두 돌판이 들어 있었습니다 (출 25:16; 신 10:5) ◎. 히브리서 9:4은 만나를 담은 금 항아리와 아론의 싹난 지팡이도 함께 말합니다 ○. 솔로몬이 성전을 봉헌할 때에는 궤 안에 두 돌판밖에 없었습니다 (왕상 8:9) ◎. 항아리와 지팡이를 꺼냈거나 잃었다는 기록은 성경에 없습니다. 블레셋에 빼앗겼던 때(삼상 4-6장)에 없어졌다는 식의 설명은 추측입니다 △.</p><p class="en">The two stone tablets were inside (Exod 25:16; Deut 10:5) ◎. Hebrews 9:4 also names the golden jar of manna and Aaron's rod that budded ○. When Solomon dedicated the temple there was nothing in the Ark but the two tablets (1 Kgs 8:9) ◎. Scripture records no removal or loss of the jar and rod. Explanations, such as that they were lost while the Philistines held the Ark (1 Sam 4-6), are inference △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Hebrews+9%3A4%3B+1+Kings+8%3A9%3B+Exodus+25%3A16%3B+Deuteronomy+10%3A5" target="_blank" rel="noopener">히 9:4 · 왕상 8:9</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Hebrews+9%3A4%3B+1+Kings+8%3A9%3B+Exodus+25%3A16%3B+Deuteronomy+10%3A5" target="_blank" rel="noopener">Heb 9:4; 1 Kgs 8:9</a></p></div>
+<div class="c" data-for="tab" hidden><h2>두 돌판 ◎ · The two tablets</h2><p>여호와께서 언약의 말씀을 새겨 주신 돌판 둘입니다 (출 31:18; 신 10:1-5) ◎. 돌판의 크기와 모양은 기록이 없어 추정이며, 새긴 줄은 글자를 흉내 내지 않은 표시입니다 △.</p><p class="en">The two stone tablets with the words of the covenant (Exod 31:18; Deut 10:1-5) ◎. Their size and shape are our estimate; the carved lines only mark writing and are not real script △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+31%3A18%3B+Deuteronomy+10%3A1-5" target="_blank" rel="noopener">출 31:18 · 신 10:1-5</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+31%3A18%3B+Deuteronomy+10%3A1-5" target="_blank" rel="noopener">Exod 31:18; Deut 10:1-5</a></p></div>
+<div class="c" data-for="jar" hidden><h2>만나 항아리 ○ · Jar of manna</h2><p>만나 한 오멜을 담아 증거판 앞에 두어 대대로 간직하게 했습니다 (출 16:32-34). 궤 안의 "금 항아리"라는 것은 히브리서 9:4의 전승입니다 ○. 솔로몬 때에는 궤 안에 없었습니다 (왕상 8:9). 항아리 모양은 추정입니다 △.</p><p class="en">An omer of manna was kept in a jar before the testimony for later generations (Exod 16:32-34). That it was a golden jar inside the Ark comes from Hebrews 9:4 ○. It was not in the Ark in Solomon's day (1 Kgs 8:9). The shape is our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+16%3A32-34%3B+Hebrews+9%3A4" target="_blank" rel="noopener">출 16:32-34 · 히 9:4</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+16%3A32-34%3B+Hebrews+9%3A4" target="_blank" rel="noopener">Exod 16:32-34; Heb 9:4</a></p></div>
+<div class="c" data-for="rod" hidden><h2>아론의 싹난 지팡이 ○ · Aaron's rod</h2><p>아론의 지팡이에 움이 돋고 꽃이 피어 살구(아몬드) 열매가 열렸고, 증거궤 앞에 간직하게 했습니다 (민 17:8-10). 궤 안에 있었다는 것은 히브리서 9:4의 전승입니다 ○. 솔로몬 때에는 궤 안에 없었습니다 (왕상 8:9). 길이와 모양은 추정입니다 △.</p><p class="en">Aaron's rod budded, blossomed and bore almonds, and was kept before the testimony (Num 17:8-10). That it was inside the Ark comes from Hebrews 9:4 ○. It was not there in Solomon's day (1 Kgs 8:9). Its length and shape are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Numbers+17%3A8-10%3B+Hebrews+9%3A4" target="_blank" rel="noopener">민 17:8-10 · 히 9:4</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Numbers+17%3A8-10%3B+Hebrews+9%3A4" target="_blank" rel="noopener">Num 17:8-10; Heb 9:4</a></p></div>
 </div>
-<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<nav><button type="button" id="open" aria-pressed="false">덮개 열기</button><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
 <script>
   const m=document.getElementById('mv'), card=document.getElementById('card');
   const dots=[...m.querySelectorAll('.dot')];
+  const ob=document.getElementById('open'); let opened=false;
+  function setOpen(v){
+    if(v===opened)return; opened=v; document.body.classList.toggle('isopen',v); ob.textContent=v?'덮개 닫기':'덮개 열기'; ob.setAttribute('aria-pressed',String(v));
+    m.animationName='open'; const end=(m.duration||1.167)-0.001;
+    const from=m.currentTime||0, to=v?end:0, t0=performance.now(), ms=1100*Math.abs(to-from)/end||1;
+    const step=t=>{ if(opened!==v)return; const k=Math.min(1,(t-t0)/ms); m.currentTime=from+(to-from)*k; if(k<1)requestAnimationFrame(step); };
+    m.pause(); requestAnimationFrame(step);
+    setTimeout(()=>{ if(opened===v) m.classList.toggle('opened',v); }, v?900:0);
+    const a=innerWidth/innerHeight;
+    if(v){ m.cameraTarget=(a<1?'0.3m':'0m')+' 0.4m 0m'; m.cameraOrbit='90deg 17deg '+(a<1?Math.min(7.5,Math.max(3.6,2.1/a)):3.6).toFixed(2)+'m'; }
+    else home();
+  }
+  ob.addEventListener('click',()=>{ const v=!opened; setOpen(v); show(v?'inside':null); });
   // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
   const home=()=>{
     const a=innerWidth/innerHeight;
@@ -100,7 +124,7 @@
     const off=m.classList.toggle('nolabels'); show(null);
     e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
   });
-  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  document.getElementById('reset').addEventListener('click',()=>{show(null); setOpen(false); home();});
   home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
 </script>
 </body>
