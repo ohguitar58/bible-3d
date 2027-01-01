@@ -7,6 +7,7 @@
  model-viewer{display:block;width:100%;height:62vh;min-height:420px;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);background-repeat:no-repeat;background-color:#7f9cc2;border-radius:10px;--progress-bar-color:#c9a860}
  .tabs{display:flex;gap:8px;margin-bottom:8px}.tabs button{flex:1;min-width:0}.tabs #home{flex:0 0 64px}.tabs button.on{background:#e9c46a;color:#201810}
  .tag{translate:0 -80%;display:block;color:#ffe7a6;background:#101622e6;border:1px solid #e9c46a;border-radius:8px;padding:3px 7px;font:700 12px/1.35 system-ui,"Noto Sans KR",sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+ .tag.up{translate:0 -215%}@media(max-width:700px){.tag{font-size:11px;padding:2px 5px}.tag small{font-size:9.5px;white-space:pre-line}}
  .tag small{display:block;font-weight:400;font-size:10.5px;color:#eee6d4}.ref2{pointer-events:none;color:#fff;background:#101622cc;border-radius:5px;padding:0 5px;font:600 10.5px system-ui;white-space:nowrap}
  .hint{font-size:12.5px;color:#b9c0cf;margin:6px 2px}
  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:16px}
@@ -18,7 +19,7 @@
 </style><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script></head><body>
 <header><h1 data-ko="성전 비교: 같은 축척" data-en="The temples at one scale"></h1><button type="button" id="lang"></button></header>
 <main>
-<p data-ko="네 성전의 3D 모형을 같은 축척으로 놓았습니다. 이름표를 누르면 그 성전으로 갑니다." data-en="The four 3D models, placed at one scale. Tap a name tag to open that temple."></p>
+<p data-ko="네 성전의 3D 모형을 같은 축척으로, 왼쪽부터 시간 순서대로 놓았습니다. 이름표를 누르면 그 성전으로 갑니다." data-en="The four 3D models at one scale, in time order from left to right. Tap a name tag to open that temple."></p>
 <div class="tabs"><button type="button" data-mode="all" data-ko="터 전체" data-en="Whole precincts"></button><button type="button" data-mode="houses" data-ko="성전 건물만" data-en="Sanctuaries only"></button><button type="button" id="home" data-ko="처음" data-en="Reset"></button></div>
 <model-viewer id="mv" camera-controls environment-image="sky.hdr" exposure="1.2" shadow-intensity="0" interaction-prompt="none" min-camera-orbit="-Infinity 0deg 15m" max-camera-orbit="Infinity 85deg 20000m" min-field-of-view="3deg" max-field-of-view="12deg" alt="3D size comparison of four temples"></model-viewer>
 <p class="hint" id="hint"></p>
@@ -28,7 +29,7 @@
 </main>
 <script>
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en';
-const LAY={"all":{"solomon":{"label":[375.9,18.6,-402.1]},"zerubbabel":{"label":[535.6,34.3,-59.6]},"herod":{"label":[106.8,89.5,-49.8]},"ezekiel":{"label":[-356.0,23.6,166.0]},"bar":[-550.6,4.0,256.7],"_":{"w":504.2136401935055,"d":1135.0255683693686,"h":89.4625015258789,"bytes":35927596}},"houses":{"solomon":{"label":[39.6,17.0,-66.3],"len":null,"man":[46.6,1.9,-36.4]},"zerubbabel":{"label":[74.1,32.7,7.7],"len":null,"man":[81.1,1.9,37.6]},"herod":{"label":[-70.2,59.1,-15.1],"len":null,"man":[-61.5,1.9,23.0]},"ezekiel":{"label":[-35.7,19.7,58.9],"len":null,"man":[-28.9,1.9,95.9]},"bar":[-89.4,1.0,41.7],"_":{"w":147.26825283779405,"d":177.39419592104053,"h":59.06250152587891,"bytes":13078360}}};
+const LAY={"all":{"solomon":{"label":[-249.3,18.6,-534.6]},"zerubbabel":{"label":[-172.0,34.3,-368.9]},"herod":{"label":[-8.2,89.5,-17.6]},"ezekiel":{"label":[195.4,23.6,419.1]},"bar":[-290.8,4.0,135.6],"_":{"w":1274.2696490611502,"d":561.7962796410553,"h":89.4625015258789,"bytes":35927740}},"houses":{"solomon":{"label":[-49.8,17.0,-106.9],"len":null,"man":[-42.8,1.9,-76.9]},"zerubbabel":{"label":[-19.9,32.7,-42.7],"len":null,"man":[-12.9,1.9,-12.8]},"herod":{"label":[13.7,59.1,29.5],"len":null,"man":[22.5,1.9,67.6]},"ezekiel":{"label":[48.2,19.7,103.5],"len":null,"man":[55.0,1.9,140.5]},"bar":[-37.6,1.0,17.5],"_":{"w":288.87679366980694,"d":62.92516527720751,"h":59.06250152587891,"bytes":13078516}}};
 const TAG={"all": {"solomon": {"ko": ["솔로몬", "약 81 × 47 m △"], "en": ["Solomon", "about 81 × 47 m △"]}, "zerubbabel": {"ko": ["스룹바벨", "약 150 × 53 m △"], "en": ["Zerubbabel", "about 150 × 53 m △"]}, "herod": {"ko": ["헤롯", "약 488 × 315 m ◎"], "en": ["Herod", "about 488 × 315 m ◎"]}, "ezekiel": {"ko": ["에스겔 (환상)", "262 × 262 m ○"], "en": ["Ezekiel (vision)", "262 × 262 m ○"]}}, "houses": {"solomon": {"ko": ["솔로몬", "길이 37 · 높이 16 m ◎"], "en": ["Solomon", "37 long · 16 high ◎"]}, "zerubbabel": {"ko": ["스룹바벨", "길이 37△ · 높이 32 m◎"], "en": ["Zerubbabel", "37△ long · 32 high◎"]}, "herod": {"ko": ["헤롯", "길이 53 · 높이 53 m ○"], "en": ["Herod", "53 long · 53 high ○"]}, "ezekiel": {"ko": ["에스겔 (환상)", "길이 53◎ · 높이 16 m△"], "en": ["Ezekiel (vision)", "53◎ long · 16△ high"]}}};
 const HINT={all:{ko:'옆으로 밀면 돌아가고, 두 손가락으로 확대·이동합니다. 흰 막대는 100 m. 에스겔 성전은 실제로 지어진 적이 없습니다. △ 추정 치수.',en:'Swipe sideways to turn, pinch to zoom, two fingers to move. The white bar is 100 m. Ezekiel’s temple was never built. △ = estimate.'},
  houses:{ko:'성전 건물만 같은 바닥에 세웠습니다. 앞(동쪽)에 선 사람은 1.7 m, 흰 막대는 10 m. 길이는 앞뒤(동서) 길이입니다.',en:'Sanctuary buildings only, on one floor level. The person in front (east) is 1.7 m, the white bar 10 m. Length means front to back (east to west).'}};
@@ -37,15 +38,17 @@ const m3=p=>p.map(v=>v+'m').join(' ');
 function spots(){mv.querySelectorAll('[slot^=hotspot]').forEach(e=>e.remove());
  const L=LAY[mode];
  const add=(tag,k,pos,cls)=>{const e=document.createElement(tag);e.slot='hotspot-'+mode+k;e.className=cls;e.dataset.position=m3(pos);mv.append(e);return e;};
- for(const k of ['solomon','zerubbabel','herod','ezekiel']){const t=TAG[mode][k][lang],e=add('a',k,L[k].label,'tag');e.href=k+'-temple/'+(lang==='ko'?'?lang=ko':'');e.textContent=t[0]+' →';const s=document.createElement('small');s.textContent=t[1];e.append(s);}
+ for(const k of ['solomon','zerubbabel','herod','ezekiel']){const t=TAG[mode][k][lang],e=add('a',k,L[k].label,'tag');if(mv.clientWidth<700&&(k==='zerubbabel'||k==='ezekiel'))e.classList.add('up');e.href=k+'-temple/'+(lang==='ko'?'?lang=ko':'');e.textContent=t[0]+' →';const s=document.createElement('small');s.textContent=mv.clientWidth<700?t[1].replace(' · ','\n'):t[1];e.append(s);}
  add('span','bar',L.bar,'ref2').textContent=mode==='all'?'100 m':'10 m';
  if(mode==='houses')add('span','man',L.ezekiel.man,'ref2').textContent=lang==='ko'?'사람 1.7 m':'person 1.7 m';}
 function home(){const W=LAY[mode]._.w,Dp=LAY[mode]._.d,a=mv.clientWidth/mv.clientHeight,t=Math.tan(6*Math.PI/180);
- const h=LAY[mode]._.h,r=Math.max((W/2+(mode==='all'?30:10))/(t*a),(Dp*.72+h*.7+(mode==='all'?120:40))/2/t);
+ const h=LAY[mode]._.h,cw=mv.clientWidth,pad=cw<700?52:80;
+ const edge=Math.max(...['solomon','ezekiel'].map(k=>Math.abs(LAY[mode][k].label[0]*.4226-LAY[mode][k].label[2]*.9063)));
+ const r=Math.max((W/2+(mode==='all'?15:6))/(t*a),edge/(t*a)*(cw/2)/(cw/2-pad),(Dp*.72+h*.7+(mode==='all'?120:40))/2/t)*(cw<700?1:1.12);
  mv.cameraTarget='0m '+(mode==='all'?0:6)+'m 0m';mv.fieldOfView='12deg';mv.cameraOrbit='-65deg 48deg '+r+'m';mv.jumpCameraToGoal();}
 function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));mv.src=m+'.glb';spots();home();document.getElementById('hint').textContent=HINT[m][lang];}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-document.getElementById('home').onclick=home;mv.addEventListener('load',home);
+document.getElementById('home').onclick=home;let lw=0;addEventListener('resize',()=>{if(mv.clientWidth!==lw){lw=mv.clientWidth;spots();home();}});mv.addEventListener('load',home);
 function fill(){document.documentElement.lang=lang;document.title=lang==='ko'?'성전 비교: 같은 축척':'The temples at one scale';
  document.querySelectorAll('[data-ko]').forEach(e=>e.textContent=e.dataset[lang]);
  document.querySelectorAll('[data-app]').forEach(a=>a.setAttribute('href',a.dataset.app+'/'+(lang==='ko'?'?lang=ko':'')));
