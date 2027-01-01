@@ -33,9 +33,9 @@
     body{display:block}
     header{position:sticky;top:0;z-index:5}
     model-viewer{display:block;height:56vh;height:56svh}
-    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:5px;margin:8px 8px 0}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
     #list button{min-height:40px;font-size:12px}
-    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(9,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
     main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
     main:has(#card:not([hidden])) #list span{display:none}
     #specs{position:static;margin:8px 10px 0}
@@ -47,15 +47,21 @@
   }
   #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
   @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
 <model-viewer id="mv" src="artemis.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="-38deg 70deg 270m" camera-target="0m 8m 8m" field-of-view="30deg"
+  camera-orbit="115deg 57deg 430m" camera-target="0m 8m 8m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -102,14 +108,19 @@ const S=[
   en:['Why the temple disappeared','Herostratus burned the earlier temple in 356 BC, and the temple of Paul\'s day is the rebuild. Goths plundered and burned it in the AD 260s; how badly, and how far it was repaired, is uncertain. Around AD 400 it was closed and torn down (401 is one proposed date, disputed). Its stones were reused and river silt buried the site. Today a single column, put back up from fragments, marks the place.'],
   ko:['신전은 왜 사라졌나','주전 356년 헤로스트라투스가 이전 신전에 불을 질렀고, 바울 시대의 신전은 그 뒤에 다시 지은 것입니다. 주후 260년대에 고트족이 약탈하고 불태웠는데, 피해가 어느 정도였고 얼마나 복구했는지는 확실하지 않습니다. 주후 400년 무렵부터는 폐쇄되고 헐렸습니다(401년이라는 설이 있지만 논란이 있습니다). 돌은 다른 건축에 다시 쓰였고 터는 강의 퇴적토에 묻혔습니다. 지금은 조각들을 모아 다시 세운 기둥 하나가 그 자리를 알려 줍니다.']}
 ];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 들어가는 길 (△ 추정)", "en": "<b style=\"color:#ff5348\">▶</b> Way in (△ estimate)"};
 const UI={
  en:{title:'Temple of Artemis at Ephesus',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'Column floor  115 × 55 m\nColumn height  about 18 m\n106 columns (reconstruction)\nPerson  1.70 m',foot:'◎ confirmed by finds or records  ○ scholars\' reconstruction  △ our estimate · The temple of Paul\'s day (Acts 19), rebuilt in the 4th century BC'},
  ko:{title:'에베소 아데미 신전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'기둥 바닥  115 × 55 m\n기둥 높이  약 18 m\n기둥 106개 (복원안)\n사람  170 cm',foot:'◎ 유물·기록으로 확인  ○ 학자 복원  △ 추정 · 바울 시대(행 19장)의 신전, 주전 4세기에 다시 지음'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "-62.00 1.50 0.00", "E": "0.00 1.50 -92.00", "S": "46.00 1.50 0.00", "W": "0.00 1.50 124.00"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
 const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
 const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
 function pics(s){
   const box=card.querySelector('.pics'); box.textContent='';
   for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
@@ -123,25 +134,25 @@ function roof(hidden){
     const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
 }
 function fill(){
-  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
   items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
   if(cur<0){card.hidden=true;return;}
   pics(S[cur]);
   const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
-  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
   a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
   card.querySelectorAll('a.more').forEach(x=>x.remove());
-  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
 function home(){
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='0m 8m 12m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<1.15?'-22deg 68deg 360m':'-38deg 70deg 270m';
+  mv.cameraOrbit=r<1.15?'115deg 57deg 430m':'115deg 57deg 270m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
-  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
@@ -152,6 +163,8 @@ function ground(){
   mv.cameraTarget='0m 15m 56m'; mv.cameraOrbit='-25deg 115.4deg 31m'; mv.fieldOfView='45deg';
 }
 $('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
 mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
