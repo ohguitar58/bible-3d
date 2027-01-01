@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herod's Temple (high finish)</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
+  #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 1200m" camera-target="-16m 8m 5m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
+<nav id="list"></nav>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const BG=(v,r)=>'https://www.biblegateway.com/passage/?version='+v+'&search='+r;
+const J=r=>'https://lexundria.com/j_bj/'+r+'/wst', A=r=>'https://lexundria.com/j_aj/'+r+'/wst', MD=n=>'https://www.sefaria.org/Mishnah_Middot.'+n;
+const both=(en,ko,ref)=>({src:[en,BG('NIV',ref)],kosrc:[ko,BG('KLB',ref)]});
+const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
+// p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
+const S=[
+ {p:at(330,-90,2),o:'-90deg 42deg 1150m',t:tg(-30,-10,0),src:['Temple Mount, measurements','https://en.wikipedia.org/wiki/Temple_Mount'],src2:['Israel Museum: trumpeting stone','https://www.imj.org.il/en/node/6580950'],src3:['Mishnah Middot 2:1',MD(2)],
+  en:['The Temple Mount platform','Herod widened the hilltop into a vast platform held by stone walls: about 488 m on the west, 470 east, 315 north, 280 south ◎. The Mishnah speaks of a square of 500 × 500 cubits, about 262 m (Middot 2:1) ○; the excavated size is drawn. A stone inscribed "to the place of trumpeting" fell from the south-west corner ◎.'],
+  ko:['성전산 기단','헤롯은 산꼭대기를 거대한 석축 위의 평지로 넓혔습니다. 서쪽 약 488 m, 동쪽 470 m, 북쪽 315 m, 남쪽 280 m입니다 ◎. 미쉬나는 500×500규빗(약 262 m)의 정사각형을 말합니다(미돗 2:1) ○. 여기서는 발굴된 실제 크기로 그렸습니다. 남서쪽 모퉁이에서 "나팔 부는 곳"이라 새긴 돌이 나왔습니다 ◎.']},
+ {p:at(-459,40,62),o:'58deg 68deg 270m',t:tg(-455,0,20),src:['Josephus, Antiquities 15.411-416',A('15.411-15.416')],src2:['BAS: Royal Portico','https://www.biblicalarchaeology.org/daily/king-herods-impressive-construction-project/'],
+  en:['The Royal Stoa','Along the south wall stood a huge hall with four rows of columns, 162 in all, the middle aisle twice as high as the sides ○. Carved fragments of it have been found ◎. Column spacing and roof shape are our estimate △.'],
+  ko:['왕의 주랑','남쪽 끝에는 기둥 네 줄, 모두 162개의 큰 주랑이 있었고 가운데 통로는 양옆보다 두 배 높았습니다 ○. 건물의 조각 파편들이 발굴되었습니다 ◎. 기둥 간격과 지붕 모양은 추정입니다 △.']},
+ {p:at(8,-222,3),o:'20deg 70deg 26m',t:tg(0,-216,3),src:['Temple warning inscription','https://en.wikipedia.org/wiki/Temple_Warning_inscription'],src2:['Mishnah Middot 2:3',MD(2)],src3:['Ephesians 2:14',BG('NIV','Ephesians+2%3A14')],
+  en:['The barrier and the warning stones','A low latticed barrier (soreg) marked where non-Jews had to stop (Middot 2:3) ○. Greek warning stones that threatened death to a foreigner who passed it have been found ◎. Some read "the dividing wall" of Eph 2:14 as this barrier; that is an interpretation △.'],
+  ko:['이방인의 뜰과 경고 비문','낮은 난간(소레그)이 이방인이 멈춰야 하는 선이었습니다(미돗 2:3) ○. 이 선을 넘는 이방인은 죽음을 당한다고 새긴 헬라어 경고석이 실제로 발견되었습니다 ◎. 에베소서 2:14의 "막힌 담"을 이 난간으로 보기도 하지만 해석입니다 △.']},
+ {p:at(40,-150,8),o:'12deg 42deg 95m',t:tg(0,-150,6),src:['Mishnah Middot 2:5',MD(2)],src2:['Mark 12:41-44',BG('NIV','Mark+12%3A41-44')],
+  en:['Court of the Women and Nicanor Gate','A court 135 cubits square with four unroofed chambers at its corners, and fifteen rounded steps up to the Nicanor Gate (Middot 2:5) ○. Here were the offering chests where Jesus watched a widow give two small coins (Mark 12:41-44) ◎.'],
+  ko:['여인의 뜰과 니가노르 문','가로세로 135규빗의 뜰입니다. 네 모퉁이에 지붕 없는 방이 있고, 둥근 계단 열다섯을 올라가면 니가노르 문입니다(미돗 2:5) ○. 예수께서 과부가 두 렙돈 넣는 것을 보신 헌금함이 이 뜰에 있었습니다(막 12:41-44) ◎.']},
+ {p:at(-14,-17,27),o:'-52deg 50deg 62m',t:tg(-18,-6,19),src:['Mishnah Middot 3',MD(3)],src2:['Josephus, War 5.225',J('5.222-5.226')],src3:['Mishnah Yoma 3:10','https://www.sefaria.org/Mishnah_Yoma.3.10'],src4:['Mishnah Middot 5:4',MD(5)],src5:['2 Kings 25:13',BG('NIV','2+Kings+25%3A13')],
+  en:['The altar and the laver','The altar of unhewn, whitewashed stone was 32 cubits square at the base, with a ramp on the south (Middot 3) ○. Josephus gives 50 × 50 and 15 high; the Mishnah is followed here △. The bronze laver stood between porch and altar, a little to the south (Middot 3:6) ○. It is drawn on the court floor beside the steps △. The high priest Ben Katin fitted it with 12 spigots (there had been two), so that twelve priests could wash at once (Yoma 3:10) ○. There was no bronze sea: Babylon broke up Solomon\'s and carried it off (2 Kings 25:13) ◎, and no new one is recorded. Water for the whole court came from a well with a wheel in the Chamber of the Exile, on the south side in this text of the Mishnah (Middot 5:4) ○.'],
+  ko:['번제단과 물두멍','다듬지 않은 돌을 희게 칠한 제단은 밑면이 32×32규빗이고 남쪽에 경사로가 있었습니다(미돗 3장) ○. 요세푸스는 50×50, 높이 15규빗이라 적습니다. 여기서는 미쉬나를 따랐습니다 △. 놋 물두멍은 현관과 제단 사이에서 약간 남쪽에 있었습니다(미돗 3:6) ○. 계단 옆 뜰 바닥에 그렸습니다 △. 대제사장 벤 카틴이 물꼭지를 2개에서 12개로 늘려 제사장 12명이 동시에 씻을 수 있게 했습니다(요마 3:10) ○. 놋바다는 없었습니다. 솔로몬의 놋바다는 바빌로니아가 깨뜨려 가져갔고(왕하 25:13) ◎ 다시 만들었다는 기록이 없습니다. 뜰에서 쓰는 물은 "유배의 방"(바퀴의 방) 우물에서 바퀴로 길어 공급했습니다. 이 미쉬나 본문에서는 남쪽 방입니다(미돗 5:4) ○.']},
+ {p:at(34,19,96),o:'-14deg 80deg 125m',t:tg(0,20,66),src:['Josephus, War 5.207-214',J('5.207-5.221')],src2:['War 5.222-224',J('5.222-5.226')],src3:['Mishnah Middot 4:6',MD(4)],
+  en:['The front of the sanctuary','100 cubits wide and 100 high, about 52 m (Josephus; Middot 4:6) ○. White stone and gold plates shone like a snowy mountain, and a golden vine hung over the inner door ○. Josephus gives the open doorway as 70 × 25 cubits, the Mishnah 40 × 20; the Mishnah is drawn △.'],
+  ko:['성전 정면','너비와 높이가 각각 100규빗, 약 52 m입니다(요세푸스, 미돗 4:6) ○. 흰 돌과 금판이 눈 덮인 산처럼 빛났고, 안쪽 문 위에는 금 포도나무가 있었습니다 ○. 현관 문 크기는 요세푸스 70×25, 미쉬나 40×20규빗으로 다릅니다. 여기서는 미쉬나를 따랐습니다 △.']},
+ {p:at(3,58,30),o:'0deg 24deg 44m',t:tg(0,64,24),roof:1,src:['Josephus, War 5.216-218',J('5.207-5.221')],src2:['Matthew 27:51',BG('NIV','Matthew+27%3A51')],
+  en:['The Holy Place and the veil','A room 40 × 20 cubits with the seven-branched lampstand, the table of the bread and the incense altar ○. The curtain of the temple was torn from top to bottom when Jesus died (Matt 27:51) ◎. The upper walls and roof are lifted here.'],
+  ko:['성소와 휘장','길이 40, 너비 20규빗의 방에 일곱 가지 등잔대, 진설병 상, 분향단이 있었습니다 ○. 예수께서 돌아가실 때 성전 휘장이 위에서 아래까지 찢어졌습니다(마 27:51) ◎. 여기서는 윗벽과 지붕을 걷어 냈습니다.']},
+ {p:at(0,93,26),o:'0deg 20deg 24m',t:tg(0,93,23),roof:1,src:['Josephus, War 5.219',J('5.207-5.221')],src2:['Mishnah Yoma 5:2','https://www.sefaria.org/Mishnah_Yoma.5.2'],
+  en:['The Most Holy Place, without the ark','20 × 20 cubits, and empty: "there was nothing at all in it" (Josephus) ○. The ark was gone. Only a stone, called the foundation stone, was left in its place, and the high priest set the incense on it (Yoma 5:2) ○.'],
+  ko:['언약궤 없는 지성소','가로세로 20규빗의 방은 비어 있었습니다. 요세푸스는 "그 안에는 아무것도 없었다"고 적습니다 ○. 언약궤는 없었습니다. 그 자리에는 "기초석"이라 불린 돌만 남아 있었고 대제사장은 그 위에 향을 놓았습니다(요마 5:2) ○.']},
+ {p:at(-200,90,60),o:'132deg 66deg 640m',t:tg(-30,0,0),src:['Arch of Titus','https://en.wikipedia.org/wiki/Arch_of_Titus'],src2:['Luke 21:5-6',BG('NIV','Luke+21%3A5-6')],
+  en:['What happened to it','Jesus said not one stone would be left on another (Luke 21:6) ◎. Rome burned the temple in AD 70; the Arch of Titus shows its lampstand and table carried in triumph ◎. The great platform walls still stand in part ◎.'],
+  ko:['무너진 성전','예수께서는 돌 하나도 돌 위에 남지 않으리라고 말씀하셨습니다(눅 21:6) ◎. 주후 70년 로마군이 성전을 불태웠고, 로마의 티투스 개선문에는 등잔대와 상을 메고 가는 장면이 남아 있습니다 ◎. 기단 석축의 일부는 지금도 서 있습니다 ◎.']}
+];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 들어감: 오른쪽(동) 문<br><b style=\"color:#55a0ff\">▶</b> 돌아서 나옴: 왼쪽(서) 문<br><a href=\"https://www.sefaria.org/Mishnah_Middot.2.2\" target=\"_blank\" rel=\"noopener\">미돗 2:2</a> ○ · 길 모양 △", "en": "<b style=\"color:#ff5348\">▶</b> In: right (east) gate<br><b style=\"color:#55a0ff\">▶</b> Round and out: left (west)<br><a href=\"https://www.sefaria.org/Mishnah_Middot.2.2\" target=\"_blank\" rel=\"noopener\">Middot 2:2</a> ○ · path △"};
+const UI={
+ en:{title:"Herod's Temple (high finish)",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'Platform  about 488 × 315 m\nSanctuary front  100 × 100 cubits (52.5 m)\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'◎ finds and Bible text  ○ Josephus and the Mishnah  △ our estimate · The temple of Jesus\' day'},
+ ko:{title:'헤롯 성전 (고화질)',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'기단  약 488 × 315 m\n성전 정면  100 × 100규빗 (52.5 m)\n1규빗  52.5 cm (추정)\n사람  170 cm\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'◎ 유물·성경  ○ 요세푸스·미쉬나  △ 추정 · 예수님 시대의 성전'}
+};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "255.15 0.79 0.00", "E": "0.00 0.79 184.80", "S": "-301.88 0.79 0.00", "W": "0.00 0.79 -166.95"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
+function pics(s){
+  const box=card.querySelector('.pics'); box.textContent='';
+  for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
+    m.src=x.f; m.alt=x[lang]; c.textContent=x[lang];
+    if(x.lic){const a=document.createElement('a');a.href=x.lic;a.target='_blank';a.rel='noopener';a.textContent=lang==='ko'?'라이선스':'License';c.append(' · ',a);}
+    f.append(m,c); box.append(f); }
+}
+function roof(hidden){
+  if(!mv.model)return;
+  for(const m of mv.model.materials){ if(['roof_stone','roof_cedar','ceiling','roof_tile','roof_wall','roof_joint','roof_gold','roof_goldrib','roof_dark'].includes(m.name)){
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
+}
+// the two interior numbers would pile onto the sanctuary from far away; they appear when you come closer
+mv.addEventListener('camera-change',()=>{const far=mv.getCameraOrbit().radius>300; dots[6].style.display=dots[7].style.display=far?'none':'';});
+function fill(){
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot+' · '+{'en': 'Terrain: SRTM elevation of today\u2019s ground (AWS Terrain Tiles), outline © OpenStreetMap. The valleys were deeper in the 1st century; ground beside the walls is levelled △.', 'ko': '지형: 현대 지표면의 SRTM 고도 자료(AWS Terrain Tiles), 위치 © OpenStreetMap. 1세기의 골짜기는 지금보다 깊었고, 성벽 바로 옆 땅은 평평하게 손봤습니다 △.'}[lang]; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
+  if(cur<0){card.hidden=true;return;}
+  pics(S[cur]);
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
+  card.querySelectorAll('a.more').forEach(x=>x.remove());
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+}
+function home(){
+  const r=$('mv').clientWidth/$('mv').clientHeight;
+  mv.cameraTarget='-16m 8m 5m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 1200m':'-65deg 57deg 860m';
+}
+function show(i){
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
+}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+$('close').onclick=close;
+// one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
+function ground(){
+  close();
+  mv.cameraTarget='0m 24m -11m'; mv.cameraOrbit='0deg 104.2deg 78m'; mv.fieldOfView='45deg';
+}
+$('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
+// seen from below.
+const FLOOR=['pave','pave_b','floor_a','terrace','terrace_step'];
+let below=false;
+function under(force){
+  if(!mv.model)return;
+  const o=mv.getCameraOrbit(), t=mv.getCameraTarget(), b=t.y+o.radius*Math.cos(o.phi)<-30;
+  if(b===below&&!force)return; below=b;
+  for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
+  mv.shadowIntensity=b?0:1.1; mv.exposure=b?2.2:1.15;
+}
+mv.addEventListener('camera-change',()=>under());
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
