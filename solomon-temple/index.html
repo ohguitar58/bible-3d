@@ -18,7 +18,7 @@
   .dot.on{background:#e9c46a;color:#201810}
   #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
   #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
-  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{white-space:pre-line;margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
   #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
   #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
@@ -58,7 +58,7 @@
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=6" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 200m" camera-target="0m 3m 13m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
@@ -79,11 +79,11 @@ const S=[
   en:['The temple on Mount Moriah','Begun in Solomon\'s 4th year and built over seven years (1 Kgs 6:1, 38; 2 Chr 3:1). No remains of the building itself have been found. ◎ the text / △ exact spot and appearance'],
   ko:['모리아 산의 성전','솔로몬 4년에 짓기 시작해 7년 걸렸습니다(왕상 6:1, 38; 대하 3:1). 성전 자체의 유적은 아직 발견된 것이 없습니다. ◎ 본문 / △ 정확한 위치와 모습']},
  {p:at(-22.6,6,13),o:'-62deg 72deg 62m',t:tg(0,-6,13),...V('1 Kings 6:2-10','열왕기상 6:2-10','1+Kings+6%3A2-10'),src2:AIN,
-  en:['The house and its porch','60 × 20 × 30 cubits (about 31.5 × 10.5 × 15.8 m), a porch in front, three floors of side rooms (1 Kgs 6:2-10). The plan resembles the Ain Dara temple in Syria ○. Porch height differs by text (2 Chr 3:4: the Hebrew text has 120 cubits; NIV follows other ancient versions with 20). It is drawn level with the house, 30 cubits △. ◎ sizes'],
-  ko:['성전 건물과 현관','길이 60, 너비 20, 높이 30규빗(약 31.5 × 10.5 × 15.8 m), 앞에 현관, 옆에 3층 골방(왕상 6:2-10). 시리아 아인 다라 신전과 구조가 닮았습니다 ○. 현관 높이는 본문에 따라 다릅니다(대하 3:4, 히브리어 본문은 120규빗, NIV 등은 다른 고대 번역을 따라 20규빗). 여기서는 건물과 같은 30규빗으로 그렸습니다 △. ◎ 크기']},
+  en:['The house and its porch','60 × 20 × 30 cubits (about 31.5 × 10.5 × 15.8 m), a porch in front, three floors of side rooms (1 Kgs 6:2-10). The plan resembles the Ain Dara temple in Syria ○. Porch height differs by text (2 Chr 3:4: the Hebrew text has 120 cubits; NIV follows other ancient versions with 20). It is drawn level with the house, 30 cubits △. ◎ sizes\n\nThe three storeys around the sides and back are side chambers (1 Kgs 6:5-10) ◎. They were likely storerooms and treasuries for temple vessels and offerings (1 Kgs 7:51; 1 Chr 28:11-12) △. The door was on the south side, with a winding stair to the upper floors (1 Kgs 6:8) ◎. NIV calls it the door of the lowest floor; the Hebrew text says the middle one. The door and stair are drawn here; their shape is our estimate △.'],
+  ko:['성전 건물과 현관','길이 60, 너비 20, 높이 30규빗(약 31.5 × 10.5 × 15.8 m), 앞에 현관, 옆에 3층 골방(왕상 6:2-10). 시리아 아인 다라 신전과 구조가 닮았습니다 ○. 현관 높이는 본문에 따라 다릅니다(대하 3:4, 히브리어 본문은 120규빗, NIV 등은 다른 고대 번역을 따라 20규빗). 여기서는 건물과 같은 30규빗으로 그렸습니다 △. ◎ 크기\n\n옆과 뒤를 두른 3층 구조가 골방입니다(왕상 6:5-10) ◎. 성전 기구와 예물을 두는 창고·보물 곳간으로 쓴 것으로 봅니다(왕상 7:51; 대상 28:11-12) △. 문은 남쪽에 있었고 나사 모양 층계로 위층에 올라갔습니다(왕상 6:8) ◎. 개역 성경은 "중층" 골방의 문, NIV는 "아래층" 문이라고 옮깁니다. 문과 층계의 생김새는 추정입니다 △.']},
  {p:at(-8.6,-49,20),o:'0deg 90deg 26m',t:tg(0,-46,19),...V('1 Kings 7:15-22','열왕기상 7:15-22','1+Kings+7%3A15-22'),
-  en:['The two pillars, Jachin and Boaz','Two bronze pillars, Jachin on the south, Boaz on the north (1 Kgs 7:15-22). Kings gives 18 cubits, Chronicles 35 (2 Chr 3:15). Drawn at 18. ◎ / △ where they stood'],
-  ko:['두 기둥 야긴과 보아스','놋 기둥 둘, 남쪽이 야긴, 북쪽이 보아스입니다(왕상 7:15-22). 높이는 열왕기 18규빗, 역대하는 35규빗이라 적습니다(대하 3:15). 여기서는 18규빗으로 그렸습니다. ◎ / △ 서 있던 자리']},
+  en:['The two pillars, Jachin and Boaz','Two bronze pillars, Jachin on the south, Boaz on the north (1 Kgs 7:15-22). Kings gives 18 cubits, Chronicles 35 (2 Chr 3:15). Drawn at 18. ◎ / △ where they stood\n\nOnly Solomon\'s temple has pillars with names (1 Kgs 7:15-22; 2 Chr 3:15-17) ◎. Jachin means "he establishes" and Boaz "in him is strength": read together, a statement that God establishes his house △. They stood free and probably carried no roof △. Bronze, 18 cubits with 5-cubit capitals, decorated with lilies and pomegranates; the Babylonians broke them up and carried the bronze away (2 Kgs 25:13) ◎.'],
+  ko:['두 기둥 야긴과 보아스','놋 기둥 둘, 남쪽이 야긴, 북쪽이 보아스입니다(왕상 7:15-22). 높이는 열왕기 18규빗, 역대하는 35규빗이라 적습니다(대하 3:15). 여기서는 18규빗으로 그렸습니다. ◎ / △ 서 있던 자리\n\n이름이 붙은 기둥은 솔로몬 성전 기록에만 나옵니다(왕상 7:15-22; 대하 3:15-17) ◎. 야긴은 "그가 세우신다", 보아스는 "그 안에 힘이 있다"는 뜻으로, 함께 읽으면 하나님이 자기 집을 세우신다는 선언입니다 △. 지붕을 받치지 않고 홀로 선 기둥이었던 것으로 보입니다 △. 놋으로 만든 18규빗 기둥에 5규빗 머리를 얹고 백합과 석류로 꾸몄으며, 바벨론이 깨뜨려 놋을 가져갔습니다(왕하 25:13) ◎.']},
  {p:at(0,-73,12),o:'-38deg 62deg 34m',t:tg(-4,-73,5),...V('2 Chronicles 4:1','역대하 4:1','2+Chronicles+4%3A1'),
   en:['The bronze altar','20 cubits square and 10 high (2 Chr 4:1). ◎ size / △ shape and ramp'],
   ko:['놋 제단','가로세로 20규빗, 높이 10규빗(대하 4:1). ◎ 크기 / △ 모양과 경사로']},
