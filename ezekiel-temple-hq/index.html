@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(matchMedia('(max-width:600px),(max-height:500px)').matches&&devicePixelRatio>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2});</script><title>Ezekiel's Temple (never built)</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h1 small{display:block;font-size:11.5px;line-height:15px;font-weight:600;color:#e9c46a;white-space:nowrap}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
+  #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="temple.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 900m" camera-target="0m 5m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
+<nav id="list"></nav>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const BG=(v,r)=>'https://www.biblegateway.com/passage/?version='+v+'&search='+r;
+const V=(en,ko,ref)=>({src:[en,BG('NIV',ref)],kosrc:[ko,BG('KLB',ref)]});
+const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
+// p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
+const S=[
+ {p:at(150,-247,11),o:'-62deg 66deg 120m',t:tg(60,-240,6),...V('Ezekiel 40:5','에스겔 40:5','Ezekiel+40%3A5'),src2:['Ezekiel 42:15-20',BG('NIV','Ezekiel+42%3A15-20')],
+  en:['The outer wall','One rod thick and one rod high, six long cubits, about 3.2 m (40:5) ◎. The whole square measures 500 on each side (42:15-20). The Hebrew text says rods, the Greek says cubits; 500 cubits, about 262 m, is drawn △.'],
+  ko:['바깥 담','두께와 높이가 각각 한 장대, 긴 규빗 6, 약 3.2 m입니다(40:5) ◎. 전체는 한 변이 500인 정사각형입니다(42:15-20). 히브리어 본문은 "장대", 헬라어역은 "규빗"이라 읽는데, 여기서는 500규빗(약 262 m)으로 그렸습니다 △.']},
+ {p:at(-225,0,20),o:'-60deg 50deg 70m',t:tg(-225,0,8),roof:1,...V('Ezekiel 40:6-16','에스겔 40:6-16','Ezekiel+40%3A6-16'),
+  en:['Three outer gates','East, north and south gates, each 50 × 25 cubits, with three guard rooms 6 cubits square on each side and palm decorations (40:6-27) ◎. The "60 cubits" of 40:14 is a hard reading △. The roofs are lifted here.'],
+  ko:['바깥문 셋','동쪽, 북쪽, 남쪽 문은 각각 길이 50, 너비 25규빗이고 양쪽에 가로세로 6규빗의 문지기 방이 셋씩 있으며 종려나무로 장식했습니다(40:6-27) ◎. 40:14의 "60규빗"은 본문이 어렵습니다 △. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:at(0,-106,9),o:'-28deg 72deg 48m',t:tg(0,-100,8),...V('Ezekiel 40:22-31','에스겔 40:22-31','Ezekiel+40%3A22-31'),
+  en:['Seven steps, then eight','Seven steps lead up to each outer gate (40:22) and eight to each inner gate (40:31) ◎. Each court is higher than the one before. The height of a step is our estimate △.'],
+  ko:['계단: 일곱과 여덟','바깥문에는 일곱 계단(40:22), 안뜰 문에는 여덟 계단(40:31)을 올라갑니다 ◎. 안으로 들어갈수록 높아집니다. 계단 한 단의 높이는 추정입니다 △.']},
+ {p:at(0,0,22),o:'-34deg 58deg 40m',t:tg(0,-2,13),...V('Ezekiel 43:13-17','에스겔 43:13-17','Ezekiel+43%3A13-17'),src2:['Ezekiel 40:47',BG('NIV','Ezekiel+40%3A47')],
+  en:['The inner court and the stepped altar','A court 100 cubits square (40:47) ◎. The altar rises in stages to a hearth 12 cubits square with four horns, its steps facing east (43:13-17) ◎.'],
+  ko:['안뜰과 층층 제단','가로세로 100규빗의 뜰입니다(40:47) ◎. 제단은 층층이 올라가 가로세로 12규빗의 화덕에 네 뿔이 있고 계단은 동쪽을 향합니다(43:13-17) ◎.']},
+ {p:at(0,51,36),o:'0deg 80deg 55m',t:tg(0,56,24),...V('Ezekiel 40:48-49','에스겔 40:48-49','Ezekiel+40%3A48-49'),
+  en:['The porch','20 cubits wide and 11 deep in the Hebrew text, 12 in the Greek, with pillars by the jambs (40:48-49) △. The ten steps also come from the Greek text △. Height is not given △.'],
+  ko:['현관','너비 20규빗, 깊이는 히브리어 11, 헬라어역 12규빗이며 문벽 곁에 기둥이 있습니다(40:48-49) △. 계단 열 개도 헬라어역에 나옵니다 △. 높이는 기록이 없습니다 △.']},
+ {p:at(0,94,17),o:'-40deg 32deg 55m',t:tg(0,106,14),roof:1,...V('Ezekiel 41:1-4','에스겔 41:1-4','Ezekiel+41%3A1-4'),src2:['Ezekiel 41:18-22',BG('NIV','Ezekiel+41%3A18-22')],
+  en:['The Holy Place and the Most Holy','The main hall is 40 × 20 cubits and the inner room 20 × 20, as in Solomon\'s temple (41:1-4) ◎. Palm trees and cherubim are carved on the walls, and a wooden altar stands before the inner room (41:18-22) ◎. Only the palms are drawn △.'],
+  ko:['성소와 지성소','성소는 40×20규빗, 지성소는 20×20규빗으로 솔로몬 성전과 같습니다(41:1-4) ◎. 벽에는 그룹과 종려나무가 새겨져 있고 지성소 앞에는 나무 제단이 있습니다(41:18-22) ◎. 여기서는 종려나무만 그렸습니다 △.']},
+ {p:at(23,120,28),o:'66deg 44deg 55m',t:tg(12,105,18),roof:1,...V('Ezekiel 41:5-11','에스겔 41:5-11','Ezekiel+41%3A5-11'),
+  en:['Side rooms in three storeys','Around the house are side rooms on three levels, thirty on each (41:5-11) ◎. How they were divided is unclear; the layout drawn here is our estimate △.'],
+  ko:['3층 골방','성전 둘레에 3층 골방이 있고 층마다 30칸입니다(41:5-11) ◎. 칸을 어떻게 나누었는지는 분명하지 않아 여기 그린 배치는 추정입니다 △.']},
+ {p:at(0,-249,14),o:'0deg 78deg 70m',t:tg(0,-240,8),...V('Ezekiel 43:1-5','에스겔 43:1-5','Ezekiel+43%3A1-5'),src2:['Ezekiel 44:1-2',BG('NIV','Ezekiel+44%3A1-2')],
+  en:['The glory returns; the east gate is shut','Ezekiel saw the glory of the Lord come back from the east and fill the temple (43:1-5) ◎. Because the Lord had entered through it, the outer east gate was to stay shut (44:1-2) ◎.'],
+  ko:['돌아온 영광과 닫힌 동문','에스겔은 여호와의 영광이 동쪽에서 돌아와 성전에 가득한 것을 보았습니다(43:1-5) ◎. 여호와께서 그 문으로 들어오셨으므로 바깥 동문은 닫아 두라고 했습니다(44:1-2) ◎.']},
+ {fate:1,p:'0 0 0',o:"-65deg 57deg 900m",t:'0m 0m 0m',src:["Ezekiel 40:1-4","https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+40%3A1-4"],kosrc:["에스겔 40:1-4","https://www.biblegateway.com/passage/?version=KLB&search=Ezekiel+40%3A1-4"],src2:["Ezekiel 43:10-11","https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+43%3A10-11"],src3:["Exodus 25:40","https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A40"],src4:["1 Chronicles 28:11-19","https://www.biblegateway.com/passage/?version=NIV&search=1+Chronicles+28%3A11-19"],
+  en:["What happened to this temple","It was never built. The text says God showed Ezekiel this temple in a vision on a very high mountain (40:1-4) and told him to describe it to Israel, so that they would be ashamed of their sins and follow its design (43:10-11). Moses was also shown a pattern for the tabernacle (Ex 25:40), and David said the plans for Solomon's temple came from the Lord's hand (1 Chr 28:11-19) ◎. Readers differ on whether it is a plan still to be built or a picture of restoration ○."],
+  ko:["이 성전은 어떻게 되었나","실제로 지어진 적이 없습니다. 본문에 따르면 하나님이 에스겔을 매우 높은 산으로 데려가 환상으로 이 성전을 보여 주셨고(40:1-4), 이스라엘에게 알려 그들이 죄를 부끄러워하고 그 설계를 따르게 하라고 하셨습니다(43:10-11). 모세도 성막의 양식을 보았고(출 25:40), 다윗은 솔로몬 성전의 설계를 여호와의 손으로 알게 되었다고 말했습니다(대상 28:11-19) ◎. 앞으로 지어질 설계도인지, 회복을 그린 상징인지는 해석이 갈립니다 ○."]}
+];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 북문으로 들어가 남문으로<br><b style=\"color:#55a0ff\">▶</b> 남문으로 들어가 북문으로<br><a href=\"https://www.biblegateway.com/passage/?version=KLB&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">겔 46:9</a> ◎ · 길 모양 △", "en": "<b style=\"color:#ff5348\">▶</b> In north, out south<br><b style=\"color:#55a0ff\">▶</b> In south, out north<br><a href=\"https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">Ezek 46:9</a> ◎ · path △"};
+const UI={
+ en:{title:"Ezekiel's Temple (high finish)",sub:'Never built: a temple seen in a vision',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'This temple was never built.\nEzekiel saw it in a vision (Ezek 40-42).\nOuter square  500 × 500 cubits (262 m)\n1 long cubit  52.5 cm\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'A vision, never built · ◎ the text  ○ scholars\' reading  △ hard text or our estimate'},
+ ko:{title:'에스겔 성전 (고화질)',sub:'실제로 지어진 적 없는 환상의 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'이 성전은 실제로 지어진 적이 없습니다.\n에스겔이 환상으로 본 성전입니다(겔 40-42장).\n바깥 사각형  500 × 500규빗 (262 m)\n긴 1규빗  52.5 cm\n사람  1.70 m\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'지어진 적 없는 환상 · ◎ 본문  ○ 학자 해석  △ 본문 난해·추정'}
+};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "181.12 0.79 0.00", "E": "0.00 0.79 157.50", "S": "-181.12 0.79 0.00", "W": "0.00 0.79 -157.50"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
+function pics(s){
+  const box=card.querySelector('.pics'); box.textContent='';
+  for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
+    m.src=x.f; m.alt=x[lang]; c.textContent=x[lang];
+    if(x.lic){const a=document.createElement('a');a.href=x.lic;a.target='_blank';a.rel='noopener';a.textContent=lang==='ko'?'라이선스':'License';c.append(' · ',a);}
+    f.append(m,c); box.append(f); }
+}
+function roof(hidden){
+  if(!mv.model)return;
+  for(const m of mv.model.materials){ if(['roof_stone','roof_cedar','ceiling','roof_tile','roof_wall','roof_joint','roof_gold','roof_goldrib','roof_dark'].includes(m.name)){
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
+}
+// the two interior numbers would pile onto the sanctuary from far away; they appear when you come closer
+mv.addEventListener('camera-change',()=>{const far=mv.getCameraOrbit().radius>300; dots[5].style.display=far?'none':'';});
+function fill(){ 
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').innerHTML=u.title+'<small>'+u.sub+'</small>'; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
+  if(cur<0){card.hidden=true;return;}
+  pics(S[cur]);
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
+  card.querySelectorAll('a.more').forEach(x=>x.remove());
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+}
+function home(){
+  const r=$('mv').clientWidth/$('mv').clientHeight;
+  mv.cameraTarget='0m 5m 0m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 900m':'-65deg 57deg 560m';
+}
+function show(i){
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
+}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+$('close').onclick=close;
+// one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
+function ground(){
+  close();
+  mv.cameraTarget='0m 10m -10m'; mv.cameraOrbit='0deg 95deg 55m'; mv.fieldOfView='45deg';
+}
+$('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
+// seen from below.
+const FLOOR=['ground','pave','pave_b','floor_a','terrace','terrace_step'];
+let below=false;
+function under(force){
+  if(!mv.model)return;
+  const o=mv.getCameraOrbit(), t=mv.getCameraTarget(), b=t.y+o.radius*Math.cos(o.phi)<0.3;
+  if(b===below&&!force)return; below=b;
+  for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
+  mv.shadowIntensity=0; mv.exposure=b?2.2:1.15;
+}
+mv.addEventListener('camera-change',()=>under());
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
