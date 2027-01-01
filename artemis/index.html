@@ -17,9 +17,14 @@
   .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
   .dot.on{background:#e9c46a;color:#201810}
   #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
-  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:46%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
   #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
   footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
   @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
   /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
@@ -27,11 +32,16 @@
     html,body{height:auto;overflow-x:hidden;overflow-y:auto}
     body{display:block}
     header{position:sticky;top:0;z-index:5}
-    model-viewer{display:block;height:78vh;height:78svh}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(9,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
     #specs{position:static;margin:8px 10px 0}
     #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
     #card[hidden]{display:none}
-    main:has(#card:not([hidden])) model-viewer{height:56vh;height:56svh}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
     main:has(#card:not([hidden])) #specs{display:none}
     footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   }
@@ -46,8 +56,9 @@
   camera-orbit="-38deg 70deg 270m" camera-target="0m 8m 8m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+<nav id="list"></nav>
 <div id="specs"></div>
-<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><p><a target="_blank" rel="noopener"></a></p></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
 </main>
 <footer id="foot"></footer>
 <script>
@@ -61,6 +72,7 @@ const PL='https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02
 // position (glTF), orbit, target, hide roof
 const S=[
  {p:'-12 1.4 61.2',o:'-25deg 72deg 75m',t:'-10m 3m 55m',src:['Princeton Encyclopedia',PE],
+  img:[{f:'photo-recon.jpg',en:'An older imagined reconstruction of the temple (Public domain, Wikimedia Commons). Its details differ from this model.',ko:'예전에 그린 신전 복원 상상도 (퍼블릭 도메인, Wikimedia Commons). 세부는 이 3D 모델과 다릅니다.'}],
   en:['Stepped platform','The column floor measured about 115 × 55 m ○, and the 4th-century floor stood 2.68 m higher than the older temple\'s ○. The number of steps is uncertain; ten is shown △.'],
   ko:['계단식 기단','기둥이 서는 바닥은 약 115 × 55 m ○이고, 주전 4세기 신전의 바닥은 옛 신전보다 2.68 m 높았습니다 ○. 계단 수는 확실하지 않아 10단으로 그렸습니다 △.']},
  {p:'-26 12 20',o:'0deg 8deg 250m',t:'0m 0m 0m',roof:1,src:['Ohnesorg review',CH],
@@ -76,6 +88,7 @@ const S=[
   en:['Three windows in the gable','Three open holes, not glazed; Roman coins show a larger one in the centre and smaller ones at the sides ○. What was inside is uncertain. Proposed uses △: an epiphany window where the image or a priestess appeared to crowds at the altar, letting light in, and taking weight off the beam below. Statues of the Amazons of Greek myth may have stood between them △. Sizes are estimated.'],
   ko:['박공의 창 세 개','유리 없이 뚫린 구멍 세 개입니다. 로마 동전에는 가운데는 크게, 양옆은 작게 나타납니다 ○. 안에 무엇이 있었는지는 확실하지 않습니다. 추정되는 쓰임은 △ 신상이나 여사제가 제단의 군중에게 모습을 보이던 현현(顯現)의 창, 지붕 속으로 드는 빛, 아래 보의 무게 덜기입니다. 창 사이에 그리스 신화의 아마존 상이 서 있었을 수도 있습니다 △. 창의 크기는 추정입니다.']},
  {p:'0 6.5 -25.6',o:'8deg 72deg 34m',t:'0m 6m -26.4m',roof:1,src:['Acts 19:35',AC+'NIV'],kosrc:['사도행전 19:35',AC+'KLB'],
+  img:[{f:'photo-statue.jpg',en:'Cult statue of the Ephesian Artemis, 1st-century Roman copy. The many protuberances on her chest symbolize fertility. Ephesus Museum, Selçuk. Photo: Lutz Langer, CC BY-SA 3.0, Wikimedia Commons',ko:'에베소의 아데미 여신상, 1세기 로마 복제본. 가슴의 수많은 돌기는 풍요를 상징합니다. 에베소 박물관 소장. 사진: Lutz Langer, CC BY-SA 3.0, Wikimedia Commons',lic:'https://creativecommons.org/licenses/by-sa/3.0/'},{f:'photo-coin.jpg',en:"Silver cistophorus of Claudius (Ephesus mint, AD 41-54). The reverse shows the cult statue of Diana of the Ephesians, struck in Paul's lifetime. (Public domain, Wikimedia Commons)",ko:'클라우디우스 시대 은화 (에베소 주조, AD 41-54). 뒷면에 에베소의 아데미 여신상이 새겨져 있습니다. 바울이 살던 시대에 만든 동전입니다. (Public domain, Wikimedia Commons)'}],
   en:['The image of Artemis','The town clerk spoke of her image "which fell from heaven" (Acts 19:35). This figure follows later Roman copies; its size, colours and place inside are uncertain △. The roof is lifted here.'],
   ko:['아데미 신상','서기장은 "제우스에게서 내려온 우상"을 말합니다 (행 19:35). 이 모습은 후대 로마 복제상을 따른 것이며 크기, 색, 놓인 자리는 추정입니다 △. 여기서는 지붕을 걷어 냈습니다.']},
  {p:'0 3 94.5',o:'-35deg 55deg 95m',t:'0m 2m 90m',src:['Princeton Encyclopedia',PE],
@@ -85,6 +98,7 @@ const S=[
   en:['People for scale','Each figure is 1.70 m tall: in front of the temple, on the steps, at a column base, beside the image and at the altar. In this city Demetrius the silversmith made silver shrines of Artemis (Acts 19:24).'],
   ko:['사람 크기','서 있는 사람은 모두 170 cm입니다. 신전 앞, 계단, 기둥 밑, 신상 옆, 제단에 세웠습니다. 이 도시의 은장색 데메드리오는 은으로 아데미의 신상 모형을 만들었습니다 (행 19:24).']},
  {p:'26 24 -50',o:'142deg 66deg 230m',t:'0m 10m -10m',src:['Wikipedia',"https://en.wikipedia.org/wiki/Temple_of_Artemis"],src2:['World History Encyclopedia','https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/'],
+  img:[{f:'photo-site.jpg',en:'The site of the Artemis temple today. The Wonder is gone; a single restored column stands. (Photo: Warren LeMay, CC BY-SA 2.0, Wikimedia Commons)',ko:'오늘날의 아르테미스 신전 터. 7대 불가사의의 신전은 사라지고 복원된 기둥 하나만이 서 있습니다. (사진: Warren LeMay, CC BY-SA 2.0, Wikimedia Commons)',lic:'https://creativecommons.org/licenses/by-sa/2.0/'}],
   en:['Why the temple disappeared','Herostratus burned the earlier temple in 356 BC, and the temple of Paul\'s day is the rebuild. Goths plundered and burned it in the AD 260s; how badly, and how far it was repaired, is uncertain. Around AD 400 it was closed and torn down (401 is one proposed date, disputed). Its stones were reused and river silt buried the site. Today a single column, put back up from fragments, marks the place.'],
   ko:['신전은 왜 사라졌나','주전 356년 헤로스트라투스가 이전 신전에 불을 질렀고, 바울 시대의 신전은 그 뒤에 다시 지은 것입니다. 주후 260년대에 고트족이 약탈하고 불태웠는데, 피해가 어느 정도였고 얼마나 복구했는지는 확실하지 않습니다. 주후 400년 무렵부터는 폐쇄되고 헐렸습니다(401년이라는 설이 있지만 논란이 있습니다). 돌은 다른 건축에 다시 쓰였고 터는 강의 퇴적토에 묻혔습니다. 지금은 조각들을 모아 다시 세운 기둥 하나가 그 자리를 알려 줍니다.']}
 ];
@@ -95,6 +109,14 @@ const UI={
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
 const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+function pics(s){
+  const box=card.querySelector('.pics'); box.textContent='';
+  for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
+    m.src=x.f; m.alt=x[lang]; c.textContent=x[lang];
+    if(x.lic){const a=document.createElement('a');a.href=x.lic;a.target='_blank';a.rel='noopener';a.textContent=lang==='ko'?'라이선스':'License';c.append(' · ',a);}
+    f.append(m,c); box.append(f); }
+}
 function roof(hidden){
   if(!mv.model)return;
   for(const m of mv.model.materials){ if(['marble_roof','roof_tile','roof_marble','roof_dark','accent','ceiling'].includes(m.name)){
@@ -103,8 +125,10 @@ function roof(hidden){
 function fill(){
   const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
   if(cur<0){card.hidden=true;return;}
-  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('a');
+  pics(S[cur]);
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
   card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
   a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
   card.querySelectorAll('a.more').forEach(x=>x.remove());
@@ -113,11 +137,12 @@ function fill(){
 function home(){
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='0m 8m 12m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<0.9?'-22deg 68deg 360m':'-38deg 70deg 270m';
+  mv.cameraOrbit=r<1.15?'-22deg 68deg 360m':'-38deg 70deg 270m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
