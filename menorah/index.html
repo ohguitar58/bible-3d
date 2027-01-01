@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성막 등잔대(메노라) 3D (출 25:31-40) · Tabernacle Lampstand</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="menorah.glb?v=1" alt="성막 등잔대 3D 모델, 금 등잔대에 가지 여섯과 등잔 일곱, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="14deg 80deg 4.6m" camera-target="-0.25m 0.82m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 0.6m" max-camera-orbit="auto 180deg 9m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-lamp" data-position="0.41 1.575 0.07" data-normal="0 0 1" data-visibility-attribute="visible" data-card="lamp" aria-label="등잔 일곱 · Seven lamps">1</button>
+  <button class="dot" slot="hotspot-branch" data-position="-0.44 0.97 0.03" data-normal="0 0 1" data-visibility-attribute="visible" data-card="branch" aria-label="가지 여섯 · Six branches">2</button>
+  <button class="dot" slot="hotspot-cup" data-position="0 1.355 0.045" data-normal="0 0 1" data-visibility-attribute="visible" data-card="cup" aria-label="살구꽃 모양 잔 · Almond-blossom cups">3</button>
+  <button class="dot" slot="hotspot-knob" data-position="0 0.744 0.06" data-normal="0 0 1" data-visibility-attribute="visible" data-card="knob" aria-label="가지 밑 꽃받침 · Knobs under the branches">4</button>
+  <button class="dot" slot="hotspot-gold" data-position="0 0.40 0.035" data-normal="0 0 1" data-visibility-attribute="visible" data-card="gold" aria-label="순금 한 덩이 · One piece of pure gold">5</button>
+  <button class="dot" slot="hotspot-tool" data-position="0.56 0.05 0.20" data-normal="0 0 1" data-visibility-attribute="visible" data-card="tool" aria-label="불집게와 불똥 그릇 · Tongs and trays">6</button>
+  <div class="end" slot="hotspot-wid-a" data-position="-0.679 1.76 0"></div><div class="end" slot="hotspot-wid-b" data-position="0.679 1.76 0"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.0000 1.7600 0.0000" data-normal="0 0 1"><span class="full">너비 Width 약 136 cm △</span><span class="short">너비 약 136 cm △</span></div>
+  <div class="end" slot="hotspot-hei-a" data-position="0.86 0 0"></div><div class="end" slot="hotspot-hei-b" data-position="0.86 1.585 0"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.8600 0.7925 0.0000" data-normal="0 0 1"><span class="full">높이 Height 약 158 cm ○<br>(3규빗 cubits)</span><span class="short">높이 약 158 cm ○</span></div>
+  <div class="tag man" slot="hotspot-man" data-position="-1.05 -0.14 0">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>성막 등잔대 (출 25:31-40) · Tabernacle Lampstand</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">모세에게 보여주신 성막의 설계를 따릅니다<br>Follows Moses' tabernacle design</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">높이 Height · 약 3규빗 cubits · 158 cm ○<br>너비 Width · 약 136 cm △<br>성경에는 치수가 없습니다 · The Bible gives no size</div>
+<div class="note">◎ 성경 · ○ 전승·해석 · △ 추정<br>◎ Bible · ○ tradition, interpretation · △ our estimate</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="lamp" hidden><h2>등잔 일곱 · Seven lamps</h2><p>등잔 일곱을 만들어 그 앞쪽을 비추게 했습니다 (출 25:37; 민 8:1-4) ◎. 감람(올리브)을 찧어 짠 순수한 기름으로 저녁부터 아침까지 불을 밝혔습니다 (출 27:20-21; 레 24:1-4) ◎. 성소 안 남쪽, 진설병 상 맞은편에 두었습니다 (출 26:35) ◎. 끝이 오므라든 접시 모양 등잔은 고대 등잔을 본뜬 추정입니다 △.</p><p class="en">Seven lamps lit the space in front of it (Exod 25:37; Num 8:1-4) ◎. They burned pure pressed olive oil from evening to morning (Exod 27:20-21; Lev 24:1-4) ◎. It stood on the south side of the Holy Place, opposite the table (Exod 26:35) ◎. The pinched saucer shape follows ancient oil lamps, our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A37%3B+Exodus+27%3A20-21%3B+Numbers+8%3A1-4" target="_blank" rel="noopener">출 25:37 · 27:20-21</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A37%3B+Exodus+27%3A20-21%3B+Numbers+8%3A1-4" target="_blank" rel="noopener">Exod 25:37; 27:20-21</a></p></div>
+<div class="c" data-for="branch" hidden><h2>가지 여섯 · Six branches</h2><p>줄기 양옆으로 가지가 셋씩, 모두 여섯이 나왔습니다 (출 25:32) ◎. 본문은 가지가 둥근지 곧은지, 끝 높이가 같은지 말하지 않습니다. 둥글게 올라가 같은 높이에서 끝나는 모양은 로마의 티투스 개선문 부조(둘째 성전의 등잔대) 등 오랜 전통을 따른 것입니다 ○. 곧은 사선으로 그리는 해석도 있습니다 ○.</p><p class="en">Six branches came out of its sides, three on each side (Exod 25:32) ◎. The text does not say whether they were curved or straight, or ended level. The curved, level form follows an old tradition seen on the Arch of Titus in Rome (the Second Temple lampstand) ○. Others draw them as straight diagonals ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A32-33" target="_blank" rel="noopener">출 25:32-33</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A32-33" target="_blank" rel="noopener">Exod 25:32-33</a></p></div>
+<div class="c" data-for="cup" hidden><h2>살구꽃 모양 잔 · Almond-blossom cups</h2><p>가지마다 살구(아몬드)꽃 모양의 잔 셋과 꽃받침, 꽃이 있고, 가운데 줄기에는 넷이 있었습니다 (출 25:33-34) ◎. 잔을 어느 높이에 놓았는지, 꽃잎 모양은 어떠했는지는 추정입니다 △.</p><p class="en">Each branch had three cups shaped like almond blossoms, with buds and flowers; the central shaft had four (Exod 25:33-34) ◎. Where they sat and the exact petal shape are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A33-34" target="_blank" rel="noopener">출 25:33-34</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A33-34" target="_blank" rel="noopener">Exod 25:33-34</a></p></div>
+<div class="c" data-for="knob" hidden><h2>가지 밑 꽃받침 · Knobs under the branches</h2><p>가지 두 개씩 뻗어 나오는 자리 아래에 꽃받침(둥근 마디)이 하나씩, 모두 셋 있었습니다. 가지와 꽃받침은 줄기와 한 덩이였습니다 (출 25:35-36) ◎.</p><p class="en">A bud sat under each of the three pairs of branches, all of one piece with the shaft (Exod 25:35-36) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A35-36" target="_blank" rel="noopener">출 25:35-36</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A35-36" target="_blank" rel="noopener">Exod 25:35-36</a></p></div>
+<div class="c" data-for="gold" hidden><h2>순금 한 덩이 · One piece of pure gold</h2><p>밑판과 줄기, 잔과 꽃받침과 꽃까지 순금을 쳐서 한 덩이로 만들었습니다 (출 25:31, 36) ◎. 도구까지 순금 한 달란트(약 34 kg ○)가 들었습니다 (출 25:39). 하나님은 산에서 보여주신 양식대로 만들라고 하셨고 (출 25:40), 브살렐이 만들었습니다 (출 37:17-24) ◎. 크기는 기록이 없어 유대 전승의 높이 3규빗(탈무드 메나호트 28b)을 따랐고 ○, 세 발 밑판의 모양은 추정입니다 △. 훗날 솔로몬 성전에는 등잔대 열 개를 두었습니다 (왕상 7:49).</p><p class="en">Base, shaft, cups, buds and flowers were hammered from pure gold as one piece (Exod 25:31, 36) ◎. With its tools it took a talent of gold, about 34 kg ○ (Exod 25:39). God told Moses to make it after the pattern shown on the mountain (25:40), and Bezalel made it (37:17-24) ◎. No size is given; we follow the Jewish tradition of 3 cubits high (Talmud, Menahot 28b) ○. The three-footed base is our estimate △. Solomon's temple later had ten lampstands (1 Kgs 7:49).</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A31-40" target="_blank" rel="noopener">출 25:31-40</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A31-40" target="_blank" rel="noopener">Exod 25:31-40</a></p></div>
+<div class="c" data-for="tool" hidden><h2>불집게와 불똥 그릇 · Tongs and trays</h2><p>심지를 다듬는 불집게와 불똥 그릇도 순금으로 만들었습니다 (출 25:38) ◎. 모양과 놓인 자리는 추정입니다 △.</p><p class="en">Its wick trimmers and trays were also pure gold (Exod 25:38) ◎. Their shape and where they lie are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A38" target="_blank" rel="noopener">출 25:38</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A38" target="_blank" rel="noopener">Exod 25:38</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='-0.25m 0.82m 0m';
+    m.cameraOrbit='14deg 80deg '+(a<1?Math.min(9,Math.max(4.6,3.15/a)):5.0).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+</body>
+</html>
