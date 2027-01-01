@@ -35,7 +35,7 @@
     model-viewer{display:block;height:56vh;height:56svh}
     #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
     #list button{min-height:40px;font-size:12px}
-    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-template-rows:none;gap:3px}
     main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
     main:has(#card:not([hidden])) #list span{display:none}
     #specs{position:static;margin:8px 10px 0}
@@ -47,15 +47,21 @@
   }
   #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
   @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=2" camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="-40deg 62deg 110m" camera-target="0m 3m 13m" field-of-view="30deg"
+<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 200m" camera-target="0m 3m 13m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -94,14 +100,19 @@ const S=[
   en:['What happened to it','Pharaoh Shishak took the temple treasures in Rehoboam\'s 5th year (1 Kgs 14:25-26), and Babylon burned the temple around 586 BC (2 Kgs 25:8-17). Jerusalem is not among the names that survive on Shishak\'s Karnak list. ◎ / ○ Karnak relief'],
   ko:['성전은 어떻게 되었나','르호보암 5년에 애굽 왕 시삭이 성전 보물을 가져갔고(왕상 14:25-26), 주전 586년경 바벨론이 성전을 불태웠습니다(왕하 25:8-17). 카르낙의 시삭 원정 명단에 남아 있는 지명 중 예루살렘은 없습니다. ◎ / ○ 카르낙 부조']}
 ];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 예배자 (△ 추정)<br><b style=\"color:#55a0ff\">▶</b> 제사장 (<a href=\"https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A17-21\" target=\"_blank\" rel=\"noopener\">출 30:17-21</a>, 길 △)", "en": "<b style=\"color:#ff5348\">▶</b> Worshiper (△ estimate)<br><b style=\"color:#55a0ff\">▶</b> Priest (<a href=\"https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A17-21\" target=\"_blank\" rel=\"noopener\">Ex 30:17-21</a>, path △)"};
 const UI={
  en:{title:"Solomon's Temple",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'House  60 × 20 × 30 cubits (31.5 × 10.5 × 15.8 m)\nPillars  18 cubits + 5 capital\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m',foot:'◎ Bible text  ○ excavation and comparison  △ our estimate · 1 Kings 6-7, 2 Chronicles 3-4'},
  ko:{title:'솔로몬 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'성전  60 × 20 × 30규빗 (31.5 × 10.5 × 15.8 m)\n기둥  18규빗 + 머리 5규빗\n1규빗  52.5 cm (추정)\n사람  170 cm',foot:'◎ 성경 본문  ○ 발굴·비교 자료  △ 추정 · 왕상 6-7장, 대하 3-4장'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "33.60 0.79 13.12", "E": "0.00 0.79 70.35", "S": "-33.60 0.79 13.12", "W": "0.00 0.79 -37.80"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
 const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
 const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
 function pics(s){
   const box=card.querySelector('.pics'); box.textContent='';
   for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
@@ -115,25 +126,25 @@ function roof(hidden){
     const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
 }
 function fill(){
-  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
   items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
   if(cur<0){card.hidden=true;return;}
   pics(S[cur]);
   const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
-  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
   a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
   card.querySelectorAll('a.more').forEach(x=>x.remove());
-  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
 function home(){
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='0m 4m 13m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<1.15?'-40deg 58deg 165m':'-40deg 62deg 110m';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 200m':'-65deg 57deg 108m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
-  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
@@ -144,6 +155,8 @@ function ground(){
   mv.cameraTarget='0m 9m 24m'; mv.cameraOrbit='41.6deg 106.9deg 25.2m'; mv.fieldOfView='45deg';
 }
 $('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
 mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
