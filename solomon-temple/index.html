@@ -53,6 +53,7 @@
   @media (min-width:601px){ #legend{top:auto;bottom:10px} }
   #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+  #mv.near .cmp{display:none!important}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ const S=[
  {p:at(0,-10,34.5),o:'-40deg 62deg 95m',t:tg(0,-25,8),...V('1 Kings 6','열왕기상 6장','1+Kings+6'),
   en:['The temple on Mount Moriah','Begun in Solomon\'s 4th year and built over seven years (1 Kgs 6:1, 38; 2 Chr 3:1). No remains of the building itself have been found. ◎ the text / △ exact spot and appearance'],
   ko:['모리아 산의 성전','솔로몬 4년에 짓기 시작해 7년 걸렸습니다(왕상 6:1, 38; 대하 3:1). 성전 자체의 유적은 아직 발견된 것이 없습니다. ◎ 본문 / △ 정확한 위치와 모습']},
- {p:at(-22.6,6,13),o:'-62deg 72deg 62m',t:tg(0,-6,13),...V('1 Kings 6:2-10','열왕기상 6:2-10','1+Kings+6%3A2-10'),src2:AIN,
+ {p:at(-22.6,6,13),o:'-66deg 70deg 58m',t:tg(-8,-26,9),...V('1 Kings 6:2-10','열왕기상 6:2-10','1+Kings+6%3A2-10'),src2:AIN,
   en:['The house and its porch','60 × 20 × 30 cubits (about 31.5 × 10.5 × 15.8 m), a porch in front, three floors of side rooms (1 Kgs 6:2-10). The plan resembles the Ain Dara temple in Syria ○. Porch height differs by text (2 Chr 3:4: the Hebrew text has 120 cubits; NIV follows other ancient versions with 20). It is drawn level with the house, 30 cubits △. ◎ sizes\n\nThe three storeys around the sides and back are side chambers (1 Kgs 6:5-10) ◎. They were likely storerooms and treasuries for temple vessels and offerings (1 Kgs 7:51; 1 Chr 28:11-12) △. The door was on the south side, with a winding stair to the upper floors (1 Kgs 6:8) ◎. NIV calls it the door of the lowest floor; the Hebrew text says the middle one. The door and stair are drawn here; their shape is our estimate △.'],
   ko:['성전 건물과 현관','길이 60, 너비 20, 높이 30규빗(약 31.5 × 10.5 × 15.8 m), 앞에 현관, 옆에 3층 골방(왕상 6:2-10). 시리아 아인 다라 신전과 구조가 닮았습니다 ○. 현관 높이는 본문에 따라 다릅니다(대하 3:4, 히브리어 본문은 120규빗, NIV 등은 다른 고대 번역을 따라 20규빗). 여기서는 건물과 같은 30규빗으로 그렸습니다 △. ◎ 크기\n\n옆과 뒤를 두른 3층 구조가 골방입니다(왕상 6:5-10) ◎. 성전 기구와 예물을 두는 창고·보물 곳간으로 쓴 것으로 봅니다(왕상 7:51; 대상 28:11-12) △. 문은 남쪽에 있었고 나사 모양 층계로 위층에 올라갔습니다(왕상 6:8) ◎. 개역 성경은 "중층" 골방의 문, NIV는 "아래층" 문이라고 옮깁니다. 문과 층계의 생김새는 추정입니다 △.']},
  {p:at(-8.6,-49,20),o:'0deg 90deg 26m',t:tg(0,-46,19),...V('1 Kings 7:15-22','열왕기상 7:15-22','1+Kings+7%3A15-22'),
@@ -90,7 +91,7 @@ const S=[
  {p:at(-30,-38,9),o:'-55deg 62deg 24m',t:tg(-31,-28,4),...V('1 Kings 7:23-39','열왕기상 7:23-39','1+Kings+7%3A23-39'),
   en:['The Sea and the basins','A great bronze basin on twelve bulls, and ten basins on stands (1 Kgs 7:23-39). Kings says 2,000 baths, Chronicles 3,000 (2 Chr 4:5). ◎ / △ decoration details'],
   ko:['놋바다와 물두멍','소 열두 마리가 받친 큰 놋 물통과 받침 위 물두멍 열 개(왕상 7:23-39). 용량은 2,000밧, 역대하는 3,000밧입니다(대하 4:5). ◎ / △ 장식 세부']},
- {p:at(4.6,-12,7),o:'-24deg 42deg 13m',t:tg(2,-8,4),roof:1,...V('1 Kings 7:48-49','열왕기상 7:48-49','1+Kings+7%3A48-49'),
+ {p:at(4.6,-12,7),o:'0deg 30deg 24m',t:tg(0,-4,2),roof:1,...V('1 Kings 7:48-49','열왕기상 7:48-49','1+Kings+7%3A48-49'),
   en:['The Holy Place','Cedar walls overlaid with gold, the gold altar, the table of showbread and ten lampstands (1 Kgs 6:15-22; 7:48-49). Chronicles counts ten tables (2 Chr 4:8); one is shown. ◎ / △ layout. The roof is lifted here.'],
   ko:['성소','백향목에 금을 입힌 방, 금 분향단, 진설병 상, 등잔대 열 개(왕상 6:15-22; 7:48-49). 역대하는 상도 열 개라고 합니다(대하 4:8). 여기서는 하나만 그렸습니다. ◎ / △ 배치. 여기서는 지붕을 걷어 냈습니다.']},
  {p:at(0,23,15),o:'0deg 14deg 20m',t:tg(0,20,6),roof:1,...V('1 Kings 8:6-9','열왕기상 8:6-9','1+Kings+8%3A6-9'),
@@ -106,7 +107,7 @@ const S=[
 const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 예배자 (△ 추정)<br><b style=\"color:#55a0ff\">▶</b> 제사장 (<a href=\"https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A17-21\" target=\"_blank\" rel=\"noopener\">출 30:17-21</a>, 길 △)", "en": "<b style=\"color:#ff5348\">▶</b> Worshiper (△ estimate)<br><b style=\"color:#55a0ff\">▶</b> Priest (<a href=\"https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A17-21\" target=\"_blank\" rel=\"noopener\">Ex 30:17-21</a>, path △)"};
 const UI={
  en:{title:"Solomon's Temple",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'House  60 × 20 × 30 cubits (31.5 × 10.5 × 15.8 m)\nPillars  18 cubits + 5 capital\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m',foot:'◎ Bible text  ○ excavation and comparison  △ our estimate · 1 Kings 6-7, 2 Chronicles 3-4'},
- ko:{title:'솔로몬 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'성전  60 × 20 × 30규빗 (31.5 × 10.5 × 15.8 m)\n기둥  18규빗 + 머리 5규빗\n1규빗  52.5 cm (추정)\n사람  170 cm',foot:'◎ 성경 본문  ○ 발굴·비교 자료  △ 추정 · 왕상 6-7장, 대하 3-4장'}
+ ko:{title:'솔로몬 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'성전  60 × 20 × 30규빗 (31.5 × 10.5 × 15.8 m)\n기둥  18규빗 + 머리 5규빗\n1규빗  52.5 cm (추정)\n사람  1.70 m',foot:'◎ 성경 본문  ○ 발굴·비교 자료  △ 추정 · 왕상 6-7장, 대하 3-4장'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
@@ -147,6 +148,7 @@ function home(){
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  mv.classList.toggle('near',!s.fate&&parseFloat(s.o.split(' ')[2])<60);
   if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
