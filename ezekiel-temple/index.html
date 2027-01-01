@@ -129,7 +129,7 @@ function roof(hidden){
 }
 // the two interior numbers would pile onto the sanctuary from far away; they appear when you come closer
 mv.addEventListener('camera-change',()=>{const far=mv.getCameraOrbit().radius>300; dots[5].style.display=far?'none':'';});
-function fill(){ setTimeout(()=>window.ghost&&ghost(),0);
+function fill(){ 
   const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').innerHTML=u.title+'<small>'+u.sub+'</small>'; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
   items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
@@ -163,10 +163,7 @@ $('fate').onclick=()=>show(F);
 mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
-// never built: the buildings are drawn see-through, the ground and route arrows stay solid
-function ghost(){ if(!mv.model)return; for(const m of mv.model.materials){ if(['ground','pave','pave_b'].includes(m.name)||m.name.startsWith('route'))continue;
-  const c=m.pbrMetallicRoughness.baseColorFactor; if(c[3]===0)continue; m.setAlphaMode('BLEND'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],.5]); } }
-mv.addEventListener('load',()=>{setTimeout(ghost,0);roof(cur>=0&&!!S[cur].roof); under(true);});
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
 // The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
 // seen from below.
 const FLOOR=['ground','pave','pave_b','floor_a','terrace','terrace_step'];
