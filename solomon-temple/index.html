@@ -33,9 +33,9 @@
     body{display:block}
     header{position:sticky;top:0;z-index:5}
     model-viewer{display:block;height:56vh;height:56svh}
-    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:5px;margin:8px 8px 0}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
     #list button{min-height:40px;font-size:12px}
-    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(9,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
     main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
     main:has(#card:not([hidden])) #list span{display:none}
     #specs{position:static;margin:8px 10px 0}
@@ -64,8 +64,7 @@
 <script>
 const N=r=>'https://www.biblegateway.com/passage/?version=NIV&search='+r, K=r=>'https://www.biblegateway.com/passage/?version=KLB&search='+r;
 const AIN=['Ain Dara temple (BAS)','https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/searching-for-the-temple-of-king-solomon/'],
- SHI=['Shishak study (BAS)','https://www.biblicalarchaeology.org/daily/biblical-topics/hebrew-bible/did-pharaoh-sheshonq-attack-jerusalem/'],
- DAN=['Tel Dan excavations','https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/dan/'];
+ SHI=['Shishak study (BAS)','https://www.biblicalarchaeology.org/daily/biblical-topics/hebrew-bible/did-pharaoh-sheshonq-attack-jerusalem/'];
 const V=(en,ko,ref)=>({src:[en,N(ref)],kosrc:[ko,K(ref)]});
 const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
 // p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
@@ -91,9 +90,6 @@ const S=[
  {p:at(0,23,15),o:'0deg 14deg 20m',t:tg(0,20,6),roof:1,...V('1 Kings 8:6-9','열왕기상 8:6-9','1+Kings+8%3A6-9'),
   en:['The Most Holy Place and the Ark','A 20-cubit cube. Two cherubim 10 cubits high spread their wings over the Ark (1 Kgs 6:19-28; 8:6-9). ◎ / △ how the cherubim looked. The roof is lifted here.'],
   ko:['지성소와 언약궤','가로·세로·높이 20규빗. 10규빗 높이의 그룹 둘이 날개를 펴고, 그 아래 언약궤가 있었습니다(왕상 6:19-28; 8:6-9). ◎ / △ 그룹의 모습. 여기서는 지붕을 걷어 냈습니다.']},
- {p:at(36,-42,2),o:'-90deg 74deg 80m',t:tg(0,-10,10),...V('1 Kings 12:26-33','열왕기상 12:26-33','1+Kings+12%3A26-33'),src2:DAN,
-  en:['Jeroboam\'s golden calves','Fearing his people would turn back if they worshipped in Jerusalem, Jeroboam set up golden calves at Bethel and Dan (1 Kgs 12:26-33). A sacred precinct has been excavated at Dan. This view looks north, toward them. ◎ / ○ Dan (linking it to Jeroboam is the excavator\'s reading)'],
-  ko:['여로보암의 금송아지','북이스라엘 사람들이 예루살렘 성전에 올라가면 마음이 돌아설까 두려워, 벧엘과 단에 금송아지를 세웠습니다(왕상 12:26-33). 단에서는 제사 구역이 발굴되었습니다. 이 화면은 그쪽인 북쪽을 바라봅니다. ◎ / ○ 단 (여로보암과 연결하는 것은 발굴자의 해석)']},
  {p:at(0,24,34.5),o:'140deg 64deg 90m',t:tg(0,-10,10),...V('2 Kings 25:8-17','열왕기하 25:8-17','2+Kings+25%3A8-17'),src2:SHI,src3:['1 Kings 14:25-26',N('1+Kings+14%3A25-26')],
   en:['What happened to it','Pharaoh Shishak took the temple treasures in Rehoboam\'s 5th year (1 Kgs 14:25-26), and Babylon burned the temple around 586 BC (2 Kgs 25:8-17). Jerusalem is not among the names that survive on Shishak\'s Karnak list. ◎ / ○ Karnak relief'],
   ko:['성전은 어떻게 되었나','르호보암 5년에 애굽 왕 시삭이 성전 보물을 가져갔고(왕상 14:25-26), 주전 586년경 바벨론이 성전을 불태웠습니다(왕하 25:8-17). 카르낙의 시삭 원정 명단에 남아 있는 지명 중 예루살렘은 없습니다. ◎ / ○ 카르낙 부조']}
