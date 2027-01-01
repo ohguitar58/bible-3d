@@ -44,7 +44,7 @@
 <main>
 <model-viewer id="mv" src="artemis.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-38deg 70deg 270m" camera-target="0m 8m 8m" field-of-view="30deg"
-  min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 95deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
+  min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><p><a target="_blank" rel="noopener"></a></p></div>
@@ -110,39 +110,39 @@ function fill(){
   card.querySelectorAll('a.more').forEach(x=>x.remove());
   [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
-let baseY=8, byUser=false;
 function home(){
-  byUser=false; baseY=8; mv.maxCameraOrbit='auto 95deg 600m'; lastMax=95;
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='0m 8m 12m'; mv.fieldOfView='30deg';
   mv.cameraOrbit=r<0.9?'-22deg 68deg 360m':'-38deg 70deg 270m';
 }
 function show(i){
-  cur=i; const s=S[i]; byUser=false; baseY=parseFloat(s.t.split(' ')[1]); mv.maxCameraOrbit='auto 95deg 600m'; lastMax=95; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
 // one tap: stand at eye height (1.7 m) between the altar and the front steps, looking up at the front
 function ground(){
-  close(); byUser=false; baseY=15; lastMax=125; mv.maxCameraOrbit='auto 125deg 600m';
+  close();
   mv.cameraTarget='0m 15m 56m'; mv.cameraOrbit='-25deg 115.4deg 31m'; mv.fieldOfView='45deg';
 }
 $('ground').onclick=ground;
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
-mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof);});
-// Ground-level view: the camera may drop below its target, but never under eye height (1.7 m).
-// The target rises instead, so dragging on up tilts the view up at the temple.
-let lastMax=95;
-function low(){
-  const o=mv.getCameraOrbit(), t=mv.getCameraTarget();
-  const max=Math.min(125,Math.acos(Math.max(-1,-28/o.radius))*180/Math.PI);
-  if(Math.abs(max-lastMax)>.5){lastMax=max; mv.maxCameraOrbit='auto '+max.toFixed(1)+'deg 600m';}
-  const y=Math.max(baseY,1.7-o.radius*Math.cos(o.phi));
-  if(Math.abs(y-t.y)>.05) mv.cameraTarget=t.x+'m '+y+'m '+t.z+'m';
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// The camera may go under the ground. Down there the ground, steps and floors turn clear, so the
+// temple can be seen from below.
+const FLOOR=['ground','marble_step','step_riser','step_edge','pave','pave_b','cella_floor_a','cella_floor_b'];
+let below=false;
+function under(force){
+  if(!mv.model)return;
+  const o=mv.getCameraOrbit(), t=mv.getCameraTarget(), b=t.y+o.radius*Math.cos(o.phi)<0.3;
+  if(b===below&&!force)return; below=b;
+  for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
+  mv.shadowIntensity=b?0:1.1; mv.exposure=b?2.2:1.2;
 }
-mv.addEventListener('camera-change',e=>{if(e.detail.source==='user-interaction')byUser=true; if(byUser)low();});
+mv.addEventListener('camera-change',()=>under());
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
 </body>
