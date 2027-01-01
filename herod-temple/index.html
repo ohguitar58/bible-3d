@@ -33,9 +33,9 @@
     body{display:block}
     header{position:sticky;top:0;z-index:5}
     model-viewer{display:block;height:56vh;height:56svh}
-    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:5px;margin:8px 8px 0}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
     #list button{min-height:40px;font-size:12px}
-    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(9,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
     main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
     main:has(#card:not([hidden])) #list span{display:none}
     #specs{position:static;margin:8px 10px 0}
@@ -47,15 +47,21 @@
   }
   #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
   @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="-90deg 40deg 1100m" camera-target="-16m 8m 5m" field-of-view="30deg"
+<model-viewer id="mv" src="temple.glb?v=4" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 1200m" camera-target="-16m 8m 5m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -80,9 +86,9 @@ const S=[
  {p:at(40,-150,8),o:'12deg 42deg 95m',t:tg(0,-150,6),src:['Mishnah Middot 2:5',MD(2)],src2:['Mark 12:41-44',BG('NIV','Mark+12%3A41-44')],
   en:['Court of the Women and Nicanor Gate','A court 135 cubits square with four unroofed chambers at its corners, and fifteen rounded steps up to the Nicanor Gate (Middot 2:5) ○. Here were the offering chests where Jesus watched a widow give two small coins (Mark 12:41-44) ◎.'],
   ko:['여인의 뜰과 니가노르 문','가로세로 135규빗의 뜰입니다. 네 모퉁이에 지붕 없는 방이 있고, 둥근 계단 열다섯을 올라가면 니가노르 문입니다(미돗 2:5) ○. 예수께서 과부가 두 렙돈 넣는 것을 보신 헌금함이 이 뜰에 있었습니다(막 12:41-44) ◎.']},
- {p:at(-14,-17,27),o:'-52deg 50deg 62m',t:tg(-18,-6,19),src:['Mishnah Middot 3',MD(3)],src2:['Josephus, War 5.225',J('5.222-5.226')],
-  en:['The altar and the laver','The altar of unhewn, whitewashed stone was 32 cubits square at the base, with a ramp on the south (Middot 3) ○. Josephus gives 50 × 50 and 15 high; the Mishnah is followed here △. The bronze laver stood between porch and altar, a little to the south (Middot 3:6) ○. It is drawn on the court floor beside the steps △.'],
-  ko:['번제단과 물두멍','다듬지 않은 돌을 희게 칠한 제단은 밑면이 32×32규빗이고 남쪽에 경사로가 있었습니다(미돗 3장) ○. 요세푸스는 50×50, 높이 15규빗이라 적습니다. 여기서는 미쉬나를 따랐습니다 △. 놋 물두멍은 현관과 제단 사이에서 약간 남쪽에 있었습니다(미돗 3:6) ○. 계단 옆 뜰 바닥에 그렸습니다 △.']},
+ {p:at(-14,-17,27),o:'-52deg 50deg 62m',t:tg(-18,-6,19),src:['Mishnah Middot 3',MD(3)],src2:['Josephus, War 5.225',J('5.222-5.226')],src3:['Mishnah Yoma 3:10','https://www.sefaria.org/Mishnah_Yoma.3.10'],src4:['Mishnah Middot 5:4',MD(5)],src5:['2 Kings 25:13',BG('NIV','2+Kings+25%3A13')],
+  en:['The altar and the laver','The altar of unhewn, whitewashed stone was 32 cubits square at the base, with a ramp on the south (Middot 3) ○. Josephus gives 50 × 50 and 15 high; the Mishnah is followed here △. The bronze laver stood between porch and altar, a little to the south (Middot 3:6) ○. It is drawn on the court floor beside the steps △. The high priest Ben Katin fitted it with 12 spigots (there had been two), so that twelve priests could wash at once (Yoma 3:10) ○. There was no bronze sea: Babylon broke up Solomon\'s and carried it off (2 Kings 25:13) ◎, and no new one is recorded. Water for the whole court came from a well with a wheel in the Chamber of the Exile, on the south side in this text of the Mishnah (Middot 5:4) ○.'],
+  ko:['번제단과 물두멍','다듬지 않은 돌을 희게 칠한 제단은 밑면이 32×32규빗이고 남쪽에 경사로가 있었습니다(미돗 3장) ○. 요세푸스는 50×50, 높이 15규빗이라 적습니다. 여기서는 미쉬나를 따랐습니다 △. 놋 물두멍은 현관과 제단 사이에서 약간 남쪽에 있었습니다(미돗 3:6) ○. 계단 옆 뜰 바닥에 그렸습니다 △. 대제사장 벤 카틴이 물꼭지를 2개에서 12개로 늘려 제사장 12명이 동시에 씻을 수 있게 했습니다(요마 3:10) ○. 놋바다는 없었습니다. 솔로몬의 놋바다는 바빌로니아가 깨뜨려 가져갔고(왕하 25:13) ◎ 다시 만들었다는 기록이 없습니다. 뜰에서 쓰는 물은 "유배의 방"(바퀴의 방) 우물에서 바퀴로 길어 공급했습니다. 이 미쉬나 본문에서는 남쪽 방입니다(미돗 5:4) ○.']},
  {p:at(34,19,96),o:'-14deg 80deg 125m',t:tg(0,20,66),src:['Josephus, War 5.207-214',J('5.207-5.221')],src2:['War 5.222-224',J('5.222-5.226')],src3:['Mishnah Middot 4:6',MD(4)],
   en:['The front of the sanctuary','100 cubits wide and 100 high, about 52 m (Josephus; Middot 4:6) ○. White stone and gold plates shone like a snowy mountain, and a golden vine hung over the inner door ○. Josephus gives the open doorway as 70 × 25 cubits, the Mishnah 40 × 20; the Mishnah is drawn △.'],
   ko:['성전 정면','너비와 높이가 각각 100규빗, 약 52 m입니다(요세푸스, 미돗 4:6) ○. 흰 돌과 금판이 눈 덮인 산처럼 빛났고, 안쪽 문 위에는 금 포도나무가 있었습니다 ○. 현관 문 크기는 요세푸스 70×25, 미쉬나 40×20규빗으로 다릅니다. 여기서는 미쉬나를 따랐습니다 △.']},
@@ -96,14 +102,19 @@ const S=[
   en:['What happened to it','Jesus said not one stone would be left on another (Luke 21:6) ◎. Rome burned the temple in AD 70; the Arch of Titus shows its lampstand and table carried in triumph ◎. The great platform walls still stand in part ◎.'],
   ko:['무너진 성전','예수께서는 돌 하나도 돌 위에 남지 않으리라고 말씀하셨습니다(눅 21:6) ◎. 주후 70년 로마군이 성전을 불태웠고, 로마의 티투스 개선문에는 등잔대와 상을 메고 가는 장면이 남아 있습니다 ◎. 기단 석축의 일부는 지금도 서 있습니다 ◎.']}
 ];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 들어감: 오른쪽(동) 문<br><b style=\"color:#55a0ff\">▶</b> 돌아서 나옴: 왼쪽(서) 문<br><a href=\"https://www.sefaria.org/Mishnah_Middot.2.2\" target=\"_blank\" rel=\"noopener\">미돗 2:2</a> ○ · 길 모양 △", "en": "<b style=\"color:#ff5348\">▶</b> In: right (east) gate<br><b style=\"color:#55a0ff\">▶</b> Round and out: left (west)<br><a href=\"https://www.sefaria.org/Mishnah_Middot.2.2\" target=\"_blank\" rel=\"noopener\">Middot 2:2</a> ○ · path △"};
 const UI={
- en:{title:"Herod's Temple",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'Platform  about 488 × 315 m\nSanctuary front  100 × 100 cubits (52.5 m)\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m\nStart view: north is up, east is right',foot:'◎ finds and Bible text  ○ Josephus and the Mishnah  △ our estimate · The temple of Jesus\' day'},
- ko:{title:'헤롯 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'기단  약 488 × 315 m\n성전 정면  100 × 100규빗 (52.5 m)\n1규빗  52.5 cm (추정)\n사람  170 cm\n처음 화면: 위가 북쪽, 오른쪽이 동쪽',foot:'◎ 유물·성경  ○ 요세푸스·미쉬나  △ 추정 · 예수님 시대의 성전'}
+ en:{title:"Herod's Temple",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'Platform  about 488 × 315 m\nSanctuary front  100 × 100 cubits (52.5 m)\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'◎ finds and Bible text  ○ Josephus and the Mishnah  △ our estimate · The temple of Jesus\' day'},
+ ko:{title:'헤롯 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'기단  약 488 × 315 m\n성전 정면  100 × 100규빗 (52.5 m)\n1규빗  52.5 cm (추정)\n사람  170 cm\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'◎ 유물·성경  ○ 요세푸스·미쉬나  △ 추정 · 예수님 시대의 성전'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "255.15 0.79 0.00", "E": "0.00 0.79 184.80", "S": "-301.88 0.79 0.00", "W": "0.00 0.79 -166.95"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
 const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
 const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
 function pics(s){
   const box=card.querySelector('.pics'); box.textContent='';
   for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
@@ -119,25 +130,25 @@ function roof(hidden){
 // the two interior numbers would pile onto the sanctuary from far away; they appear when you come closer
 mv.addEventListener('camera-change',()=>{const far=mv.getCameraOrbit().radius>300; dots[6].style.display=dots[7].style.display=far?'none':'';});
 function fill(){
-  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
   dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
   items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
   if(cur<0){card.hidden=true;return;}
   pics(S[cur]);
   const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
-  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
   a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
   card.querySelectorAll('a.more').forEach(x=>x.remove());
-  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
 function home(){
   const r=$('mv').clientWidth/$('mv').clientHeight;
   mv.cameraTarget='-16m 8m 5m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<1.15?'-90deg 38deg 1250m':'-90deg 45deg 950m';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 1200m':'-65deg 57deg 860m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
-  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
@@ -148,6 +159,8 @@ function ground(){
   mv.cameraTarget='0m 24m -11m'; mv.cameraOrbit='0deg 104.2deg 78m'; mv.fieldOfView='45deg';
 }
 $('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
 $('reset').onclick=()=>{close();home();};
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
 mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
