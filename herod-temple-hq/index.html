@@ -53,15 +53,18 @@
   @media (min-width:601px){ #legend{top:auto;bottom:10px} }
   #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+  #inside{position:absolute;right:12px;bottom:116px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (max-width:600px){ #inside{left:6px;right:auto;bottom:62px;padding:0 10px;font-size:12px} }
+  #mv.in .dot,#mv.in .cmp,#mv.in #legend{display:none!important}
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=6" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=7" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 1200m" camera-target="-16m 8m 5m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
+  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button><button type="button" id="inside"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -147,11 +150,12 @@ function home(){
   mv.cameraOrbit=r<1.15?'-65deg 57deg 1200m':'-65deg 57deg 860m';
 }
 function show(i){
+  leave();
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
-function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+function close(){leave();cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
 // one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
 function ground(){
@@ -177,6 +181,23 @@ function under(force){
   mv.shadowIntensity=0; mv.exposure=b?2.2:1.15;
 }
 mv.addEventListener('camera-change',()=>under());
+
+// Stand inside the sanctuary at eye height and turn around by dragging.
+const EYE=[0,13.3,-25];
+let isIn=false;
+function label(){ $('inside').textContent=isIn?(lang==='ko'?'밖으로 나가기':'Go outside'):(lang==='ko'?'성전 안에서 보기':'Look inside'); }
+function leave(){
+  if(!isIn)return; isIn=false; mv.classList.remove('in'); mv.removeAttribute('disable-pan');
+  mv.minCameraOrbit='auto 0deg 4m'; mv.maxFieldOfView='45deg'; label();
+}
+$('inside').onclick=()=>{
+  if(isIn){close();home();mv.jumpCameraToGoal();return;}
+  close(); isIn=true; mv.classList.add('in'); mv.setAttribute('disable-pan','');
+  mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxFieldOfView='80deg';
+  mv.cameraTarget=EYE[0]+'m '+EYE[1]+'m '+(EYE[2]-0.1)+'m'; mv.cameraOrbit='0deg 90deg 0.1m'; mv.fieldOfView='75deg';
+  requestAnimationFrame(()=>mv.jumpCameraToGoal()); label();
+};
+$('lang').addEventListener('click',label); label();
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
 </body>
