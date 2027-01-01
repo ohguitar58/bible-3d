@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(matchMedia('(max-width:600px),(max-height:500px)').matches&&devicePixelRatio>2)Object.defineProperty(window,'devicePixelRatio',{get:()=>2});</script><title>Zerubbabel's Temple</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h1 small{display:block;font-size:11.5px;line-height:15px;font-weight:600;color:#e9c46a;white-space:nowrap}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
+  #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="temple.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-65deg 57deg 310m" camera-target="0m 3m 37m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
+<nav id="list"></nav>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const BG=(v,r)=>'https://www.biblegateway.com/passage/?version='+v+'&search='+r;
+const V=(en,ko,ref)=>({src:[en,BG('NIV',ref)],kosrc:[ko,BG('KLB',ref)]});
+const HEC=['Hecataeus in Josephus, Apion 1.198','https://lexundria.com/j_ap/1.196-1.199/wst'], MAC=['1 Maccabees 4:36-59',BG('NRSVUE','1+Maccabees+4%3A36-59')];
+const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
+// p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
+const S=[
+ {p:at(-30,0,34),o:'-55deg 68deg 100m',t:tg(0,-5,24),...V('Ezra 6:3','에스라 6:3','Ezra+6%3A3'),src2:['Josephus, Antiquities 15.385','https://lexundria.com/j_aj/15.385-15.387/wst'],
+  en:['The size of the house','Cyrus\' decree allows 60 cubits of height and 60 of width (Ezra 6:3) ◎. No length is recorded; it is drawn 60 like Solomon\'s house △. Herod later said it stood 60 cubits lower than Solomon\'s ○.'],
+  ko:['성전의 크기','고레스의 조서는 높이 60규빗, 너비 60규빗입니다(스 6:3) ◎. 길이는 기록이 없어 솔로몬 성전처럼 60규빗으로 그렸습니다 △. 훗날 헤롯은 이 성전이 솔로몬 성전보다 60규빗 낮았다고 말합니다 ○.']},
+ {p:at(-30.2,-20,11),o:'-75deg 80deg 34m',t:tg(-29,-14,10),...V('Ezra 6:4','에스라 6:4','Ezra+6%3A4'),
+  en:['Three courses of stone, one of timber','The decree calls for three courses of large stones and one of timber (Ezra 6:4) ◎. The same building method is shown on every wall △.'],
+  ko:['돌 세 켜와 나무 한 켜','큰 돌 세 켜에 새 나무 한 켜를 놓으라고 했습니다(스 6:4) ◎. 이 방식을 모든 벽에 적용한 것은 추정입니다 △.']},
+ {p:at(0,-73,12),o:'-40deg 62deg 30m',t:tg(-4,-73,4),...V('Ezra 3:2-3','에스라 3:2-3','Ezra+3%3A2-3'),src2:HEC,
+  en:['The altar came first','The returned exiles set up the altar before the house had a foundation (Ezra 3:2-6) ◎. A Greek writer describes it as unhewn white stones, 20 cubits square and 10 high ○. The ramp is our estimate △.'],
+  ko:['먼저 세운 제단','돌아온 사람들은 성전 기초를 놓기 전에 제단부터 세웠습니다(스 3:2-6) ◎. 한 헬라 작가는 다듬지 않은 흰 돌로 쌓은 가로세로 20, 높이 10규빗의 제단이라 적습니다 ○. 경사로는 추정입니다 △.']},
+ {p:at(12,-105,6),o:'-24deg 74deg 92m',t:tg(0,-50,20),...V('Ezra 3:10-13','에스라 3:10-13','Ezra+3%3A10-13'),src2:['Haggai 2:3-9',BG('NIV','Haggai+2%3A3-9')],
+  en:['The foundation day and Haggai\'s promise','When the foundation was laid, shouts of joy mixed with the weeping of old people who had seen the first house (Ezra 3:12-13) ◎. Haggai promised that the later glory would be greater (Hag 2:9) ◎.'],
+  ko:['기초를 놓던 날과 학개의 약속','기초를 놓던 날, 첫 성전을 본 노인들의 통곡과 기쁨의 함성이 섞였습니다(스 3:12-13) ◎. 학개는 이 성전의 나중 영광이 이전보다 크리라고 전했습니다(학 2:9) ◎.']},
+ {p:at(17,-53,4),o:'12deg 55deg 12m',t:tg(17,-53,2),...V('Ezra 1:7-11','에스라 1:7-11','Ezra+1%3A7-11'),src2:['Ezra 6:5',BG('NIV','Ezra+6%3A5')],
+  en:['The vessels come home','Cyrus handed back the gold and silver articles Nebuchadnezzar had taken, 5,400 in all (Ezra 1:7-11; 6:5) ◎. The bowls and tables drawn here are only a sample △.'],
+  ko:['돌아온 성전 기구','고레스는 느부갓네살이 가져갔던 금과 은 그릇을 돌려주었습니다. 모두 5,400개입니다(스 1:7-11; 6:5) ◎. 여기 그린 그릇과 상은 일부를 보여 주는 추정입니다 △.']},
+ {p:at(3,-6,8),o:'0deg 28deg 24m',t:tg(0,0,5),roof:1,src:MAC,src2:HEC,
+  en:['The Holy Place','One golden lampstand, the incense altar and the table of the bread (1 Macc 4:49; Hecataeus) ○. The room plan follows Solomon\'s △. The roof and upper walls are lifted here.'],
+  ko:['성소','금 등잔대 하나와 분향단, 진설병 상이 있었습니다(마카베오상 4:49, 헤카타이오스) ○. 방의 구조는 솔로몬 성전을 따른 추정입니다 △. 여기서는 지붕과 윗벽을 걷어 냈습니다.']},
+ {p:at(0,20,8),o:'0deg 20deg 18m',t:tg(0,19,5),roof:1,src:['Mishnah Yoma 5:2','https://www.sefaria.org/Mishnah_Yoma.5.2'],
+  en:['The Most Holy Place without the Ark','The Ark was gone. The Mishnah says a stone lay in its place, on which the high priest set the incense (Yoma 5:2) ○.'],
+  ko:['언약궤 없는 지성소','언약궤는 없었습니다. 미쉬나는 그 자리에 돌 하나가 있어 대제사장이 그 위에 향을 놓았다고 전합니다(요마 5:2) ○.']},
+ {p:at(50,-118,16),o:'-35deg 55deg 190m',t:tg(0,-70,4),src:MAC,src2:HEC,
+  en:['Courts, gates and rooms','The temple had courts, gates and priests\' rooms (1 Macc 4:38, 48) ○. Hecataeus gives a walled enclosure about 150 m long and 100 cubits wide ○. Where each part stood is our estimate △.'],
+  ko:['뜰과 문과 방','성전에는 뜰과 문, 제사장의 방들이 있었습니다(마카베오상 4:38, 48) ○. 헤카타이오스는 길이 약 150 m, 너비 100규빗의 담장을 말합니다 ○. 각 부분의 위치는 추정입니다 △. 마카베오상은 개신교 성경에 없는 책이라 역사 자료로만 씁니다.']},
+ {fate:1,p:'0 0 0',o:"-65deg 57deg 310m",t:'0m 0m 0m',src:["Ezra 6:15","https://www.biblegateway.com/passage/?version=NIV&search=Ezra+6%3A15"],kosrc:["에스라 6:15","https://www.biblegateway.com/passage/?version=KLB&search=Ezra+6%3A15"],src2:["1 Maccabees 4:36-59","https://www.biblegateway.com/passage/?version=NRSVUE&search=1+Maccabees+4%3A36-59"],src3:["Josephus, Antiquities 14.72","https://lexundria.com/j_aj/14.72/wst"],src4:["Antiquities 15.380-390","https://lexundria.com/j_aj/15.380-15.390/wst"],
+  en:["What happened to this temple","It was finished about 516 BC (Ezra 6:15) ◎ and stood for about 500 years. Antiochus IV defiled it in 167 BC, and the Maccabees cleansed it in 164 BC (1 Macc 4) ○. The Roman general Pompey walked into the Most Holy Place in 63 BC ○. From about 20 BC Herod took it down and rebuilt it as his own temple ○."],
+  ko:["이 성전은 어떻게 되었나","주전 516년경 완공되어(스 6:15) ◎ 약 500년 동안 서 있었습니다. 주전 167년 안티오코스 4세가 더럽혔고, 주전 164년 마카비 가문이 정결하게 했습니다(마카비상 4장) ○. 주전 63년에는 로마 장군 폼페이우스가 지성소에 들어갔습니다 ○. 주전 20년경부터 헤롯이 이 성전을 헐고 자기 성전으로 다시 지었습니다 ○."]}
+];
+const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 예배자 (△ 추정)<br><b style=\"color:#55a0ff\">▶</b> 제사장 (△ 추정)", "en": "<b style=\"color:#ff5348\">▶</b> Worshiper (△ estimate)<br><b style=\"color:#55a0ff\">▶</b> Priest (△ estimate)"};
+const UI={
+ en:{title:"Zerubbabel's Temple (high finish)",sub:'Estimate model: little was recorded',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'Height 60, width 60 cubits (31.5 m)\nLength 60 cubits (estimate)\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m',foot:'◎ Bible text  ○ other ancient writings  △ our estimate · Ezra 1-6, Haggai 2 · The temple\'s spot on the hill and the shape of the ground are our estimate △, drawn from today\'s elevation data (AWS Terrain Tiles, SRTM) without Herod\'s later platform.'},
+ ko:{title:'스룹바벨 성전 (고화질)',sub:'기록이 적어 대부분 추정한 모형',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'높이 60, 너비 60규빗 (31.5 m)\n길이 60규빗 (추정)\n1규빗  52.5 cm (추정)\n사람  1.70 m',foot:'◎ 성경  ○ 다른 고대 기록  △ 추정 · 스 1-6장, 학 2장 · 언덕 위 성전 위치와 지형 모양은 추정입니다 △. 오늘날의 고도 자료(AWS Terrain Tiles, SRTM)에서 후대 헤롯의 기단을 빼고 그렸습니다.'}
+};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const CMP={"N": "38.85 0.79 36.75", "E": "0.00 0.79 134.40", "S": "-38.85 0.79 36.75", "W": "0.00 0.79 -50.40"};
+for(const k in CMP){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=CMP[k];mv.appendChild(e);}
+const F=S.length-1; S[F].fate=1; ['en','ko'].forEach(l=>S[F][l][0]={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[l]);
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+dots[F].style.display=items[F].style.display='none';
+function pics(s){
+  const box=card.querySelector('.pics'); box.textContent='';
+  for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
+    m.src=x.f; m.alt=x[lang]; c.textContent=x[lang];
+    if(x.lic){const a=document.createElement('a');a.href=x.lic;a.target='_blank';a.rel='noopener';a.textContent=lang==='ko'?'라이선스':'License';c.append(' · ',a);}
+    f.append(m,c); box.append(f); }
+}
+function roof(hidden){
+  if(!mv.model)return;
+  for(const m of mv.model.materials){ if(['roof_stone','roof_cedar','ceiling','roof_wall','roof_timber','roof_dark'].includes(m.name)){
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
+}
+function fill(){
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').innerHTML=u.title+'<small>'+u.sub+'</small>'; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('fate').textContent={en:'What happened to this temple',ko:'이 성전은 어떻게 되었나'}[lang]; $('specs').textContent=u.specs; $('foot').textContent=u.foot; $('legend').innerHTML=ROUTE[lang]; {const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];}
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
+  if(cur<0){card.hidden=true;return;}
+  pics(S[cur]);
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
+  card.querySelector('h2').textContent=(s.fate?'':(cur+1)+'. ')+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
+  card.querySelectorAll('a.more').forEach(x=>x.remove());
+  [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+}
+function home(){
+  const r=$('mv').clientWidth/$('mv').clientHeight;
+  mv.cameraTarget='0m 3m 37m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=r<1.15?'-65deg 57deg 310m':'-65deg 57deg 200m';
+}
+function show(i){
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
+}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+$('close').onclick=close;
+// one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
+function ground(){
+  close();
+  mv.cameraTarget='0m 17m 16m'; mv.cameraOrbit='-12deg 103deg 66m'; mv.fieldOfView='45deg';
+}
+$('ground').onclick=ground;
+$('fate').onclick=()=>show(F);
+mv.addEventListener('camera-change',()=>{const h=mv.getCameraOrbit().phi>1.6; document.querySelectorAll('.cmp').forEach(e=>e.style.display=h?'none':'');});
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
+// seen from below.
+const FLOOR=['pave','pave_b','podium','step_top','floor_a','floor_b'];
+let below=false;
+function under(force){
+  if(!mv.model)return;
+  const o=mv.getCameraOrbit(), t=mv.getCameraTarget(), b=t.y+o.radius*Math.cos(o.phi)<0.3;
+  if(b===below&&!force)return; below=b;
+  for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
+  mv.shadowIntensity=0; mv.exposure=b?2.2:1.15;
+}
+mv.addEventListener('camera-change',()=>under());
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
