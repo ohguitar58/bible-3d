@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon's Temple</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(9,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
+  #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="temple.glb?v=2" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-40deg 62deg 110m" camera-target="0m 3m 13m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button></model-viewer>
+<nav id="list"></nav>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const N=r=>'https://www.biblegateway.com/passage/?version=NIV&search='+r, K=r=>'https://www.biblegateway.com/passage/?version=KLB&search='+r;
+const AIN=['Ain Dara temple (BAS)','https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/searching-for-the-temple-of-king-solomon/'],
+ SHI=['Shishak study (BAS)','https://www.biblicalarchaeology.org/daily/biblical-topics/hebrew-bible/did-pharaoh-sheshonq-attack-jerusalem/'],
+ DAN=['Tel Dan excavations','https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/dan/'];
+const V=(en,ko,ref)=>({src:[en,N(ref)],kosrc:[ko,K(ref)]});
+const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFixed(2), tg=(x,y,z)=>(x*C).toFixed(2)+'m '+(z*C).toFixed(2)+'m '+(-y*C).toFixed(2)+'m';
+// p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
+const S=[
+ {p:at(0,-10,34.5),o:'-40deg 62deg 95m',t:tg(0,-25,8),...V('1 Kings 6','열왕기상 6장','1+Kings+6'),
+  en:['The temple on Mount Moriah','Begun in Solomon\'s 4th year and built over seven years (1 Kgs 6:1, 38; 2 Chr 3:1). No remains of the building itself have been found. ◎ the text / △ exact spot and appearance'],
+  ko:['모리아 산의 성전','솔로몬 4년에 짓기 시작해 7년 걸렸습니다(왕상 6:1, 38; 대하 3:1). 성전 자체의 유적은 아직 발견된 것이 없습니다. ◎ 본문 / △ 정확한 위치와 모습']},
+ {p:at(-22.6,6,13),o:'-62deg 72deg 62m',t:tg(0,-6,13),...V('1 Kings 6:2-10','열왕기상 6:2-10','1+Kings+6%3A2-10'),src2:AIN,
+  en:['The house and its porch','60 × 20 × 30 cubits (about 31.5 × 10.5 × 15.8 m), a porch in front, three floors of side rooms (1 Kgs 6:2-10). The plan resembles the Ain Dara temple in Syria ○. Porch height differs by text (2 Chr 3:4: the Hebrew text has 120 cubits; NIV follows other ancient versions with 20). It is drawn level with the house, 30 cubits △. ◎ sizes'],
+  ko:['성전 건물과 현관','길이 60, 너비 20, 높이 30규빗(약 31.5 × 10.5 × 15.8 m), 앞에 현관, 옆에 3층 골방(왕상 6:2-10). 시리아 아인 다라 신전과 구조가 닮았습니다 ○. 현관 높이는 본문에 따라 다릅니다(대하 3:4, 히브리어 본문은 120규빗, NIV 등은 다른 고대 번역을 따라 20규빗). 여기서는 건물과 같은 30규빗으로 그렸습니다 △. ◎ 크기']},
+ {p:at(-8.6,-49,20),o:'0deg 90deg 26m',t:tg(0,-46,19),...V('1 Kings 7:15-22','열왕기상 7:15-22','1+Kings+7%3A15-22'),
+  en:['The two pillars, Jachin and Boaz','Two bronze pillars, Jachin on the south, Boaz on the north (1 Kgs 7:15-22). Kings gives 18 cubits, Chronicles 35 (2 Chr 3:15). Drawn at 18. ◎ / △ where they stood'],
+  ko:['두 기둥 야긴과 보아스','놋 기둥 둘, 남쪽이 야긴, 북쪽이 보아스입니다(왕상 7:15-22). 높이는 열왕기 18규빗, 역대하는 35규빗이라 적습니다(대하 3:15). 여기서는 18규빗으로 그렸습니다. ◎ / △ 서 있던 자리']},
+ {p:at(0,-73,12),o:'-38deg 62deg 34m',t:tg(-4,-73,5),...V('2 Chronicles 4:1','역대하 4:1','2+Chronicles+4%3A1'),
+  en:['The bronze altar','20 cubits square and 10 high (2 Chr 4:1). ◎ size / △ shape and ramp'],
+  ko:['놋 제단','가로세로 20규빗, 높이 10규빗(대하 4:1). ◎ 크기 / △ 모양과 경사로']},
+ {p:at(-30,-38,9),o:'-55deg 62deg 24m',t:tg(-31,-28,4),...V('1 Kings 7:23-39','열왕기상 7:23-39','1+Kings+7%3A23-39'),
+  en:['The Sea and the basins','A great bronze basin on twelve bulls, and ten basins on stands (1 Kgs 7:23-39). Kings says 2,000 baths, Chronicles 3,000 (2 Chr 4:5). ◎ / △ decoration details'],
+  ko:['놋바다와 물두멍','소 열두 마리가 받친 큰 놋 물통과 받침 위 물두멍 열 개(왕상 7:23-39). 용량은 2,000밧, 역대하는 3,000밧입니다(대하 4:5). ◎ / △ 장식 세부']},
+ {p:at(4.6,-12,7),o:'-24deg 42deg 13m',t:tg(2,-8,4),roof:1,...V('1 Kings 7:48-49','열왕기상 7:48-49','1+Kings+7%3A48-49'),
+  en:['The Holy Place','Cedar walls overlaid with gold, the gold altar, the table of showbread and ten lampstands (1 Kgs 6:15-22; 7:48-49). Chronicles counts ten tables (2 Chr 4:8); one is shown. ◎ / △ layout. The roof is lifted here.'],
+  ko:['성소','백향목에 금을 입힌 방, 금 분향단, 진설병 상, 등잔대 열 개(왕상 6:15-22; 7:48-49). 역대하는 상도 열 개라고 합니다(대하 4:8). 여기서는 하나만 그렸습니다. ◎ / △ 배치. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:at(0,23,15),o:'0deg 14deg 20m',t:tg(0,20,6),roof:1,...V('1 Kings 8:6-9','열왕기상 8:6-9','1+Kings+8%3A6-9'),
+  en:['The Most Holy Place and the Ark','A 20-cubit cube. Two cherubim 10 cubits high spread their wings over the Ark (1 Kgs 6:19-28; 8:6-9). ◎ / △ how the cherubim looked. The roof is lifted here.'],
+  ko:['지성소와 언약궤','가로·세로·높이 20규빗. 10규빗 높이의 그룹 둘이 날개를 펴고, 그 아래 언약궤가 있었습니다(왕상 6:19-28; 8:6-9). ◎ / △ 그룹의 모습. 여기서는 지붕을 걷어 냈습니다.']},
+ {p:at(36,-42,2),o:'-90deg 74deg 80m',t:tg(0,-10,10),...V('1 Kings 12:26-33','열왕기상 12:26-33','1+Kings+12%3A26-33'),src2:DAN,
+  en:['Jeroboam\'s golden calves','Fearing his people would turn back if they worshipped in Jerusalem, Jeroboam set up golden calves at Bethel and Dan (1 Kgs 12:26-33). A sacred precinct has been excavated at Dan. This view looks north, toward them. ◎ / ○ Dan (linking it to Jeroboam is the excavator\'s reading)'],
+  ko:['여로보암의 금송아지','북이스라엘 사람들이 예루살렘 성전에 올라가면 마음이 돌아설까 두려워, 벧엘과 단에 금송아지를 세웠습니다(왕상 12:26-33). 단에서는 제사 구역이 발굴되었습니다. 이 화면은 그쪽인 북쪽을 바라봅니다. ◎ / ○ 단 (여로보암과 연결하는 것은 발굴자의 해석)']},
+ {p:at(0,24,34.5),o:'140deg 64deg 90m',t:tg(0,-10,10),...V('2 Kings 25:8-17','열왕기하 25:8-17','2+Kings+25%3A8-17'),src2:SHI,src3:['1 Kings 14:25-26',N('1+Kings+14%3A25-26')],
+  en:['What happened to it','Pharaoh Shishak took the temple treasures in Rehoboam\'s 5th year (1 Kgs 14:25-26), and Babylon burned the temple around 586 BC (2 Kgs 25:8-17). Jerusalem is not among the names that survive on Shishak\'s Karnak list. ◎ / ○ Karnak relief'],
+  ko:['성전은 어떻게 되었나','르호보암 5년에 애굽 왕 시삭이 성전 보물을 가져갔고(왕상 14:25-26), 주전 586년경 바벨론이 성전을 불태웠습니다(왕하 25:8-17). 카르낙의 시삭 원정 명단에 남아 있는 지명 중 예루살렘은 없습니다. ◎ / ○ 카르낙 부조']}
+];
+const UI={
+ en:{title:"Solomon's Temple",other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'House  60 × 20 × 30 cubits (31.5 × 10.5 × 15.8 m)\nPillars  18 cubits + 5 capital\n1 cubit  52.5 cm (estimate)\nPerson  1.70 m',foot:'◎ Bible text  ○ excavation and comparison  △ our estimate · 1 Kings 6-7, 2 Chronicles 3-4'},
+ ko:{title:'솔로몬 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'성전  60 × 20 × 30규빗 (31.5 × 10.5 × 15.8 m)\n기둥  18규빗 + 머리 5규빗\n1규빗  52.5 cm (추정)\n사람  170 cm',foot:'◎ 성경 본문  ○ 발굴·비교 자료  △ 추정 · 왕상 6-7장, 대하 3-4장'}
+};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+function pics(s){
+  const box=card.querySelector('.pics'); box.textContent='';
+  for(const x of (s&&s.img)||[]){ const f=document.createElement('figure'), m=document.createElement('img'), c=document.createElement('figcaption');
+    m.src=x.f; m.alt=x[lang]; c.textContent=x[lang];
+    if(x.lic){const a=document.createElement('a');a.href=x.lic;a.target='_blank';a.rel='noopener';a.textContent=lang==='ko'?'라이선스':'License';c.append(' · ',a);}
+    f.append(m,c); box.append(f); }
+}
+function roof(hidden){
+  if(!mv.model)return;
+  for(const m of mv.model.materials){ if(['roof_stone','roof_cedar','ceiling'].includes(m.name)){
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(hidden?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],hidden?0:1]); }}
+}
+function fill(){
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title; $('title').textContent=u.title; $('lang').textContent=u.other; $('reset').textContent=u.reset; $('ground').textContent=u.ground; $('specs').textContent=u.specs; $('foot').textContent=u.foot;
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
+  if(cur<0){card.hidden=true;return;}
+  pics(S[cur]);
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('.pics + p a');
+  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'출처: ':'Source: ')+src[0];
+  card.querySelectorAll('a.more').forEach(x=>x.remove());
+  [s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
+}
+function home(){
+  const r=$('mv').clientWidth/$('mv').clientHeight;
+  mv.cameraTarget='0m 4m 13m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=r<1.15?'-40deg 58deg 165m':'-40deg 62deg 110m';
+}
+function show(i){
+  cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg'; fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
+}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+$('close').onclick=close;
+// one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
+function ground(){
+  close();
+  mv.cameraTarget='0m 9m 24m'; mv.cameraOrbit='41.6deg 106.9deg 25.2m'; mv.fieldOfView='45deg';
+}
+$('ground').onclick=ground;
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+mv.addEventListener('load',()=>{roof(cur>=0&&!!S[cur].roof); under(true);});
+// The camera may go under the ground. Down there the ground and floors turn clear, so the temple can be
+// seen from below.
+const FLOOR=['ground','pave','pave_b','podium','step_top','floor_a','floor_b'];
+let below=false;
+function under(force){
+  if(!mv.model)return;
+  const o=mv.getCameraOrbit(), t=mv.getCameraTarget(), b=t.y+o.radius*Math.cos(o.phi)<0.3;
+  if(b===below&&!force)return; below=b;
+  for(const m of mv.model.materials){ if(!FLOOR.includes(m.name))continue;
+    const c=m.pbrMetallicRoughness.baseColorFactor; m.setAlphaMode(b?'MASK':'OPAQUE'); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],b?0:1]); }
+  mv.shadowIntensity=b?0:1.1; mv.exposure=b?2.2:1.2;
+}
+mv.addEventListener('camera-change',()=>under());
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
