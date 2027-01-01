@@ -97,9 +97,9 @@ const S=[
  {p:at(3,58,30),o:'0deg 24deg 44m',t:tg(0,64,24),stand:1,src:['Josephus, War 5.216-218',J('5.207-5.221')],src2:['Matthew 27:51',BG('NIV','Matthew+27%3A51')],
   en:['The Holy Place and the veil','A room 40 × 20 cubits with the seven-branched lampstand, the table of the bread and the incense altar ○. The curtain of the temple was torn from top to bottom when Jesus died (Matt 27:51) ◎. You are standing in the middle of the Holy Place. Drag to look around.'],
   ko:['성소와 휘장','길이 40, 너비 20규빗의 방에 일곱 가지 등잔대, 진설병 상, 분향단이 있었습니다 ○. 예수께서 돌아가실 때 성전 휘장이 위에서 아래까지 찢어졌습니다(마 27:51) ◎. 지금 성소 한가운데에 서 있습니다. 화면을 끌면 둘러볼 수 있습니다.']},
- {p:at(0,93,26),o:'0deg 20deg 24m',t:tg(0,93,23),roof:1,src:['Josephus, War 5.219',J('5.207-5.221')],src2:['Mishnah Yoma 5:2','https://www.sefaria.org/Mishnah_Yoma.5.2'],
-  en:['The Most Holy Place, without the ark','20 × 20 cubits, and empty: "there was nothing at all in it" (Josephus) ○. The ark was gone. Only a stone, called the foundation stone, was left in its place, and the high priest set the incense on it (Yoma 5:2) ○.'],
-  ko:['언약궤 없는 지성소','가로세로 20규빗의 방은 비어 있었습니다. 요세푸스는 "그 안에는 아무것도 없었다"고 적습니다 ○. 언약궤는 없었습니다. 그 자리에는 "기초석"이라 불린 돌만 남아 있었고 대제사장은 그 위에 향을 놓았습니다(요마 5:2) ○.']},
+ {p:at(0,93,26),o:'0deg 20deg 24m',t:tg(0,93,23),stand:2,src:['Josephus, War 5.219',J('5.207-5.221')],src2:['Mishnah Yoma 5:2','https://www.sefaria.org/Mishnah_Yoma.5.2'],
+  en:['The Most Holy Place, without the ark','20 × 20 cubits, and empty: "there was nothing at all in it" (Josephus) ○. The ark was gone. Only a stone, called the foundation stone, was left in its place, and the high priest set the incense on it (Yoma 5:2) ○. You are standing in the middle of the Most Holy Place, facing the stone. Drag to look around.'],
+  ko:['언약궤 없는 지성소','가로세로 20규빗의 방은 비어 있었습니다. 요세푸스는 "그 안에는 아무것도 없었다"고 적습니다 ○. 언약궤는 없었습니다. 그 자리에는 "기초석"이라 불린 돌만 남아 있었고 대제사장은 그 위에 향을 놓았습니다(요마 5:2) ○. 지금 지성소 가운데, 돌 앞에 서 있습니다. 화면을 끌면 둘러볼 수 있습니다.']},
  {p:at(-200,90,60),o:'132deg 66deg 640m',t:tg(-30,0,0),src:['Arch of Titus','https://en.wikipedia.org/wiki/Arch_of_Titus'],src2:['Luke 21:5-6',BG('NIV','Luke+21%3A5-6')],
   en:['What happened to it','Jesus said not one stone would be left on another (Luke 21:6) ◎. Rome burned the temple in AD 70; the Arch of Titus shows its lampstand and table carried in triumph ◎. The great platform walls still stand in part ◎.'],
   ko:['무너진 성전','예수께서는 돌 하나도 돌 위에 남지 않으리라고 말씀하셨습니다(눅 21:6) ◎. 주후 70년 로마군이 성전을 불태웠고, 로마의 티투스 개선문에는 등잔대와 상을 메고 가는 장면이 남아 있습니다 ◎. 기단 석축의 일부는 지금도 서 있습니다 ◎.']}
@@ -150,21 +150,22 @@ function home(){
 }
 // The Holy Place point puts you in the middle of that room at eye height; drag to turn around.
 const HOLY=[0,13.3,-32.8]; let stood=false;
+const DEBIR=[0.00,13.30,-46.97,72];
 // the viewer's near clip plane sits about 2 m out on these large models, which would cut the floor at our feet
 function clip(v){ const k=Object.getOwnPropertySymbols(mv).find(x=>x.description==='scene'), sc=k&&mv[k]; if(!sc)return; const n=v||sc.camera.far/1000; if(sc.camera.near!==n){sc.camera.near=n;sc.camera.updateProjectionMatrix();sc.queueRender();} }
 function keep(){ if(stood){clip(0.1);requestAnimationFrame(keep);} }
 function unstand(){ if(!stood)return; stood=false; mv.classList.remove('stood'); mv.removeAttribute('disable-pan'); clip(0); mv.minCameraOrbit='auto 0deg 4m'; mv.maxCameraOrbit='auto 170deg 600m'; mv.maxFieldOfView='45deg'; }
-function stand(){
+function stand(at){
   stood=true; mv.classList.add('stood'); mv.setAttribute('disable-pan','');
   mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxCameraOrbit='auto 170deg 0.1m'; mv.maxFieldOfView='80deg';
-  mv.cameraTarget=HOLY[0]+'m '+HOLY[1]+'m '+(HOLY[2]-0.1)+'m'; mv.cameraOrbit='0deg 80deg 0.1m'; mv.fieldOfView='78deg';
+  mv.cameraTarget=at[0]+'m '+at[1]+'m '+(at[2]-0.1)+'m'; mv.cameraOrbit='0deg '+(at[3]||80)+'deg 0.1m'; mv.fieldOfView='78deg';
   requestAnimationFrame(()=>mv.jumpCameraToGoal()); keep();
 }
 function show(i){
   unstand();
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   mv.classList.toggle('near',!s.fate&&parseFloat(s.o.split(' ')[2])<60);
-  if(s.fate){home();} else if(s.stand){stand();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
+  if(s.fate){home();} else if(s.stand){stand(s.stand===2?DEBIR:HOLY);} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
 function close(){unstand();cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
