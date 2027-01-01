@@ -54,6 +54,7 @@
   @media (min-width:601px){ #legend{top:auto;bottom:10px} }
   #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+  #mv.near .cmp{display:none!important}
   #inside{position:absolute;right:12px;bottom:116px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
   @media (max-width:600px){ #inside{left:6px;right:auto;bottom:62px;padding:0 10px;font-size:12px} }
   #mv.in .dot,#mv.in .cmp,#mv.in #legend{display:none!important}
@@ -93,8 +94,8 @@ const S=[
   en:['The porch','20 cubits wide and 11 deep in the Hebrew text, 12 in the Greek, with pillars by the jambs (40:48-49) △. The ten steps also come from the Greek text △. Height is not given △.'],
   ko:['현관','너비 20규빗, 깊이는 히브리어 11, 헬라어역 12규빗이며 문벽 곁에 기둥이 있습니다(40:48-49) △. 계단 열 개도 헬라어역에 나옵니다 △. 높이는 기록이 없습니다 △.']},
  {p:at(0,94,17),o:'-40deg 32deg 55m',t:tg(0,106,14),roof:1,...V('Ezekiel 41:1-4','에스겔 41:1-4','Ezekiel+41%3A1-4'),src2:['Ezekiel 41:18-22',BG('NIV','Ezekiel+41%3A18-22')],
-  en:['The Holy Place and the Most Holy','The main hall is 40 × 20 cubits and the inner room 20 × 20, as in Solomon\'s temple (41:1-4) ◎. Palm trees and cherubim are carved on the walls, and a wooden altar stands before the inner room (41:18-22) ◎. Only the palms are drawn △.'],
-  ko:['성소와 지성소','성소는 40×20규빗, 지성소는 20×20규빗으로 솔로몬 성전과 같습니다(41:1-4) ◎. 벽에는 그룹과 종려나무가 새겨져 있고 지성소 앞에는 나무 제단이 있습니다(41:18-22) ◎. 여기서는 종려나무만 그렸습니다 △.']},
+  en:['The Holy Place and the Most Holy','The main hall is 40 × 20 cubits and the inner room 20 × 20, as in Solomon\'s temple (41:1-4) ◎. Palm trees and cherubim are carved on the walls, and a wooden altar stands before the inner room (41:18-22) ◎. Of the wall carvings only the palms are drawn △.'],
+  ko:['성소와 지성소','성소는 40×20규빗, 지성소는 20×20규빗으로 솔로몬 성전과 같습니다(41:1-4) ◎. 벽에는 그룹과 종려나무가 새겨져 있고 지성소 앞에는 나무 제단이 있습니다(41:18-22) ◎. 벽 장식은 종려나무만 그렸습니다 △.']},
  {p:at(23,120,28),o:'66deg 44deg 55m',t:tg(12,105,18),roof:1,...V('Ezekiel 41:5-11','에스겔 41:5-11','Ezekiel+41%3A5-11'),
   en:['Side rooms in three storeys','Around the house are side rooms on three levels, thirty on each (41:5-11) ◎. How they were divided is unclear; the layout drawn here is our estimate △.'],
   ko:['3층 골방','성전 둘레에 3층 골방이 있고 층마다 30칸입니다(41:5-11) ◎. 칸을 어떻게 나누었는지는 분명하지 않아 여기 그린 배치는 추정입니다 △.']},
@@ -107,8 +108,8 @@ const S=[
 ];
 const ROUTE={"ko": "<b style=\"color:#ff5348\">▶</b> 북문으로 들어가 남문으로<br><b style=\"color:#55a0ff\">▶</b> 남문으로 들어가 북문으로<br><a href=\"https://www.biblegateway.com/passage/?version=KLB&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">겔 46:9</a> ◎ · 길 모양 △", "en": "<b style=\"color:#ff5348\">▶</b> In north, out south<br><b style=\"color:#55a0ff\">▶</b> In south, out north<br><a href=\"https://www.biblegateway.com/passage/?version=NIV&search=Ezekiel+46%3A9\" target=\"_blank\" rel=\"noopener\">Ezek 46:9</a> ◎ · path △"};
 const UI={
- en:{title:"Ezekiel's Temple (high finish)",sub:'Never built: a temple seen in a vision',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'This temple was never built.\nEzekiel saw it in a vision (Ezek 40-42).\nOuter square  500 × 500 cubits (262 m)\n1 long cubit  52.5 cm\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'A vision, never built · ◎ the text  ○ scholars\' reading  △ hard text or our estimate'},
- ko:{title:'에스겔 성전 (고화질)',sub:'실제로 지어진 적 없는 환상의 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'이 성전은 실제로 지어진 적이 없습니다.\n에스겔이 환상으로 본 성전입니다(겔 40-42장).\n바깥 사각형  500 × 500규빗 (262 m)\n긴 1규빗  52.5 cm\n사람  1.70 m\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'지어진 적 없는 환상 · ◎ 본문  ○ 학자 해석  △ 본문 난해·추정'}
+ en:{title:"Ezekiel's Temple (high finish)",sub:'Never built: a temple seen in a vision',other:'한국어',reset:'Reset',ground:'Ground-level view',specs:'This temple was never built.\nEzekiel saw it in a vision (Ezek 40-42).\nOuter square  500 × 500 cubits (262 m)\n1 long cubit  52.5 cm (estimate)\nPerson  1.70 m\nStart view: from above the south side, east is right',foot:'A vision, never built · ◎ the text  ○ scholars\' reading  △ hard text or our estimate'},
+ ko:{title:'에스겔 성전 (고화질)',sub:'실제로 지어진 적 없는 환상의 성전',other:'EN',reset:'처음',ground:'눈높이에서 보기',specs:'이 성전은 실제로 지어진 적이 없습니다.\n에스겔이 환상으로 본 성전입니다(겔 40-42장).\n바깥 사각형  500 × 500규빗 (262 m)\n긴 1규빗  52.5 cm (추정)\n사람  1.70 m\n처음 화면: 남쪽 상공, 오른쪽이 동쪽',foot:'지어진 적 없는 환상 · ◎ 본문  ○ 학자 해석  △ 본문 난해·추정'}
 };
 const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
 let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
@@ -152,6 +153,7 @@ function home(){
 function show(i){
   leave();
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
+  mv.classList.toggle('near',!s.fate&&parseFloat(s.o.split(' ')[2])<60);
   if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
