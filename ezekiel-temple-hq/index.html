@@ -19,7 +19,7 @@
   .dot.on{background:#e9c46a;color:#201810}
   #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
   #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
-  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{white-space:pre-line;margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
   #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
   #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
@@ -62,7 +62,7 @@
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=2" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=3" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 900m" camera-target="0m 5m 0m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 2200m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button><button type="button" id="inside"></button></model-viewer>
@@ -81,8 +81,8 @@ const S=[
   en:['The outer wall','One rod thick and one rod high, six long cubits, about 3.2 m (40:5) ◎. The whole square measures 500 on each side (42:15-20). The Hebrew text says rods, the Greek says cubits; 500 cubits, about 262 m, is drawn △.'],
   ko:['바깥 담','두께와 높이가 각각 한 장대, 긴 규빗 6, 약 3.2 m입니다(40:5) ◎. 전체는 한 변이 500인 정사각형입니다(42:15-20). 히브리어 본문은 "장대", 헬라어역은 "규빗"이라 읽는데, 여기서는 500규빗(약 262 m)으로 그렸습니다 △.']},
  {p:at(-225,0,20),o:'-60deg 50deg 70m',t:tg(-225,0,8),roof:1,...V('Ezekiel 40:6-16','에스겔 40:6-16','Ezekiel+40%3A6-16'),
-  en:['Three outer gates','East, north and south gates, each 50 × 25 cubits, with three guard rooms 6 cubits square on each side and palm decorations (40:6-27) ◎. The "60 cubits" of 40:14 is a hard reading △. The roofs are lifted here.'],
-  ko:['바깥문 셋','동쪽, 북쪽, 남쪽 문은 각각 길이 50, 너비 25규빗이고 양쪽에 가로세로 6규빗의 문지기 방이 셋씩 있으며 종려나무로 장식했습니다(40:6-27) ◎. 40:14의 "60규빗"은 본문이 어렵습니다 △. 여기서는 지붕을 걷어 냈습니다.']},
+  en:['Three outer gates','East, north and south gates, each 50 × 25 cubits, with three guard rooms 6 cubits square on each side and palm decorations (40:6-27) ◎. The "60 cubits" of 40:14 is a hard reading △. The roofs are lifted here.\n\nCarved palm trees are on the jambs of the outer gates (40:16, 22, 26) and of the inner gates (40:31, 34, 37) ◎. Their shape and exact places are our estimate △.'],
+  ko:['바깥문 셋','동쪽, 북쪽, 남쪽 문은 각각 길이 50, 너비 25규빗이고 양쪽에 가로세로 6규빗의 문지기 방이 셋씩 있으며 종려나무로 장식했습니다(40:6-27) ◎. 40:14의 "60규빗"은 본문이 어렵습니다 △. 여기서는 지붕을 걷어 냈습니다.\n\n바깥문의 문벽(40:16, 22, 26)과 안뜰 문의 문벽(40:31, 34, 37)에는 종려나무를 새겼습니다 ◎. 새긴 모양과 정확한 자리는 추정입니다 △.']},
  {p:at(0,-106,9),o:'-28deg 72deg 48m',t:tg(0,-100,8),...V('Ezekiel 40:22-31','에스겔 40:22-31','Ezekiel+40%3A22-31'),
   en:['Seven steps, then eight','Seven steps lead up to each outer gate (40:22) and eight to each inner gate (40:31) ◎. Each court is higher than the one before. The height of a step is our estimate △.'],
   ko:['계단: 일곱과 여덟','바깥문에는 일곱 계단(40:22), 안뜰 문에는 여덟 계단(40:31)을 올라갑니다 ◎. 안으로 들어갈수록 높아집니다. 계단 한 단의 높이는 추정입니다 △.']},
