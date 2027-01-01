@@ -67,7 +67,7 @@ addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;con
  p.x=e.clientX;p.y=e.clientY;if(moved>6)mv.style.cursor='grabbing';view();});
 const up=e=>{pts.delete(e.pointerId);if(!pts.size)mv.style.cursor='';};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 mv.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
-function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));mv.src=m+'.glb?v=3';spots();home();document.getElementById('hint').textContent=HINT[m][lang];}
+function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));mv.src=m+'.glb?v=4';spots();home();document.getElementById('hint').textContent=HINT[m][lang];}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.getElementById('home').onclick=home;let lw=0;addEventListener('resize',()=>{if(mv.clientWidth!==lw){lw=mv.clientWidth;spots();home();}});mv.addEventListener('load',home);
 function fill(){document.documentElement.lang=lang;document.title=lang==='ko'?'성전 비교: 같은 축척':'The temples at one scale';
