@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>언약궤 3D (출 25:10-22) · Ark of the Covenant</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:16px} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="ark.glb?v=2" alt="언약궤 3D 모델, 금궤와 속죄소, 그룹 둘, 채, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="55deg 74deg 5.0m" camera-target="-0.15m 0.72m 0.1m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 0.8m" max-camera-orbit="auto 180deg 8m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-chest" data-position="0.40 0.52 -0.12" data-normal="1 0 0" data-visibility-attribute="visible" data-card="chest" aria-label="궤 · The chest">1</button>
+  <button class="dot" slot="hotspot-mold" data-position="0.43 0.88 0.36" data-normal="1 0 0" data-visibility-attribute="visible" data-card="mold" aria-label="금테 · Gold molding">2</button>
+  <button class="dot" slot="hotspot-ring" data-position="0.52 0.17 0.567" data-normal="1 0 0" data-visibility-attribute="visible" data-card="ring" aria-label="고리와 채 · Rings and poles">3</button>
+  <button class="dot" slot="hotspot-seat" data-position="0.22 0.995 0.02" data-normal="0 1 0" data-visibility-attribute="visible" data-card="seat" aria-label="속죄소 · Mercy seat">4</button>
+  <button class="dot" slot="hotspot-cher" data-position="0.075 1.57 0.46" data-normal="1 0.2 0" data-visibility-attribute="visible" data-card="cher" aria-label="그룹 · Cherubim">5</button>
+  <div class="end" slot="hotspot-len-a" data-position="0.66 0 -0.656"></div><div class="end" slot="hotspot-len-b" data-position="0.66 0 0.656"></div>
+  <div class="tag" id="tag-len" slot="hotspot-len-m" data-position="0.6600 0.0000 0.0000"><span class="full">길이 Length · 2.5규빗 cubits<br>131 cm · 51.7 in</span><span class="short">길이 131 cm</span></div>
+  <div class="end" slot="hotspot-wid-a" data-position="-0.394 0 1.22"></div><div class="end" slot="hotspot-wid-b" data-position="0.394 0 1.22"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.0000 0.0000 1.2200"><span class="full">너비 Width · 1.5규빗 cubits<br>79 cm · 31 in</span><span class="short">너비 79 cm</span></div>
+  <div class="end" slot="hotspot-hei-a" data-position="0.56 0.116 -0.80"></div><div class="end" slot="hotspot-hei-b" data-position="0.56 0.903 -0.80"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.5600 0.5095 -0.8000"><span class="full">궤 높이 Chest · 1.5규빗 cubits<br>79 cm · 31 in</span><span class="short">높이 79 cm</span></div>
+  <div class="tag man" slot="hotspot-man" data-position="-0.98 -0.14 0.95">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>언약궤 (출 25:10-22) · Ark of the Covenant</h1>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">길이 Length · 2.5규빗 cubits · 131 cm · 51.7 in<br>너비 Width · 1.5규빗 cubits · 79 cm · 31 in<br>궤 높이 Chest height · 1.5규빗 cubits · 79 cm · 31 in</div>
+<div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm (estimate)</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="chest" hidden><h2>궤 · The chest</h2><p>조각목(아카시아 나무)으로 만들고 안팎을 순금으로 쌌습니다. 길이 2.5, 너비와 높이 1.5규빗입니다 (출 25:10-11) ◎. 안에는 증거판을 넣었습니다 (출 25:16) ◎. 히브리서 9:4은 만나 항아리와 아론의 지팡이도 말하지만, 솔로몬 때에는 두 돌판뿐이었습니다 (왕상 8:9) ◎. 옆면의 틀 장식은 추정입니다 △.</p><p class="en">Acacia wood overlaid with pure gold inside and out, 2.5 cubits long, 1.5 wide and 1.5 high (Exod 25:10-11) ◎. The tablets of the covenant went inside (Exod 25:16) ◎. Hebrews 9:4 also names the jar of manna and Aaron's staff, while in Solomon's day only the two tablets were there (1 Kgs 8:9) ◎. The side panels are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A10-16" target="_blank" rel="noopener">출 25:10-16</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A10-16" target="_blank" rel="noopener">Exod 25:10-16</a></p></div>
+<div class="c" data-for="mold" hidden><h2>금테 · Gold molding</h2><p>윗가장자리를 돌아가며 금테를 둘렀습니다 (출 25:11) ◎. 테의 모양은 본문에 없어 추정입니다 △.</p><p class="en">A gold molding runs all around it (Exod 25:11) ◎. The text does not give its shape; ours is an estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A11" target="_blank" rel="noopener">출 25:11</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A11" target="_blank" rel="noopener">Exod 25:11</a></p></div>
+<div class="c" data-for="ring" hidden><h2>고리와 채 · Rings and poles</h2><p>네 발에 금고리 넷을 달고, 금으로 싼 조각목 채를 꿰었습니다. 채는 고리에 꿴 채 빼지 않았습니다 (출 25:12-15) ◎. 고핫 자손이 어깨에 메고 옮겼습니다 (민 4:15; 7:9) ◎. 채의 길이는 기록이 없습니다 △.</p><p class="en">Four gold rings on its four feet held two gold-covered acacia poles, which were never taken out (Exod 25:12-15) ◎. The Kohathites carried it on their shoulders (Num 4:15; 7:9) ◎. The length of the poles is not recorded △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A12-15%3B+Numbers+4%3A15%3B+Numbers+7%3A9" target="_blank" rel="noopener">출 25:12-15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A12-15%3B+Numbers+4%3A15%3B+Numbers+7%3A9" target="_blank" rel="noopener">Exod 25:12-15</a></p></div>
+<div class="c" data-for="seat" hidden><h2>속죄소 · Mercy seat (atonement cover)</h2><p>궤와 같은 길이와 너비의 순금 덮개입니다. 여호와께서 여기서 모세를 만나 말씀하시겠다고 하셨습니다 (출 25:17, 21-22) ◎. 대속죄일에 대제사장이 피를 뿌렸습니다 (레 16:14-15) ◎. 로마서 3:25의 "화목제물"은 헬라어 성경에서 속죄소를 가리키는 말과 같습니다 ○.</p><p class="en">A cover of pure gold, as long and wide as the chest. There God said he would meet with Moses (Exod 25:17, 21-22) ◎. On the Day of Atonement the high priest sprinkled blood on it (Lev 16:14-15) ◎. Romans 3:25 uses the Greek word the Septuagint uses for this cover ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A17-22%3B+Leviticus+16%3A14-15" target="_blank" rel="noopener">출 25:17-22 · 레 16:14-15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A17-22%3B+Leviticus+16%3A14-15" target="_blank" rel="noopener">Exod 25:17-22; Lev 16</a></p></div>
+<div class="c" data-for="cher" hidden><h2>그룹 · Cherubim</h2><p>속죄소 두 끝에 금을 쳐서 한 덩이로 만들었습니다. 날개를 높이 펴 속죄소를 덮고, 얼굴은 서로 마주하며 속죄소를 향했습니다 (출 25:18-20) ◎. 몸의 자세와 얼굴 모습은 기록이 없어 추정입니다 △.</p><p class="en">Two cherubim of hammered gold, of one piece with the cover at its two ends, wings spread upward over it, facing each other and looking toward the cover (Exod 25:18-20) ◎. Their bodies, posture and faces are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+25%3A18-20" target="_blank" rel="noopener">출 25:18-20</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+25%3A18-20" target="_blank" rel="noopener">Exod 25:18-20</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='-0.15m 0.72m 0.1m';
+    m.cameraOrbit='55deg 74deg '+(a<1?Math.min(7.5,Math.max(5.0,2.75/a)):5.0).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+</body>
+</html>
