@@ -19,7 +19,7 @@
   .dot.on{background:#e9c46a;color:#201810}
   #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
   #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
-  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{white-space:pre-line;margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
   #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
   #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
   #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
@@ -54,15 +54,18 @@
   @media (min-width:601px){ #legend{top:auto;bottom:10px} }
   #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+  #inside{position:absolute;right:12px;bottom:116px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (max-width:600px){ #inside{left:6px;right:auto;bottom:62px;padding:0 10px;font-size:12px} }
+  #mv.in .dot,#mv.in .cmp,#mv.in #legend{display:none!important}
 </style>
 </head>
 <body>
 <header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
-<model-viewer id="mv" src="temple.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
+<model-viewer id="mv" src="temple.glb?v=2" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 310m" camera-target="0m 3m 37m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 4m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
-  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
+  environment-image="neutral" tone-mapping="commerce" exposure="1.15" shadow-intensity="0"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button><button type="button" id="inside"></button></model-viewer>
 <nav id="list"></nav>
 <div id="specs"></div>
 <div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><div class="pics"></div><p><a target="_blank" rel="noopener"></a></p></div>
@@ -76,11 +79,11 @@ const C=.525, at=(x,y,z)=>(x*C).toFixed(2)+' '+(z*C).toFixed(2)+' '+(-y*C).toFix
 // p: dot, o: orbit, t: target (cubits: north, west, up), roof: lift the roof
 const S=[
  {p:at(-30,0,34),o:'-55deg 68deg 100m',t:tg(0,-5,24),...V('Ezra 6:3','에스라 6:3','Ezra+6%3A3'),src2:['Josephus, Antiquities 15.385','https://lexundria.com/j_aj/15.385-15.387/wst'],
-  en:['The size of the house','Cyrus\' decree allows 60 cubits of height and 60 of width (Ezra 6:3) ◎. No length is recorded; it is drawn 60 like Solomon\'s house △. Herod later said it stood 60 cubits lower than Solomon\'s ○.'],
-  ko:['성전의 크기','고레스의 조서는 높이 60규빗, 너비 60규빗입니다(스 6:3) ◎. 길이는 기록이 없어 솔로몬 성전처럼 60규빗으로 그렸습니다 △. 훗날 헤롯은 이 성전이 솔로몬 성전보다 60규빗 낮았다고 말합니다 ○.']},
+  en:['The size of the house','Cyrus\' decree allows 60 cubits of height and 60 of width (Ezra 6:3) ◎. No length is recorded; it is drawn 60 like Solomon\'s house △. Herod later said it stood 60 cubits lower than Solomon\'s ○.\n\nThe 60 cubits may have been the largest size the decree allowed. The house actually built was likely lower and plainer: those who had seen the first one said it was like nothing beside it (Haggai 2:3; Ezra 3:12) △.'],
+  ko:['성전의 크기','고레스의 조서는 높이 60규빗, 너비 60규빗입니다(스 6:3) ◎. 길이는 기록이 없어 솔로몬 성전처럼 60규빗으로 그렸습니다 △. 훗날 헤롯은 이 성전이 솔로몬 성전보다 60규빗 낮았다고 말합니다 ○.\n\n60규빗은 조서가 허락한 최대치였을 수 있습니다. 실제로 지은 성전은 더 낮고 소박했을 가능성이 큽니다. 첫 성전을 본 사람들은 이 성전이 보잘것없다고 여겼습니다(학 2:3; 스 3:12) △.']},
  {p:at(-30.2,-20,11),o:'-75deg 80deg 34m',t:tg(-29,-14,10),...V('Ezra 6:4','에스라 6:4','Ezra+6%3A4'),
-  en:['Three courses of stone, one of timber','The decree calls for three courses of large stones and one of timber (Ezra 6:4) ◎. The same building method is shown on every wall △.'],
-  ko:['돌 세 켜와 나무 한 켜','큰 돌 세 켜에 새 나무 한 켜를 놓으라고 했습니다(스 6:4) ◎. 이 방식을 모든 벽에 적용한 것은 추정입니다 △.']},
+  en:['Three rows of stone, one of timber','The decree says to build with three rows of large stones and then one row of timber, again and again up the wall (Ezra 6:4) ◎. The brown bands in the walls are the timber rows. Using this on every wall is our estimate △.'],
+  ko:['돌 세 줄에 나무 한 줄','벽은 큰 돌을 세 줄 쌓고 그 위에 새 나무 한 줄을 얹는 방식을 되풀이해 지으라고 했습니다(스 6:4) ◎. 벽의 갈색 띠가 나무 줄입니다. 모든 벽에 이 방식을 적용한 것은 추정입니다 △.']},
  {p:at(0,-73,12),o:'-40deg 62deg 30m',t:tg(-4,-73,4),...V('Ezra 3:2-3','에스라 3:2-3','Ezra+3%3A2-3'),src2:HEC,
   en:['The altar came first','The returned exiles set up the altar before the house had a foundation (Ezra 3:2-6) ◎. A Greek writer describes it as unhewn white stones, 20 cubits square and 10 high ○. The ramp is our estimate △.'],
   ko:['먼저 세운 제단','돌아온 사람들은 성전 기초를 놓기 전에 제단부터 세웠습니다(스 3:2-6) ◎. 한 헬라 작가는 다듬지 않은 흰 돌로 쌓은 가로세로 20, 높이 10규빗의 제단이라 적습니다 ○. 경사로는 추정입니다 △.']},
@@ -146,11 +149,12 @@ function home(){
   mv.cameraOrbit=r<1.15?'-65deg 57deg 310m':'-65deg 57deg 200m';
 }
 function show(i){
+  leave();
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
   if(s.fate){home();} else {mv.cameraTarget=s.t; mv.cameraOrbit=s.o; mv.fieldOfView='30deg';} fill();
   card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
 }
-function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
+function close(){leave();cur=-1;dots.forEach(d=>d.classList.remove('on'));roof(false);fill();}
 $('close').onclick=close;
 // one tap: stand at eye height (1.7 m) in the court beside the altar, looking up at the front
 function ground(){
@@ -176,6 +180,23 @@ function under(force){
   mv.shadowIntensity=0; mv.exposure=b?2.2:1.15;
 }
 mv.addEventListener('camera-change',()=>under());
+
+// Stand inside the sanctuary at eye height and turn around by dragging.
+const EYE=[0,3.3,13];
+let isIn=false;
+function label(){ $('inside').textContent=isIn?(lang==='ko'?'밖으로 나가기':'Go outside'):(lang==='ko'?'성전 안에서 보기':'Look inside'); }
+function leave(){
+  if(!isIn)return; isIn=false; mv.classList.remove('in'); mv.removeAttribute('disable-pan');
+  mv.minCameraOrbit='auto 0deg 4m'; mv.maxFieldOfView='45deg'; label();
+}
+$('inside').onclick=()=>{
+  if(isIn){close();home();mv.jumpCameraToGoal();return;}
+  close(); isIn=true; mv.classList.add('in'); mv.setAttribute('disable-pan','');
+  mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxFieldOfView='80deg';
+  mv.cameraTarget=EYE[0]+'m '+EYE[1]+'m '+(EYE[2]-0.1)+'m'; mv.cameraOrbit='0deg 90deg 0.1m'; mv.fieldOfView='75deg';
+  requestAnimationFrame(()=>mv.jumpCameraToGoal()); label();
+};
+$('lang').addEventListener('click',label); label();
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
 </body>
