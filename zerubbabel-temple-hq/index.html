@@ -186,17 +186,20 @@ mv.addEventListener('camera-change',()=>under());
 // Stand inside the sanctuary at eye height and turn around by dragging.
 const EYE=[0,3.3,5.25];
 let isIn=false; const MAXO=mv.getAttribute('max-camera-orbit');
+// The viewer's near clip plane sits about 2 m out on these large models, which cut the floor at our feet and showed the stone under it.
+function near(v){ const k=Object.getOwnPropertySymbols(mv).find(x=>x.description==='scene'), sc=k&&mv[k]; if(!sc)return; const n=v||sc.camera.far/1000; if(sc.camera.near!==n){sc.camera.near=n;sc.camera.updateProjectionMatrix();sc.queueRender();} }
+function hold(){ if(isIn){near(0.1);requestAnimationFrame(hold);} }
 function label(){ $('inside').textContent=isIn?(lang==='ko'?'밖으로 나가기':'Go outside'):(lang==='ko'?'성전 안에서 보기':'Look inside'); }
 function leave(){
   if(!isIn)return; isIn=false; mv.classList.remove('in'); mv.removeAttribute('disable-pan');
-  mv.minCameraOrbit='auto 0deg 4m'; mv.maxCameraOrbit=MAXO; mv.maxFieldOfView='45deg'; label();
+  near(0); mv.minCameraOrbit='auto 0deg 4m'; mv.maxCameraOrbit=MAXO; mv.maxFieldOfView='45deg'; label();
 }
 $('inside').onclick=()=>{
   if(isIn){close();home();mv.jumpCameraToGoal();return;}
   close(); isIn=true; mv.classList.add('in'); mv.setAttribute('disable-pan','');
   mv.minCameraOrbit='auto 0deg 0.05m'; mv.maxCameraOrbit='auto 170deg 0.1m'; mv.maxFieldOfView='80deg';
   mv.cameraTarget=EYE[0]+'m '+EYE[1]+'m '+(EYE[2]-0.1)+'m'; mv.cameraOrbit='0deg 90deg 0.1m'; mv.fieldOfView='75deg';
-  requestAnimationFrame(()=>mv.jumpCameraToGoal()); label();
+  requestAnimationFrame(()=>mv.jumpCameraToGoal()); label(); hold();
 };
 $('lang').addEventListener('click',label); label();
 fill(); customElements.whenDefined('model-viewer').then(home);
