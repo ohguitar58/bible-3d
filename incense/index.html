@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분향단(금향단) 3D (출 30:1-10) · Altar of Incense</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="altar.glb?v=1" alt="분향단 3D 모델, 네 뿔과 금테, 두 고리와 채, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="32deg 74deg 4.4m" camera-target="-0.28m 0.78m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 0.6m" max-camera-orbit="auto 180deg 8m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-incense" data-position="0.000 1.103 0.000" data-normal="0 1 0" data-visibility-attribute="visible" data-card="incense" aria-label="향 · Incense">1</button>
+  <button class="dot" slot="hotspot-horn" data-position="0.257 1.208 0.257" data-normal="1 1 1" data-visibility-attribute="visible" data-card="horn" aria-label="네 뿔 · Four horns">2</button>
+  <button class="dot" slot="hotspot-mold" data-position="0.095 1.003 0.284" data-normal="0 0 1" data-visibility-attribute="visible" data-card="mold" aria-label="금테 · Gold molding">3</button>
+  <button class="dot" slot="hotspot-ring" data-position="0.367 0.919 0.000" data-normal="1 0 0" data-visibility-attribute="visible" data-card="ring" aria-label="고리와 채 · Rings and poles">4</button>
+  <button class="dot" slot="hotspot-gold" data-position="0.000 0.446 0.263" data-normal="0 0 1" data-visibility-attribute="visible" data-card="gold" aria-label="조각목과 순금 · Acacia and gold">5</button>
+  <div class="end" slot="hotspot-wid-a" data-position="-0.263 0.000 0.446"></div><div class="end" slot="hotspot-wid-b" data-position="0.263 0.000 0.446"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.0000 0.0000 0.4460"><span class="full">가로·세로 각 1규빗 cubit<br>53 cm · 20.7 in</span><span class="short">53×53 cm</span></div>
+  <div class="end" slot="hotspot-hei-a" data-position="0.499 0.000 0.263"></div><div class="end" slot="hotspot-hei-b" data-position="0.499 1.050 0.263"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="0.4990 0.5250 0.2630"><span class="full">높이 Height · 2규빗 cubits<br>105 cm · 41 in</span><span class="short">높이 105 cm</span></div>
+  <div class="tag man" slot="hotspot-man" data-position="-0.85 -0.14 -0.05">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>분향단 (출 30:1-10) · Altar of Incense</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">모세에게 말씀하신 성막의 설계를 따릅니다<br>Follows Moses' tabernacle design</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">가로·세로 각 1규빗 cubit · 53 cm<br>높이 Height · 2규빗 cubits · 105 cm</div>
+<div class="note">◎ 성경 · ○ 전승·해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="incense" hidden><h2>향 · Incense</h2><p>아론은 아침마다 등불을 손질할 때와 저녁에 등불을 켤 때 이 단에서 향을 살랐습니다. "대대로 끊이지 않을" 향입니다 (출 30:7-8) ◎. 소합향, 나감향, 풍자향을 유향과 같은 분량으로 섞었고, 이 배합의 향은 사사로이 만들 수 없었습니다 (출 30:34-38) ◎. 다른 향이나 번제, 곡식 제물은 올리지 못했습니다 (30:9) ◎. 단 위의 숯과 알갱이 모양은 추정입니다 △. 성경에서 향은 기도와 이어집니다 (시 141:2; 눅 1:10; 계 8:3-4) ◎.</p><p class="en">Aaron burned incense here each morning when he trimmed the lamps and each evening when he lit them, a regular offering for the generations (Exod 30:7-8) ◎. It was stacte, onycha and galbanum with frankincense in equal parts, a blend not to be made for private use (Exod 30:34-38) ◎. No other incense, burnt offering or grain offering was allowed on it (30:9) ◎. The coals and grains shown are our estimate △. Scripture links incense with prayer (Ps 141:2; Luke 1:10; Rev 8:3-4) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A7-9%3B+Exodus+30%3A34-38" target="_blank" rel="noopener">출 30:7-9, 34-38</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A7-9%3B+Exodus+30%3A34-38" target="_blank" rel="noopener">Exod 30:7-9, 34-38</a></p></div>
+<div class="c" data-for="horn" hidden><h2>네 뿔 · Four horns</h2><p>네 모퉁이의 뿔은 단과 한 덩이였습니다 (출 30:2) ◎. 아론은 일 년에 한 번 속죄제의 피를 이 뿔에 발라 단을 속죄했습니다 (출 30:10; 레 16:18 참조) ◎. 뿔의 크기와 휜 모양은 추정입니다 △.</p><p class="en">The horns at its four corners were of one piece with it (Exod 30:2) ◎. Once a year Aaron put the blood of the sin offering on them to make atonement for the altar (Exod 30:10) ◎. Their size and curve are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A1-10" target="_blank" rel="noopener">출 30:2, 10</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A1-10" target="_blank" rel="noopener">Exod 30:2, 10</a></p></div>
+<div class="c" data-for="mold" hidden><h2>금테 · Gold molding</h2><p>윗면과 옆면, 뿔을 순금으로 싸고 둘레에 금테를 둘렀습니다 (출 30:3) ◎. 테의 단면과 작은 장식 모양은 추정입니다 △.</p><p class="en">Top, sides and horns were covered with pure gold, with a gold molding around it (Exod 30:3) ◎. The profile and the small crest are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A3" target="_blank" rel="noopener">출 30:3</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A3" target="_blank" rel="noopener">Exod 30:3</a></p></div>
+<div class="c" data-for="ring" hidden><h2>고리와 채 · Rings and poles</h2><p>금테 아래 양쪽에 금고리 둘을 만들어, 금으로 싼 조각목 채를 꿰어 메고 옮겼습니다 (출 30:4-5) ◎. 여기서는 마주 보는 두 옆면에 고리를 하나씩 두었습니다. 한 옆면에 둘씩, 모두 넷으로 보는 해석도 있습니다 ○. 채의 길이는 기록이 없습니다 △.</p><p class="en">Two gold rings under the molding, on opposite sides, held gold-covered acacia poles for carrying it (Exod 30:4-5) ◎. We show one ring on each of two sides; some read two on each side, four in all ○. The length of the poles is not recorded △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A4-5" target="_blank" rel="noopener">출 30:4-5</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A4-5" target="_blank" rel="noopener">Exod 30:4-5</a></p></div>
+<div class="c" data-for="gold" hidden><h2>조각목과 순금 · Acacia and gold</h2><p>조각목(아카시아 나무)으로 만들고 순금으로 쌌습니다. 길이와 너비가 1규빗, 높이 2규빗입니다 (출 30:1-3) ◎. 성소 안, 증거궤를 가리는 휘장 앞에 두었습니다 (출 30:6; 40:26-27) ◎. 브살렐이 만들었습니다 (출 37:25-28) ◎. 솔로몬 성전에서는 백향목 단을 금으로 쌌는데 치수는 기록이 없습니다 (왕상 6:20, 22; 7:48) ◎. 히브리서 9:3-4은 금향로(또는 분향단)를 지성소와 함께 말해 해석이 갈립니다 ○. 옆면의 틀 장식은 추정입니다 △.</p><p class="en">Acacia wood overlaid with pure gold, one cubit long and wide and two high (Exod 30:1-3) ◎. It stood in the Holy Place before the curtain that screened the Ark (Exod 30:6; 40:26-27) ◎, and Bezalel made it (37:25-28) ◎. Solomon's temple had an altar of cedar overlaid with gold, with no size recorded (1 Kgs 6:20, 22; 7:48) ◎. Hebrews 9:3-4 names the golden altar (or censer) with the Most Holy Place, and readings differ ○. The side panels are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+30%3A1-6%3B+1+Kings+6%3A20-22%3B+1+Kings+7%3A48" target="_blank" rel="noopener">출 30:1-6 · 왕상 7:48</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+30%3A1-6%3B+1+Kings+6%3A20-22%3B+1+Kings+7%3A48" target="_blank" rel="noopener">Exod 30:1-6; 1 Kgs 7:48</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='-0.28m 0.78m 0m';
+    m.cameraOrbit='32deg 74deg '+(a<1?Math.min(8,Math.max(4.4,2.45/a)):5.0).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+<style id="panelcss">
+@media (min-width:900px), (min-width:600px) and (orientation:landscape){
+ body #card{position:fixed;left:auto;right:0;top:0;bottom:0;width:360px;max-width:360px;max-height:none;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;overflow:auto;z-index:5;padding:16px 44px 24px 18px}
+ body.cardopen model-viewer{width:calc(100% - 360px)}
+ body.cardopen header{right:360px} body.cardopen nav{right:372px} body.cardopen .note{max-width:calc(100% - 610px)}
+}
+@media (max-width:599px), (max-width:899px) and (orientation:portrait){
+ body #card{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:46vh;height:46svh;max-height:none;box-sizing:border-box;border-radius:14px 14px 0 0;border-width:1px 0 0;overflow:auto;z-index:5}
+ body #card[hidden]{display:none}
+ body.cardopen model-viewer{display:block;margin-top:58px;height:calc(54vh - 58px);height:calc(54svh - 58px);min-height:0}
+ body.cardopen{background:radial-gradient(ellipse at 50% 27%,#6a5844 0%,#2a2119 40%,#1d1712 70%)}
+ body.cardopen model-viewer{background:transparent}
+ body.cardopen header p, body.cardopen .note, body.cardopen #dims, body.cardopen nav button:not(#open){display:none!important}
+ body.cardopen nav{bottom:calc(46svh + 8px);z-index:6}
+}
+</style>
+<script id="paneljs">
+(()=>{const c=document.getElementById('card'),m=document.querySelector('model-viewer');if(!c||!m)return;let on=false,mine=null,k=1;
+// beside-panel layout narrows the view: step the camera back so the whole model stays in frame, and undo it on close
+const zoom=f=>{const o=m.getCameraOrbit();m.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*f).toFixed(3)+'m';return m.cameraOrbit;};
+const f=()=>{const v=!c.hidden;if(v===on)return;on=v;const w0=m.clientWidth;document.body.classList.toggle('cardopen',v);const w1=m.clientWidth;
+ if(v){mine=null;if(w1<w0&&!document.body.classList.contains('isopen')){k=1+(w0/w1-1)*.75;mine=zoom(k);}}
+ else if(mine&&m.cameraOrbit===mine){zoom(1/k);mine=null;}};
+new MutationObserver(f).observe(c,{attributes:true,attributeFilter:['hidden']});f();})();
+</script>
+</body>
+</html>
