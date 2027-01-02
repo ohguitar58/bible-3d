@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>둘째 성전 번제단 3D (미쉬나 미돗 3장) · The Second Temple Altar</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" autoplay src="altar.glb?v=2" alt="흰 회를 바른 돌 제단과 긴 경사로, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-20deg 66deg 55m" camera-target="-4m 1.5m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 110m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-size" data-position="4.200 1.575 7.901" data-normal="0 0 1" data-visibility-attribute="visible" data-card="size" aria-label="크기 · Size">1</button>
+  <button class="dot" slot="hotspot-ramp" data-position="-15.750 2.363 2.100" data-normal="0 0 1" data-visibility-attribute="visible" data-card="ramp" aria-label="경사로 · Ramp">2</button>
+  <button class="dot" slot="hotspot-stone" data-position="-3.150 0.263 8.453" data-normal="0 0 1" data-visibility-attribute="visible" data-card="stone" aria-label="돌 · Stones">3</button>
+  <button class="dot" slot="hotspot-red" data-position="-2.625 2.520 7.928" data-normal="0 0 1" data-visibility-attribute="visible" data-card="red" aria-label="붉은 줄 · Red line">4</button>
+  <button class="dot" slot="hotspot-horn" data-position="7.088 5.355 7.088" data-normal="0 0 1" data-visibility-attribute="visible" data-card="horn" aria-label="뿔 · Horns">5</button>
+  <button class="dot" slot="hotspot-fire" data-position="0.000 6.825 0.000" data-normal="0 0 1" data-visibility-attribute="visible" data-card="fire" aria-label="불 · Fire">6</button>
+  <button class="dot" slot="hotspot-offering" data-position="4.725 5.355 3.150" data-normal="0 0 1" data-visibility-attribute="visible" data-card="offering" aria-label="번제 · Burnt offering">7</button>
+  <div class="end" slot="hotspot-wid-a" data-normal="0 0 1" data-position="-8.400 0.000 9.975"></div><div class="end" slot="hotspot-wid-b" data-normal="0 0 1" data-position="8.400 0.000 9.975"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-normal="0 0 1" data-position="0.0000 0.0000 9.9750"><span class="full">밑면 32규빗 cubits<br>16.8 m · 55′</span><span class="short">16.8 m</span></div>
+  <div class="end" slot="hotspot-hei-a" data-normal="0 0 1" data-position="9.975 0.000 7.350"></div><div class="end" slot="hotspot-hei-b" data-normal="0 0 1" data-position="9.975 5.250 7.350"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-normal="0 0 1" data-position="9.9750 2.6250 7.3500"><span class="full">뿔까지 10규빗<br>5.25 m · 17′3″</span><span class="short">5.25 m</span></div>
+  <div class="tag man" slot="hotspot-man" data-normal="0 0 1" data-position="-11.550 -1.838 9.975">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>둘째 성전의 번제단 · The Second Temple Altar</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">헤롯 성전 시대의 모습입니다 (미쉬나 기록)<br>As in Herod's temple (per the Mishnah)</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">밑면 32×32규빗 · 16.8 m ○<br>경사로 Ramp 32×16규빗 · 남쪽 South ○</div>
+<div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="size" hidden><h2>크기 · Size</h2><p>미쉬나에 따르면 밑면은 32×32규빗이고, 1규빗 올라가 1규빗 들여서 30×30, 다시 5규빗 올라가 1규빗 들여서 28×28이 됩니다 ○. 미쉬나는 주후 200년 무렵에 정리된 유대 문헌입니다. 요세푸스는 높이 15, 너비 50규빗이라고 다르게 적었습니다 (전쟁사 5.5.6) ○. 스룹바벨이 다시 세운 제단(스 3:2-3)의 치수는 성경에 없습니다.</p><p class="en">By the Mishnah the base was 32×32 cubits; it rose 1 and stepped in 1 to 30×30, then rose 5 and stepped in to 28×28 ○. The Mishnah was written down around AD 200. Josephus gives different figures, 15 cubits high and 50 wide (War 5.5.6) ○. The Bible gives no size for the altar the returned exiles rebuilt (Ezra 3:2-3).</p><p class="src"><a href="https://www.sefaria.org/Mishnah_Middot.3.1" target="_blank" rel="noopener">Mishnah Middot 3:1</a> · <a href="https://www.biblegateway.com/passage/?version=KLB&search=Ezra+3%3A2-3" target="_blank" rel="noopener">스 3:2-3</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Ezra+3%3A2-3" target="_blank" rel="noopener">Ezra 3:2-3</a></p></div>
+<div class="c" data-for="ramp" hidden><h2>경사로 · The ramp</h2><p>계단 대신 남쪽에 길이 32규빗, 너비 16규빗의 경사로가 있었습니다 ○. 제단에 층계로 오르지 말라는 율법(출 20:26)과 맞습니다.<br><br>오르는 길이 기록된 제단은 둘뿐입니다. 둘째 성전 제단은 남쪽 경사로(미쉬나 미돗 3장) ○, 에스겔이 본 제단은 동쪽을 향한 계단(겔 43:17) ◎입니다. 성막과 솔로몬 제단은 본문에 오르는 길이 나오지 않습니다. 여기의 경사로는 "층계로 내 제단에 오르지 말라"(출 20:26)에서 미루어 본 것입니다 ○. 에스겔의 계단이 출 20:26과 어긋나 보이는 점은 학자들이 논의합니다 ○.</p><p class="en">Instead of steps there was a ramp on the south side, 32 cubits long and 16 wide ○. It agrees with the law against going up to an altar by steps (Exod 20:26).<br><br>Only two altars have a described way up: the Second Temple altar had a ramp on the south (Mishnah Middot 3) ○, and the altar in Ezekiel's vision has steps facing east (Ezek 43:17) ◎. No ascent is named for the Tabernacle or Solomon altars; the ramp there is inferred from "do not go up to my altar by steps" (Exod 20:26) ○. Scholars discuss the tension between Ezekiel's steps and Exod 20:26 ○.</p><p class="src"><a href="https://www.sefaria.org/Mishnah_Middot.3.3" target="_blank" rel="noopener">Mishnah Middot 3:3</a> · <a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+20%3A26" target="_blank" rel="noopener">출 20:26</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+20%3A26" target="_blank" rel="noopener">Exod 20:26</a></p></div>
+<div class="c" data-for="stone" hidden><h2>다듬지 않은 돌 · Uncut stones</h2><p>놋이 아니라 돌 제단이었습니다. 쇠 연장을 대지 않은 온전한 돌을 쓰고 한 해에 두 번 흰 회를 발랐습니다 ○. 이는 돌 제단을 다듬지 말라는 율법(출 20:25)을 따른 것입니다.</p><p class="en">This altar was stone, not bronze: whole stones never touched by iron, whitewashed twice a year ○, following the law that a stone altar must not be cut with tools (Exod 20:25).</p><p class="src"><a href="https://www.sefaria.org/Mishnah_Middot.3.4" target="_blank" rel="noopener">Mishnah Middot 3:4</a> · <a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+20%3A25" target="_blank" rel="noopener">출 20:25</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+20%3A25" target="_blank" rel="noopener">Exod 20:25</a></p></div>
+<div class="c" data-for="red" hidden><h2>붉은 줄 · The red line</h2><p>제단 허리에 붉은 줄을 둘러, 피를 뿌리는 위쪽과 아래쪽을 구분했습니다 ○.</p><p class="en">A red line round the middle divided where the blood of different offerings was to be applied, above or below ○.</p><p class="src"><a href="https://www.sefaria.org/Mishnah_Middot.3.1" target="_blank" rel="noopener">Mishnah Middot 3:1</a></p></div>
+<div class="c" data-for="horn" hidden><h2>뿔 · The horns</h2><p>네 모퉁이에 뿔이 있었고 한 변이 1규빗쯤이었습니다 ○. 네모난 덩어리 모양은 해석입니다 △.</p><p class="en">There were horns at the four corners, about a cubit each way ○. The block shape is an interpretation △.</p><p class="src"><a href="https://www.sefaria.org/Mishnah_Middot.3.1" target="_blank" rel="noopener">Mishnah Middot 3:1</a></p></div>
+<div class="c" data-for="fire" hidden><h2>불 · The fire</h2><p>제단 꼭대기에 장작더미를 쌓아 불을 피웠습니다 (레 6:12-13) ◎. 불꽃의 모양은 추정입니다 △.</p><p class="en">The wood pile burned on top (Lev 6:12-13) ◎. The flames are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Leviticus+6%3A12-13" target="_blank" rel="noopener">레 6:12-13</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Leviticus+6%3A12-13" target="_blank" rel="noopener">Lev 6:12-13</a></p></div>
+<div class="c" data-for="offering" hidden><h2>번제 · The burnt offering</h2><p><b>소떼:</b> 흠 없는 수컷 (레 1:3-9) ◎<br><b>양떼:</b> 흠 없는 숫양이나 숫염소 (레 1:10-13) ◎<br><b>새:</b> 산비둘기나 집비둘기 (레 1:14-17) ◎. 가난한 사람은 새를 드릴 수 있었습니다 (레 5:7; 12:8) ◎.<br>가죽(제사장의 몫, 레 7:8)을 빼고 제물 전체를 태웠고, 제단의 불은 꺼뜨리지 않았습니다 (레 6:13) ◎.<br><b>상번제:</b> 날마다 어린 양 두 마리, 아침과 저녁에 하나씩 (출 29:38-42) ◎<br>화목제·속죄제·속건제·소제도 일부를 이 제단에서 태웠습니다 (레 2–7장) ◎.<br>포로에서 돌아온 사람들도 아침저녁 번제를 다시 드렸습니다 (스 3:3) ◎.</p><p class="en"><b>From the herd:</b> a male without defect (Lev 1:3-9) ◎<br><b>From the flock:</b> a male sheep or goat without defect (Lev 1:10-13) ◎<br><b>Birds:</b> turtledoves or young pigeons (Lev 1:14-17) ◎. The poor could bring birds (Lev 5:7; 12:8) ◎.<br>The whole animal was burned, apart from the hide, which went to the priest (Lev 7:8), and the altar fire was never to go out (Lev 6:13) ◎.<br><b>The daily offering (tamid):</b> two lambs, one in the morning and one in the evening (Exod 29:38-42) ◎<br>Parts of the peace, sin, guilt and grain offerings were burned here too (Lev 2–7) ◎.<br>The returned exiles took up the morning and evening offerings again (Ezra 3:3) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Leviticus+1%3B+Exodus+29%3A38-42%3B+Leviticus+6%3A8-13" target="_blank" rel="noopener">레 1장 · 출 29:38-42</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Leviticus+1%3B+Exodus+29%3A38-42%3B+Leviticus+6%3A8-13" target="_blank" rel="noopener">Lev 1; Exod 29:38-42</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='-4m 1.5m 0m';
+    m.cameraOrbit='-20deg 66deg '+(a<1?Math.min(110,Math.max(62,40/a)):55).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+<style id="panelcss">
+@media (min-width:900px), (min-width:600px) and (orientation:landscape){
+ body #card{position:fixed;left:auto;right:0;top:0;bottom:0;width:360px;max-width:360px;max-height:none;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;overflow:auto;z-index:5;padding:16px 44px 24px 18px}
+ body.cardopen model-viewer{width:calc(100% - 360px)}
+ body.cardopen header{right:360px} body.cardopen nav{right:372px} body.cardopen .note{max-width:calc(100% - 610px)}
+}
+@media (max-width:599px), (max-width:899px) and (orientation:portrait){
+ body #card{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:46vh;height:46svh;max-height:none;box-sizing:border-box;border-radius:14px 14px 0 0;border-width:1px 0 0;overflow:auto;z-index:5}
+ body #card[hidden]{display:none}
+ body.cardopen model-viewer{display:block;margin-top:58px;height:calc(54vh - 58px);height:calc(54svh - 58px);min-height:0}
+ body.cardopen{background:radial-gradient(ellipse at 50% 27%,#6a5844 0%,#2a2119 40%,#1d1712 70%)}
+ body.cardopen model-viewer{background:transparent}
+ body.cardopen header p, body.cardopen .note, body.cardopen #dims, body.cardopen nav button:not(#open){display:none!important}
+ body.cardopen nav{bottom:calc(46svh + 8px);z-index:6}
+}
+</style>
+<script id="paneljs">
+(()=>{const c=document.getElementById('card'),m=document.querySelector('model-viewer');if(!c||!m)return;let on=false,mine=null,k=1;
+// beside-panel layout narrows the view: step the camera back so the whole model stays in frame, and undo it on close
+const zoom=f=>{const o=m.getCameraOrbit();m.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*f).toFixed(3)+'m';return m.cameraOrbit;};
+const f=()=>{const v=!c.hidden;if(v===on)return;on=v;const w0=m.clientWidth;document.body.classList.toggle('cardopen',v);const w1=m.clientWidth;
+ if(v){mine=null;if(w1<w0&&!document.body.classList.contains('isopen')){k=1+(w0/w1-1)*.75;mine=zoom(k);}}
+ else if(mine&&m.cameraOrbit===mine){zoom(1/k);mine=null;}};
+new MutationObserver(f).observe(c,{attributes:true,attributeFilter:['hidden']});f();})();
+</script>
+</body>
+</html>
