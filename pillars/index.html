@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔로몬 성전 두 놋 기둥 야긴과 보아스 3D (왕상 7:15-22) · Jachin and Boaz</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="pillars.glb?v=1" alt="솔로몬 성전 앞의 두 놋 기둥 야긴과 보아스, 사이에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-18deg 84deg 32m" camera-target="0m 5.9m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 110m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-names" data-position="-2.888 4.200 1.024" data-normal="0 0 1" data-visibility-attribute="visible" data-card="names" aria-label="야긴과 보아스 · The names">1</button>
+  <button class="dot" slot="hotspot-shaft" data-position="2.888 6.300 1.024" data-normal="0 0 1" data-visibility-attribute="visible" data-card="shaft" aria-label="기둥 · The shaft">2</button>
+  <button class="dot" slot="hotspot-capital" data-position="2.888 11.760 1.522" data-normal="0 0 1" data-visibility-attribute="visible" data-card="capital" aria-label="백합 머리 · Lily capital">3</button>
+  <button class="dot" slot="hotspot-net" data-position="-2.888 10.553 1.391" data-normal="0 0 1" data-visibility-attribute="visible" data-card="net" aria-label="그물과 사슬 · Network">4</button>
+  <button class="dot" slot="hotspot-pome" data-position="-3.570 10.028 1.103" data-normal="0 0 1" data-visibility-attribute="visible" data-card="pome" aria-label="석류 · Pomegranates">5</button>
+  <button class="dot" slot="hotspot-story" data-position="2.888 0.420 1.365" data-normal="0 0 1" data-visibility-attribute="visible" data-card="story" aria-label="기둥의 기록 · Their story">6</button>
+  <button class="dot" slot="hotspot-made" data-position="-2.888 2.100 1.024" data-normal="0 0 1" data-visibility-attribute="visible" data-card="made" aria-label="어떻게 만들었나 · How they were made">7</button>
+  <div class="end" slot="hotspot-hei-a" data-normal="0 0 1" data-position="-4.987 0.000 0.000"></div><div class="end" slot="hotspot-hei-b" data-normal="0 0 1" data-position="-4.987 9.450 0.000"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-normal="0 0 1" data-position="-4.9870 4.7250 0.0000"><span class="full">기둥 18규빗 cubits<br>9.45 m · 31′</span><span class="short">9.45 m</span></div>
+  <div class="end" slot="hotspot-wid-a" data-normal="0 0 1" data-position="-4.987 9.450 0.000"></div><div class="end" slot="hotspot-wid-b" data-normal="0 0 1" data-position="-4.987 12.075 0.000"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-normal="0 0 1" data-position="-4.9870 10.7625 0.0000"><span class="full">기둥머리 5규빗<br>Capital 2.6 m</span><span class="short">머리 2.6 m</span></div>
+  <div class="tag" slot="hotspot-jn" data-normal="0 0 1" data-position="-2.888 12.758 0.000">야긴 Jachin<br>남 South</div>
+  <div class="tag" slot="hotspot-bn" data-normal="0 0 1" data-position="2.888 12.758 0.000">보아스 Boaz<br>북 North</div>
+  <div class="tag man" slot="hotspot-man" data-normal="0 0 1" data-position="0.000 2.415 1.312">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>야긴과 보아스 (왕상 7:15-22) · Jachin and Boaz</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">솔로몬 성전의 기구입니다<br>Furnishings of Solomon's temple</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">기둥 18규빗 · 둘레 12규빗 ◎ (지름 약 2 m)<br>머리 5규빗 · 전체 약 12 m ○</div>
+<div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="names" hidden><h2>야긴과 보아스 · The names</h2><p>성전 현관 앞에 세운 두 기둥입니다. 남쪽 기둥은 야긴, 북쪽 기둥은 보아스라 불렀습니다 (왕상 7:21; 대하 3:17) ◎. 야긴은 "그가 세우신다", 보아스는 "그에게 능력이 있다"는 뜻으로 봅니다 ○. 동쪽에서 성전을 바라보면 야긴이 왼쪽입니다.</p><p class="en">Two pillars set up at the temple porch. The southern one was named Jakin and the northern one Boaz (1 Kgs 7:21; 2 Chr 3:17) ◎. Jakin is usually read as "he establishes" and Boaz as "in him is strength" ○. Facing the temple from the east, Jakin is on your left.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A21%3B+2+Chronicles+3%3A17" target="_blank" rel="noopener">왕상 7:21 · 대하 3:17</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A21%3B+2+Chronicles+3%3A17" target="_blank" rel="noopener">1 Kgs 7:21; 2 Chr 3:17</a></p></div>
+<div class="c" data-for="shaft" hidden><h2>놋 기둥 · The shafts</h2><p>두로에서 온 놋 장인 히람이 부어 만들었습니다. 높이 18규빗, 둘레 12규빗이며 (왕상 7:13-15) ◎, 속이 비었고 두께는 네 손가락이었습니다 (렘 52:21) ◎. 역대하는 "35규빗"이라고 적는데 (대하 3:15), 두 기둥을 합친 길이로 보는 등 설명이 갈립니다 ○.</p><p class="en">Cast by Huram, a bronze craftsman from Tyre: 18 cubits high and 12 around (1 Kgs 7:13-15) ◎, hollow, with walls four fingers thick (Jer 52:21) ◎. Chronicles gives 35 cubits (2 Chr 3:15), which some read as the two pillars together ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A13-15%3B+Jeremiah+52%3A21%3B+2+Chronicles+3%3A15" target="_blank" rel="noopener">왕상 7:13-15 · 렘 52:21</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A13-15%3B+Jeremiah+52%3A21%3B+2+Chronicles+3%3A15" target="_blank" rel="noopener">1 Kgs 7:13-15; Jer 52:21; 2 Chr 3:15</a></p></div>
+<div class="c" data-for="capital" hidden><h2>백합 모양 머리 · Lily capitals</h2><p>기둥 꼭대기에는 5규빗 높이의 놋 머리를 올렸고, 백합 모양으로 만들었습니다 (왕상 7:16, 19, 22) ◎. 열왕기하 25:17은 머리의 높이를 3규빗이라고 적습니다. 꽃잎의 수와 전체 윤곽은 추정입니다 △.</p><p class="en">Each pillar carried a bronze capital 5 cubits high, with lily work on top (1 Kgs 7:16, 19, 22) ◎. 2 Kings 25:17 gives the height as 3 cubits. The number of petals and the outline are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A16-22%3B+2+Kings+25%3A17" target="_blank" rel="noopener">왕상 7:16-22 · 왕하 25:17</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A16-22%3B+2+Kings+25%3A17" target="_blank" rel="noopener">1 Kgs 7:16-22; 2 Kgs 25:17</a></p></div>
+<div class="c" data-for="net" hidden><h2>그물과 사슬 · Network and chains</h2><p>머리의 둥근 부분은 그물 모양으로 덮고, 머리마다 일곱 줄의 사슬 장식을 둘렀습니다 (왕상 7:17, 41) ◎. 얽힌 방식은 추정입니다 △.</p><p class="en">Networks covered the bowl-shaped part of each capital, with seven interwoven chains for each (1 Kgs 7:17, 41) ◎. The exact weave is our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A17%3B+1+Kings+7%3A41-42" target="_blank" rel="noopener">왕상 7:17, 41</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A17%3B+1+Kings+7%3A41-42" target="_blank" rel="noopener">1 Kgs 7:17, 41-42</a></p></div>
+<div class="c" data-for="pome" hidden><h2>석류 · Pomegranates</h2><p>머리마다 석류 200개가 두 줄로 둘렸고, 두 기둥을 합쳐 400개였습니다 (왕상 7:20, 42) ◎. 예레미야는 옆면에 96개, 모두 100개라고 적습니다 (렘 52:23) ◎. 여기서는 열왕기를 따랐습니다 ○.</p><p class="en">Two rows of pomegranates, 200 on each capital and 400 in all (1 Kgs 7:20, 42) ◎. Jeremiah counts 96 on the sides and 100 in all (Jer 52:23) ◎. We follow Kings ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A20%3B+1+Kings+7%3A42%3B+Jeremiah+52%3A23" target="_blank" rel="noopener">왕상 7:20, 42 · 렘 52:23</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A20%3B+1+Kings+7%3A42%3B+Jeremiah+52%3A23" target="_blank" rel="noopener">1 Kgs 7:20, 42; Jer 52:23</a></p></div>
+<div class="c" data-for="story" hidden><h2>기둥의 기록 · Their story</h2><p>바벨론이 예루살렘을 함락할 때 기둥들을 깨뜨려 놋을 바벨론으로 가져갔습니다. 놋이 너무 많아 무게를 달 수 없었습니다 (왕하 25:13-16) ◎. 두 기둥은 지붕을 받치지 않고 홀로 선 것으로 보는 해석이 많습니다 ○.</p><p class="en">When Jerusalem fell, the Babylonians broke up the pillars and carried the bronze to Babylon; there was more than could be weighed (2 Kgs 25:13-16) ◎. Many read them as free-standing, holding up no roof ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=2+Kings+25%3A13-17" target="_blank" rel="noopener">왕하 25:13-17</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=2+Kings+25%3A13-17" target="_blank" rel="noopener">2 Kgs 25:13-17</a></p></div>
+<div class="c" data-for="made" hidden><h2>어떻게 만들었나 · How they were made</h2><p>속이 빈 놋 주물입니다. 벽 두께는 네 손가락 (약 7.5 cm)이었고 (렘 52:21) ◎, 안에 나무를 넣었다는 말은 없습니다. 두로의 장인 히람(후람)이 (왕상 7:13-14; 대하 2:13) 요단 평지 숙곳과 사르단 사이의 차진 흙에 부어 만들었습니다 (왕상 7:46) ◎. 성전 기구에 든 놋은 너무 많아 무게를 다 달 수 없었습니다 (대하 4:18) ◎. 놋의 일부는 다윗이 빼앗아 온 것이었습니다 (대상 18:8) ◎. 놋(청동)에 필요한 주석은 가나안에서 나지 않아 먼 곳에서 들여왔을 것입니다 ○. 우리 계산으로는 둘레 12규빗과 네 손가락 두께에서, 몸통 하나에 놋 약 4.3 m³, 약 38톤이 들었습니다 (머리 제외) △.</p><p class="en">They were hollow bronze castings, walls four fingers thick, about 7.5 cm (Jer 52:21) ◎; no wooden core is mentioned. Huram (Huram-Abi) of Tyre (1 Kgs 7:13-14; 2 Chr 2:13) cast them in clay ground in the Jordan plain between Succoth and Zarethan (1 Kgs 7:46) ◎. The bronze in the temple articles was too much to weigh (2 Chr 4:18) ◎, and some of it was David's plunder (1 Chr 18:8) ◎. Tin for bronze is not found in Canaan, so it probably came by long-distance trade ○. By our calculation from the 12-cubit circumference and four-finger wall, one shaft alone took about 4.3 m³ of bronze, roughly 38 tonnes △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Jeremiah+52%3A21%3B+1+Kings+7%3A13-14%3B+1+Kings+7%3A46%3B+2+Chronicles+2%3A13%3B+2+Chronicles+4%3A18%3B+1+Chronicles+18%3A8" target="_blank" rel="noopener">렘 52:21 · 왕상 7:46 · 대하 4:18</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Jeremiah+52%3A21%3B+1+Kings+7%3A13-14%3B+1+Kings+7%3A46%3B+2+Chronicles+2%3A13%3B+2+Chronicles+4%3A18%3B+1+Chronicles+18%3A8" target="_blank" rel="noopener">1 Kgs 7:13-14, 46; Jer 52:21; 2 Chr 2:13; 4:18; 1 Chr 18:8</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='0m 5.9m 0m';
+    m.cameraOrbit='-18deg 84deg '+(a<1?Math.min(44,Math.max(30,17/a)):32).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+<style id="panelcss">
+@media (min-width:900px), (min-width:600px) and (orientation:landscape){
+ body #card{position:fixed;left:auto;right:0;top:0;bottom:0;width:360px;max-width:360px;max-height:none;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;overflow:auto;z-index:5;padding:16px 44px 24px 18px}
+ body.cardopen model-viewer{width:calc(100% - 360px)}
+ body.cardopen header{right:360px} body.cardopen nav{right:372px} body.cardopen .note{max-width:calc(100% - 610px)}
+}
+@media (max-width:599px), (max-width:899px) and (orientation:portrait){
+ body #card{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:46vh;height:46svh;max-height:none;box-sizing:border-box;border-radius:14px 14px 0 0;border-width:1px 0 0;overflow:auto;z-index:5}
+ body #card[hidden]{display:none}
+ body.cardopen model-viewer{display:block;margin-top:58px;height:calc(54vh - 58px);height:calc(54svh - 58px);min-height:0}
+ body.cardopen{background:radial-gradient(ellipse at 50% 27%,#6a5844 0%,#2a2119 40%,#1d1712 70%)}
+ body.cardopen model-viewer{background:transparent}
+ body.cardopen header p, body.cardopen .note, body.cardopen #dims, body.cardopen nav button:not(#open){display:none!important}
+ body.cardopen nav{bottom:calc(46svh + 8px);z-index:6}
+}
+</style>
+<script id="paneljs">
+(()=>{const c=document.getElementById('card'),m=document.querySelector('model-viewer');if(!c||!m)return;let on=false,mine=null,k=1;
+// beside-panel layout narrows the view: step the camera back so the whole model stays in frame, and undo it on close
+const zoom=f=>{const o=m.getCameraOrbit();m.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*f).toFixed(3)+'m';return m.cameraOrbit;};
+const f=()=>{const v=!c.hidden;if(v===on)return;on=v;const w0=m.clientWidth;document.body.classList.toggle('cardopen',v);const w1=m.clientWidth;
+ if(v){mine=null;if(w1<w0&&!document.body.classList.contains('isopen')){k=1+(w0/w1-1)*.75;mine=zoom(k);}}
+ else if(mine&&m.cameraOrbit===mine){zoom(1/k);mine=null;}};
+new MutationObserver(f).observe(c,{attributes:true,attributeFilter:['hidden']});f();})();
+</script>
+</body>
+</html>
