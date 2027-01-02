@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔로몬 성전 놋 제단 3D (대하 4:1) · The Bronze Altar</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" autoplay src="altar.glb?v=2" alt="남쪽 경사로와 네 뿔, 불이 있는 솔로몬 성전 놋 제단, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-38deg 70deg 36m" camera-target="0m 2.4m 1.9m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 110m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-altar" data-position="-4.226 2.625 2.940" data-normal="-1 0 0" data-visibility-attribute="visible" data-card="altar" aria-label="놋 제단 · Bronze altar">1</button>
+  <button class="dot" slot="hotspot-horn" data-position="-3.728 6.143 -3.728" data-normal="0 1 0" data-visibility-attribute="visible" data-card="horn" aria-label="뿔 · Horns">2</button>
+  <button class="dot" slot="hotspot-fire" data-position="0.000 6.615 0.000" data-normal="0 1 0" data-visibility-attribute="visible" data-card="fire" aria-label="불 · Fire">3</button>
+  <button class="dot" slot="hotspot-grate" data-position="-2.520 5.276 1.785" data-normal="0 1 0" data-visibility-attribute="visible" data-card="grate" aria-label="그물과 윗면 · Hearth">4</button>
+  <button class="dot" slot="hotspot-ramp" data-position="-8.925 2.415 0.000" data-normal="-.49 .87 0" data-visibility-attribute="visible" data-card="ramp" aria-label="경사로 · Ramp">5</button>
+  <button class="dot" slot="hotspot-story" data-position="-4.751 1.050 -3.150" data-normal="-1 0 0" data-visibility-attribute="visible" data-card="story" aria-label="제단의 기록 · Its story">6</button>
+  <button class="dot" slot="hotspot-offering" data-position="2.940 5.198 3.360" data-normal="0 1 0" data-visibility-attribute="visible" data-card="offering" aria-label="번제 · Burnt offering">7</button>
+  <div class="end" slot="hotspot-wid-a" data-position="-5.250 0.053 5.985"></div><div class="end" slot="hotspot-wid-b" data-position="5.250 0.053 5.985"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.0000 0.0530 5.9850"><span class="full">가로·세로 20규빗 cubits<br>10.5 m · 34′5″</span><span class="short">10.5 m</span></div>
+  <div class="end" slot="hotspot-hei-a" data-position="-5.775 0.000 -5.250"></div><div class="end" slot="hotspot-hei-b" data-position="-5.775 5.250 -5.250"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="-5.7750 2.6250 -5.2500"><span class="full">높이 10규빗 cubits<br>5.25 m · 17′3″</span><span class="short">높이 5.25 m</span></div>
+  <div class="tag man" slot="hotspot-man" data-position="-9.975 -1.312 4.725">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>놋 제단 (대하 4:1) · The Bronze Altar</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">솔로몬 성전의 기구입니다<br>Furnishings of Solomon's temple</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">20×20×10규빗 cubits · 10.5×10.5×5.25 m ◎<br>경사로·뿔·그물 Ramp, horns, grate ○△</div>
+<div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="altar" hidden><h2>놋 제단 · The bronze altar</h2><p>솔로몬은 길이 20규빗, 너비 20규빗, 높이 10규빗의 놋 제단을 만들었습니다 (대하 4:1) ◎. 제단은 짐승을 태워 드리는 번제의 자리이며 성전 현관 앞에 있었습니다 (대하 8:12) ◎. 모세의 성막 제단은 5×5×3규빗이고 나무에 놋을 입힌 것이었습니다 (출 27:1-2) ◎. 높이 10규빗에 뿔이 포함되는지는 본문에 없습니다. 층으로 나눈 모양은 에스겔이 본 제단(겔 43:13-17)을 참고한 해석입니다 ○.</p><p class="en">Solomon made a bronze altar 20 cubits long, 20 wide and 10 high (2 Chr 4:1) ◎. It was the place of the burnt offerings, in front of the temple porch (2 Chr 8:12) ◎. The altar of Moses' tabernacle was 5×5×3 cubits, wood overlaid with bronze (Exod 27:1-2) ◎. The text does not say whether the 10 cubits include the horns. The stepped tiers follow the altar in Ezekiel's vision (Ezek 43:13-17), an interpretation ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=2+Chronicles+4%3A1%3B+2+Chronicles+8%3A12%3B+Exodus+27%3A1-2" target="_blank" rel="noopener">대하 4:1 · 출 27:1-2</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=2+Chronicles+4%3A1%3B+2+Chronicles+8%3A12%3B+Exodus+27%3A1-2" target="_blank" rel="noopener">2 Chr 4:1; 8:12; Exod 27:1-2</a></p></div>
+<div class="c" data-for="horn" hidden><h2>뿔 · The horns</h2><p>제단의 네 모퉁이가 위로 솟은 부분입니다. 성막의 제단(출 27:2)과 에스겔의 제단(겔 43:15)에는 뿔이 있었습니다 ◎. 아도니야는 제단 뿔을 붙잡고 살려 달라고 했습니다 (왕상 1:50, 성전을 짓기 전의 일) ◎. 솔로몬 제단의 뿔은 본문에 따로 나오지 않아 해석이며 ○, 모양은 추정입니다 △.</p><p class="en">Projections rising from the four corners. The tabernacle altar (Exod 27:2) and Ezekiel's altar (Ezek 43:15) had horns ◎. Adonijah clung to the horns of the altar for safety, before the temple was built (1 Kgs 1:50) ◎. No verse mentions horns on Solomon's altar, so having them is an interpretation ○ and their shape our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+27%3A2%3B+Ezekiel+43%3A15%3B+1+Kings+1%3A50" target="_blank" rel="noopener">출 27:2 · 겔 43:15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+27%3A2%3B+Ezekiel+43%3A15%3B+1+Kings+1%3A50" target="_blank" rel="noopener">Exod 27:2; Ezek 43:15; 1 Kgs 1:50</a></p></div>
+<div class="c" data-for="fire" hidden><h2>꺼지지 않는 불 · The fire</h2><p>율법은 제단 위의 불을 계속 피워 꺼지지 않게 하고, 제사장이 아침마다 나무를 더하라고 했습니다 (레 6:12-13) ◎. 솔로몬이 기도를 마치자 하늘에서 불이 내려와 번제물을 살랐습니다 (대하 7:1) ◎. 나무를 쌓은 모양과 불꽃의 크기는 추정입니다 △.</p><p class="en">The law required the fire to be kept burning and never go out, with wood added every morning (Lev 6:12-13) ◎. When Solomon finished praying, fire came down from heaven and consumed the burnt offering (2 Chr 7:1) ◎. The wood stack and flames are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Leviticus+6%3A12-13%3B+2+Chronicles+7%3A1" target="_blank" rel="noopener">레 6:12-13 · 대하 7:1</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Leviticus+6%3A12-13%3B+2+Chronicles+7%3A1" target="_blank" rel="noopener">Lev 6:12-13; 2 Chr 7:1</a></p></div>
+<div class="c" data-for="grate" hidden><h2>윗면과 그물 · The hearth</h2><p>제물을 태우는 윗면입니다. 성막 제단에는 놋 그물이 있었지만 제단 중간 높이에 달렸습니다 (출 27:4-5) ◎. 솔로몬 제단의 윗면 구조는 본문에 없어, 여기의 격자는 보이기 위한 추정입니다 △.</p><p class="en">The top, where offerings burned. The tabernacle altar had a bronze grating, but it sat halfway up the altar (Exod 27:4-5) ◎. Nothing describes the top of Solomon's altar; the grate shown here is our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+27%3A4-5" target="_blank" rel="noopener">출 27:4-5</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+27%3A4-5" target="_blank" rel="noopener">Exod 27:4-5</a></p></div>
+<div class="c" data-for="ramp" hidden><h2>오르는 길 · The way up</h2><p>오르는 길이 기록된 제단은 둘뿐입니다. 둘째 성전 제단은 남쪽 경사로(미쉬나 미돗 3장) ○, 에스겔이 본 제단은 동쪽을 향한 계단(겔 43:17) ◎입니다. 성막과 솔로몬 제단은 본문에 오르는 길이 나오지 않습니다. 여기의 경사로는 "층계로 내 제단에 오르지 말라"(출 20:26)에서 미루어 본 것입니다 ○. 에스겔의 계단이 출 20:26과 어긋나 보이는 점은 학자들이 논의합니다 ○.</p><p class="en">Only two altars have a described way up: the Second Temple altar had a ramp on the south (Mishnah Middot 3) ○, and the altar in Ezekiel's vision has steps facing east (Ezek 43:17) ◎. No ascent is named for the Tabernacle or Solomon altars; the ramp there is inferred from "do not go up to my altar by steps" (Exod 20:26) ○. Scholars discuss the tension between Ezekiel's steps and Exod 20:26 ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Exodus+20%3A26%3B+Ezekiel+43%3A17" target="_blank" rel="noopener">출 20:26 · 겔 43:17</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Exodus+20%3A26%3B+Ezekiel+43%3A17" target="_blank" rel="noopener">Exod 20:26; Ezek 43:17</a></p></div>
+<div class="c" data-for="story" hidden><h2>제단의 기록 · Its story</h2><p>성전 봉헌 때에는 제물이 너무 많아 놋 제단이 작아서 뜰 가운데도 거룩하게 구별해 썼습니다 (왕상 8:64) ◎. 훗날 아하스 왕은 다메섹 제단을 본뜬 새 제단을 놓고 놋 제단은 북쪽으로 옮겼습니다 (왕하 16:10-15) ◎.</p><p class="en">At the dedication the bronze altar was too small for all the offerings, so the middle of the court was consecrated too (1 Kgs 8:64) ◎. Later King Ahaz set up a new altar copied from one in Damascus and moved the bronze altar to its north side (2 Kgs 16:10-15) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+8%3A64%3B+2+Kings+16%3A10-15" target="_blank" rel="noopener">왕상 8:64 · 왕하 16:10-15</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+8%3A64%3B+2+Kings+16%3A10-15" target="_blank" rel="noopener">1 Kgs 8:64; 2 Kgs 16:10-15</a></p></div>
+<div class="c" data-for="offering" hidden><h2>번제 · The burnt offering</h2><p><b>소떼:</b> 흠 없는 수컷 (레 1:3-9) ◎<br><b>양떼:</b> 흠 없는 숫양이나 숫염소 (레 1:10-13) ◎<br><b>새:</b> 산비둘기나 집비둘기 (레 1:14-17) ◎. 가난한 사람은 새를 드릴 수 있었습니다 (레 5:7; 12:8) ◎.<br>가죽(제사장의 몫, 레 7:8)을 빼고 제물 전체를 태웠고, 제단의 불은 꺼뜨리지 않았습니다 (레 6:13) ◎.<br><b>상번제:</b> 날마다 어린 양 두 마리, 아침과 저녁에 하나씩 (출 29:38-42) ◎<br>화목제·속죄제·속건제·소제도 일부를 이 제단에서 태웠습니다 (레 2–7장) ◎.</p><p class="en"><b>From the herd:</b> a male without defect (Lev 1:3-9) ◎<br><b>From the flock:</b> a male sheep or goat without defect (Lev 1:10-13) ◎<br><b>Birds:</b> turtledoves or young pigeons (Lev 1:14-17) ◎. The poor could bring birds (Lev 5:7; 12:8) ◎.<br>The whole animal was burned, apart from the hide, which went to the priest (Lev 7:8), and the altar fire was never to go out (Lev 6:13) ◎.<br><b>The daily offering (tamid):</b> two lambs, one in the morning and one in the evening (Exod 29:38-42) ◎<br>Parts of the peace, sin, guilt and grain offerings were burned here too (Lev 2–7) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=Leviticus+1%3B+Exodus+29%3A38-42%3B+Leviticus+6%3A8-13" target="_blank" rel="noopener">레 1장 · 출 29:38-42</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=Leviticus+1%3B+Exodus+29%3A38-42%3B+Leviticus+6%3A8-13" target="_blank" rel="noopener">Lev 1; Exod 29:38-42</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='-3.2m 2.4m 0.6m';
+    m.cameraOrbit='-38deg 70deg '+(a<1?Math.min(62,Math.max(38,25/a)):42).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+<style id="panelcss">
+@media (min-width:900px), (min-width:600px) and (orientation:landscape){
+ body #card{position:fixed;left:auto;right:0;top:0;bottom:0;width:360px;max-width:360px;max-height:none;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;overflow:auto;z-index:5;padding:16px 44px 24px 18px}
+ body.cardopen model-viewer{width:calc(100% - 360px)}
+ body.cardopen header{right:360px} body.cardopen nav{right:372px} body.cardopen .note{max-width:calc(100% - 610px)}
+}
+@media (max-width:599px), (max-width:899px) and (orientation:portrait){
+ body #card{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:46vh;height:46svh;max-height:none;box-sizing:border-box;border-radius:14px 14px 0 0;border-width:1px 0 0;overflow:auto;z-index:5}
+ body #card[hidden]{display:none}
+ body.cardopen model-viewer{display:block;margin-top:58px;height:calc(54vh - 58px);height:calc(54svh - 58px);min-height:0}
+ body.cardopen{background:radial-gradient(ellipse at 50% 27%,#6a5844 0%,#2a2119 40%,#1d1712 70%)}
+ body.cardopen model-viewer{background:transparent}
+ body.cardopen header p, body.cardopen .note, body.cardopen #dims, body.cardopen nav button:not(#open){display:none!important}
+ body.cardopen nav{bottom:calc(46svh + 8px);z-index:6}
+}
+</style>
+<script id="paneljs">
+(()=>{const c=document.getElementById('card'),m=document.querySelector('model-viewer');if(!c||!m)return;let on=false,mine=null,k=1;
+// beside-panel layout narrows the view: step the camera back so the whole model stays in frame, and undo it on close
+const zoom=f=>{const o=m.getCameraOrbit();m.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*f).toFixed(3)+'m';return m.cameraOrbit;};
+const f=()=>{const v=!c.hidden;if(v===on)return;on=v;const w0=m.clientWidth;document.body.classList.toggle('cardopen',v);const w1=m.clientWidth;
+ if(v){mine=null;if(w1<w0&&!document.body.classList.contains('isopen')){k=1+(w0/w1-1)*.75;mine=zoom(k);}}
+ else if(mine&&m.cameraOrbit===mine){zoom(1/k);mine=null;}};
+new MutationObserver(f).observe(c,{attributes:true,attributeFilter:['hidden']});f();})();
+</script>
+</body>
+</html>
