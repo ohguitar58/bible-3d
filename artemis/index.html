@@ -58,10 +58,10 @@
 </style>
 </head>
 <body>
-<header><h1 id="title"></h1><div class="hb"><a id="cmpbtn" href="../">Compare</a><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
 <model-viewer id="mv" src="artemis.glb?v=6" camera-controls touch-action="none" interaction-prompt="none"
-  camera-orbit="115deg 57deg 430m" camera-target="0m 8m 8m" field-of-view="30deg"
+  camera-orbit="-30deg 70deg 225m" camera-target="12m 0m 53m" field-of-view="30deg"
   min-camera-orbit="auto 0deg 12m" max-camera-orbit="auto 170deg 600m" min-field-of-view="12deg" max-field-of-view="45deg"
   environment-image="sky.hdr" tone-mapping="commerce" exposure="1.2" shadow-intensity="1.1"><button type="button" id="ground"></button><div id="legend"></div><button type="button" id="fate"></button></model-viewer>
 <nav id="list"></nav>
@@ -148,9 +148,10 @@ function fill(){
   [s.src5,s.src4,s.src3,s.src2].forEach(x=>{if(!x)return;const b=a.cloneNode();b.className='more';b.href=x[1];b.textContent=x[0];a.after(' ',b);}); card.hidden=false;
 }
 function home(){
-  const r=$('mv').clientWidth/$('mv').clientHeight;
-  mv.cameraTarget='0m 8m 12m'; mv.fieldOfView='30deg';
-  mv.cameraOrbit=r<1.15?'115deg 57deg 430m':'115deg 57deg 270m';
+  // west-front three-quarter view: whole temple and altar enclosure
+  const wide=$('mv').clientWidth/$('mv').clientHeight>=1.15;
+  mv.cameraTarget=wide?'12m 0m 53m':'0m 0m 32m'; mv.fieldOfView='30deg';
+  mv.cameraOrbit=wide?'-30deg 70deg 225m':'-30deg 68deg 330m';
 }
 function show(i){
   cur=i; const s=S[i]; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); roof(!!s.roof);
@@ -185,6 +186,5 @@ function under(force){
 mv.addEventListener('camera-change',()=>under());
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
-<script>(()=>{const a=document.getElementById('cmpbtn'),f=()=>{const ko=document.documentElement.lang==='ko';a.textContent=ko?(innerWidth<600?'비교':'성전 비교'):'Compare';a.href=ko?'../?lang=ko':'../';a.title=ko?'네 성전 비교':'Compare the four temples';};new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f();})();</script>
 </body>
 </html>
