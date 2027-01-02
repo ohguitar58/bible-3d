@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jezreel in the days of Ahab</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;color:#f4efe2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#141a26}
+  h1{margin:0;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{font:inherit;cursor:pointer;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px}
+  .hb{display:flex;gap:6px;flex:none} .hb button{width:64px;height:34px;font-size:13px}
+  main{flex:1;min-height:0;position:relative}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#7f9cc2,#d9d3c2 70%,#b8a886);--min-hotspot-opacity:0;--progress-bar-color:#c9a860}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#1b2230ee;color:#ffe7a6;font:600 13px system-ui;padding:0;box-shadow:0 1px 6px #000a}
+  .dot.on{background:#e9c46a;color:#201810}
+  #specs{position:absolute;left:10px;top:10px;padding:7px 10px;border-radius:8px;background:#141a26d9;font-size:12px;line-height:1.6;pointer-events:none;white-space:pre-line}
+  #card{position:absolute;left:10px;bottom:10px;width:min(400px,calc(100% - 20px));max-height:72%;overflow:auto;box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#141a26f2;border:1px solid #c9a860}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.55} #card a{color:#9fc4ff;font-size:12px}
+  #close{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;font-size:20px}
+  #list{position:absolute;right:10px;top:10px;z-index:2;width:236px;max-height:calc(100% - 72px);overflow:auto;display:flex;flex-direction:column;gap:4px}
+  #list button{display:flex;align-items:center;gap:7px;min-height:34px;flex:none;padding:3px 8px;text-align:left;font-size:12.5px;line-height:1.25;background:#141a26e6;border-color:#c9a86088}
+  #list b{flex:none;width:16px;text-align:center;color:#ffe7a6} #list button.on{background:#e9c46a;color:#201810} #list button.on b{color:#201810}
+  main:has(#card:not([hidden])) #specs{display:none}
+  .pics figure{margin:10px 0 0} .pics img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:6px;background:#0d111a} .pics figcaption{margin-top:4px;font-size:11px;line-height:1.45;opacity:.85} .pics figcaption a{font-size:11px}
+  footer{flex:none;padding:6px 12px;font-size:11px;line-height:1.5;background:#141a26;opacity:.9;min-height:34px}
+  @media (max-width:600px){ h1{font-size:14px} .hb button{width:52px} #specs{font-size:11px} .dot{width:24px;height:24px;font-size:12px} }
+  /* phones: a scrolling page. Dragging on the model turns and tilts it; swiping on the text below scrolls. */
+  @media (max-width:600px),(max-height:500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+    body{display:block}
+    header{position:sticky;top:0;z-index:5}
+    model-viewer{display:block;height:56vh;height:56svh}
+    #list{position:static;width:auto;max-height:none;overflow:visible;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);gap:5px;margin:8px 8px 0}
+    #list button{min-height:40px;font-size:12px}
+    main:has(#card:not([hidden])) #list{grid-auto-flow:row;grid-template-columns:repeat(8,1fr);grid-template-rows:none;gap:3px}
+    main:has(#card:not([hidden])) #list button{justify-content:center;padding:0;font-size:14px}
+    main:has(#card:not([hidden])) #list span{display:none}
+    #specs{position:static;margin:8px 10px 0}
+    #card{position:relative;left:auto;bottom:auto;width:auto;max-height:none;overflow:visible;margin:8px 10px 0}
+    #card[hidden]{display:none}
+    main:has(#card:not([hidden])) model-viewer{height:46vh;height:46svh}
+    main:has(#card:not([hidden])) #specs{display:none}
+    footer{margin-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  }
+  #ground{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;white-space:nowrap;font-size:14px;font-weight:600;background:#e9c46a;color:#201810;border:2px solid #fff3cf;border-radius:22px;box-shadow:0 2px 10px #0009}
+  @media (min-width:601px){ #ground{left:auto;right:12px;transform:none} }
+  .cmp{pointer-events:none;color:#ffe7a6;background:#101622cc;border:1px solid #e9c46a;border-radius:6px;padding:1px 6px;font:700 13px system-ui;--min-hotspot-opacity:1;opacity:1}
+  #legend{position:absolute;left:6px;top:6px;z-index:2;background:#101622cc;color:#fff;border-radius:8px;padding:4px 8px;font:11.5px/16px system-ui;text-align:left}
+  #legend a{color:#9ec5ff}
+  @media (min-width:601px){ #legend{top:auto;bottom:10px} }
+  #fate{position:absolute;right:12px;bottom:64px;z-index:2;height:44px;padding:0 14px;white-space:nowrap;font:600 14px system-ui;background:#1b2230ee;color:#ffe7a6;border:2px solid #e9c46a;border-radius:22px;box-shadow:0 2px 10px #0008}
+  @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
+ .hb a{display:flex;align-items:center;justify-content:center;min-width:64px;height:34px;box-sizing:border-box;padding:0 8px;font-size:13px;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px;text-decoration:none;white-space:nowrap}
+ @media (max-width:600px){ .hb{gap:4px} .hb button{width:52px;white-space:nowrap;padding:0} .hb a{min-width:40px;padding:0 5px;font-size:12px} h1 small{letter-spacing:-.2px} h1,h1 small{white-space:normal!important} }
+  #jmap{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border:1px solid #e9c46a;border-radius:8px;color:#ffe7a6;background:#1b2230;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+  #views{position:absolute;right:10px;bottom:10px;z-index:100;display:flex;gap:6px}
+  #views button{height:40px;padding:0 12px;white-space:nowrap;font-size:13px;font-weight:600;background:#1b2230;color:#ffe7a6;border:2px solid #e9c46a;border-radius:20px;box-shadow:0 2px 10px #0008}
+  #list{max-height:calc(100% - 70px)}
+  @media (min-width:601px){ #card{bottom:46px} }
+  @media (max-width:600px),(max-height:500px){ #views{left:6px;right:6px;bottom:8px;justify-content:space-between} #views button{flex:1;height:36px;padding:0 4px;font-size:12px}
+    #list{grid-template-rows:repeat(4,auto)} main:has(#card:not([hidden])) #list{grid-template-columns:repeat(7,1fr)} #legend{display:none} }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="hb"><a id="jmap" href="https://ohguitar58.github.io/jezreel-map/" target="_blank" rel="noopener"></a><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<main>
+<model-viewer id="mv" src="jezreel.glb?v=1" camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="140deg 57deg 620m" camera-target="60m 100m 30m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 10m" max-camera-orbit="auto 95deg 1400m" min-field-of-view="12deg" max-field-of-view="45deg"
+  environment-image="sky.hdr" tone-mapping="commerce" exposure="1.1" shadow-intensity="0"><div id="views"><button type="button" id="tower"></button><button type="button" id="gate"></button><button type="button" id="vine"></button></div></model-viewer>
+<nav id="list"></nav>
+<div id="specs"></div>
+<div id="card" hidden><button type="button" id="close" aria-label="Close">×</button><h2></h2><p></p><p><a target="_blank" rel="noopener"></a></p></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const D={"L": 105.89721764335621, "pts": ["144.5 121.9 78.5", "20.5 115.9 85.5", "142.5 111.9 27", "102.0 116.9 -11", "210.0 82.4 -45", "254 79.7 -18", "20.5 106.2 140"], "ptv": [{"o": "43.0deg 67.3deg 111.2m", "t": "144.5m 112.9m 78.5m"}, {"o": "14.3deg 77.1deg 58.2m", "t": "20.5m 110.9m 78.5m"}, {"o": "38.0deg 34.4deg 92.1m", "t": "142.5m 103.9m 33.0m"}, {"o": "12.3deg 72.3deg 59.1m", "t": "102.0m 111.9m -12.0m"}, {"o": "40.3deg 60.0deg 169.6m", "t": "212.0m 81.1m -28.0m"}, {"o": "44.5deg 70.1deg 91.0m", "t": "250.0m 77.8m -16.0m"}, {"o": "6.8deg 65.3deg 138.6m", "t": "30.5m 102.9m 120.0m"}], "views": {"tower": {"o": "-48.1deg 68.0deg 155.9m", "t": "254.0m 69.9m -18.0m"}, "gate": {"o": "1.6deg 92.3deg 69.6m", "t": "20.5m 110.9m 78.5m"}, "vine": {"o": "75.1deg 67.9deg 159.7m", "t": "175.0m 93.9m -30.0m"}}, "cmp": {"N": "0 87.8 -150", "S": "5 102.3 200", "E": "330 72.6 50", "W": "-230 105.0 0"}, "home": {"o": "34.0deg 57.7deg 570.9m", "t": "60.0m 100.9m 30.0m"}};
+const S=[{"p": "144.5 121.9 78.5", "v": {"o": "43.0deg 67.3deg 111.2m", "t": "144.5m 112.9m 78.5m"}, "en": ["The tower and the lookout", "A lookout on the tower in Jezreel saw Jehu coming and called out (2 Kings 9:17). The footings of the southeast corner tower were excavated ◎, and brick remains show the upper part was mud brick ○. Its height, windows and battlements are our reconstruction △. The Bible does not say which tower it was △."], "ko": ["망대와 파수꾼", "이스르엘 망대의 파수꾼이 예후 일행이 오는 것을 보고 알렸습니다 (왕하 9:17). 남동쪽 모서리 망대의 기초가 발굴되었고 ◎, 벽돌 흔적으로 보아 윗부분은 흙벽돌이었습니다 ○. 높이와 창, 성가퀴는 복원 추정입니다 △. 어느 망대였는지는 성경에 없습니다 △."], "src": ["2 Kings 9:17-20", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A17-20&version=NIV"], "kosrc": ["왕하 9:17-20", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A17-20&version=KLB"]}, {"p": "20.5 115.9 85.5", "v": {"o": "14.3deg 77.1deg 58.2m", "t": "20.5m 110.9m 78.5m"}, "en": ["The gate", "The main gate was on the south side ◎, with six or possibly four chambers ○ (six are shown). Jehu came in through the gate as Jezebel called down to him (2 Kings 9:31). The upper rooms, towers and doors are our reconstruction △."], "ko": ["성문", "정문은 남쪽에 있었고 ◎, 방이 6개 또는 4개였습니다 ○ (여기서는 6개). 예후가 문으로 들어올 때 이세벨이 내려다보며 소리쳤습니다 (왕하 9:31). 윗방과 문루, 문짝은 복원 추정입니다 △."], "src": ["2 Kings 9:30-31", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A30-31&version=NIV"], "kosrc": ["왕하 9:30-31", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A30-31&version=KLB"]}, {"p": "142.5 111.9 27", "v": {"o": "38.0deg 34.4deg 92.1m", "t": "142.5m 103.9m 33.0m"}, "en": ["Wall and dry moat", "A casemate wall (two walls tied by cross walls) enclosed about 289 × 157 m ◎. On three sides a dry moat, 8-12 m wide and about 6 m deep, was cut into the bedrock ◎. Today later debris fills it, and diggers reached the bottom in only one spot ◎. No stakes or other obstacles have been reported, so we show a bare trench △. The excavators estimate that about 26,800 m³ of rock was cut out ○. Chips and gravel, largely from that digging, topped the sloping rampart between the moat and the wall ◎. Of the wall, only stone footings with cut-stone piers remain ◎; the brick upper part ○ and its 6 m height △ are reconstructed. One stretch is left unroofed to show the rooms inside."], "ko": ["성벽과 마른 해자", "약 289 × 157 m의 성채를 이중 성벽(두 벽을 칸막이벽으로 연결)이 둘렀습니다 ◎. 세 면에는 폭 8-12 m, 깊이 약 6 m의 마른 해자를 암반을 파서 만들었습니다 ◎. 지금은 후대의 흙과 돌로 메워져 있고, 바닥까지 판 곳은 한 지점뿐입니다 ◎. 말뚝 같은 장애물은 보고된 것이 없어 빈 도랑으로 두었습니다 △. 발굴자들은 암석 약 26,800 m³를 파냈다고 추산합니다 ○. 주로 여기서 나온 돌 부스러기와 자갈이 해자와 성벽 사이 경사 둔덕의 윗층이 되었습니다 ◎. 성벽은 다듬은 돌기둥이 섞인 돌 기초만 남았고 ◎, 벽돌 윗부분 ○과 높이 6 m △는 복원입니다. 한 구간은 속의 방이 보이도록 지붕을 열었습니다."], "src": ["Excavation summary (BAS Library)", "https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jezreel-yizreel-tel/"], "kosrc": ["발굴 요약 (BAS Library, 영어)", "https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jezreel-yizreel-tel/"]}, {"p": "102.0 116.9 -11", "v": {"o": "12.3deg 72.3deg 59.1m", "t": "102.0m 111.9m -12.0m"}, "en": ["The palace and the window", "Jezebel painted her eyes, arranged her hair and looked out of a window; she was thrown down from it (2 Kings 9:30-33). No palace building has been found at Jezreel, so everything here is our reconstruction △. Cut stone and palm-shaped capitals follow finds at Israelite royal cities such as Samaria and Megiddo ○. The small window columns follow a balustrade from Ramat Rahel, a later Judean palace ○."], "ko": ["왕궁과 창", "이세벨은 눈화장을 하고 머리를 손질한 뒤 창에서 내려다보다가 던져졌습니다 (왕하 9:30-33). 이스르엘에서는 왕궁 건물이 발견되지 않아 이 모습은 모두 우리의 복원입니다 △. 다듬은 돌과 종려 모양 기둥머리는 사마리아·므깃도 같은 왕성의 발굴을 따랐고 ○, 창의 작은 기둥 난간은 후대 유다 왕궁인 라맛 라헬의 난간을 참고했습니다 ○."], "src": ["2 Kings 9:30-33", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A30-33&version=NIV"], "kosrc": ["왕하 9:30-33", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A30-33&version=KLB"]}, {"p": "210.0 82.4 -45", "v": {"o": "40.3deg 60.0deg 169.6m", "t": "212.0m 81.1m -28.0m"}, "en": ["Naboth's vineyard", "Naboth's vineyard was close to Ahab's palace. Ahab wanted it for a vegetable garden, Naboth would not give up his fathers' inheritance, and Jezebel had him killed (1 Kings 21). Its exact spot is unknown; we place it beside the palace side of the wall △."], "ko": ["나봇의 포도원", "나봇의 포도원은 아합의 궁전 가까이에 있었습니다. 아합은 채소밭으로 삼으려 했고, 나봇은 조상의 유산을 내놓지 않았으며, 이세벨이 그를 죽게 했습니다 (왕상 21장). 정확한 자리는 알 수 없어 왕궁 쪽 성벽 옆에 두었습니다 △."], "src": ["1 Kings 21:1-19", "https://www.biblegateway.com/passage/?search=1+Kings+21%3A1-19&version=NIV"], "kosrc": ["왕상 21:1-19", "https://www.biblegateway.com/passage/?search=1+Kings+21%3A1-19&version=KLB"]}, {"p": "254 79.7 -18", "v": {"o": "44.5deg 70.1deg 91.0m", "t": "250.0m 77.8m -16.0m"}, "en": ["Where Joram met Jehu", "Joram and Ahaziah rode out and met Jehu at the plot that had belonged to Naboth. Joram was shot as he fled, and his body was thrown onto that ground (2 Kings 9:21-26). The place of the meeting on this road is our setting △."], "ko": ["요람과 예후가 만난 곳", "요람과 아하시야가 나가 예후를 만난 곳은 나봇의 밭이었습니다. 요람은 달아나다 화살에 맞았고 그 시체는 그 밭에 던져졌습니다 (왕하 9:21-26). 이 길 위의 자리는 우리의 설정입니다 △."], "src": ["2 Kings 9:21-26", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A21-26&version=NIV"], "kosrc": ["왕하 9:21-26", "https://www.biblegateway.com/passage/?search=2+Kings+9%3A21-26&version=KLB"]}, {"p": "20.5 106.2 140", "v": {"o": "6.8deg 65.3deg 138.6m", "t": "30.5m 102.9m 120.0m"}, "en": ["The road to Jezreel", "After the rain came on Carmel, Ahab rode to Jezreel and Elijah ran ahead of him all the way (1 Kings 18:45-46). The course of the road here is our setting △."], "ko": ["이스르엘로 가는 길", "갈멜산에 비가 쏟아진 뒤 아합은 마차로 이스르엘에 갔고, 엘리야는 그 앞에서 줄곧 달려갔습니다 (왕상 18:45-46). 길의 위치는 우리의 설정입니다 △."], "src": ["1 Kings 18:45-46", "https://www.biblegateway.com/passage/?search=1+Kings+18%3A45-46&version=NIV"], "kosrc": ["왕상 18:45-46", "https://www.biblegateway.com/passage/?search=1+Kings+18%3A45-46&version=KLB"]}];
+const UI={"en": {"title": "Jezreel in the days of Ahab", "other": "한국어", "reset": "Reset", "jmap": "Jehu's map ↗", "tower": "From the tower", "gate": "At the gate", "vine": "From the vineyard", "specs": "Enclosure  about 289 × 157 m\nHeights  our estimate\nPerson  1.70 m", "foot": "◎ excavated  ○ inferred from digs and parallels  △ our reconstruction · Royal stronghold of Omri's house, 9th century BC (excavations 1990-96) · Terrain: modern elevation data; compass bearing approximate"}, "ko": {"title": "아합 시대의 이스르엘", "other": "EN", "reset": "처음", "jmap": "예후 지도 ↗", "tower": "망대에서", "gate": "성문 앞", "vine": "포도원에서", "specs": "성채  약 289 × 157 m\n높이  추정\n사람  170 cm", "foot": "◎ 발굴 확인  ○ 발굴·유사 사례 추정  △ 우리 복원 · 오므리 왕조의 왕성, 주전 9세기 (1990-96년 발굴) · 지형: 오늘날 고도 자료, 방위는 대략"}};
+const $=id=>document.getElementById(id), mv=$('mv'), card=$('card');
+let lang=new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en', cur=-1;
+for(const k in D.cmp){const e=document.createElement('div');e.className='cmp';e.id='cmp'+k;e.slot='hotspot-c'+k;e.dataset.position=D.cmp[k];mv.appendChild(e);}
+const dots=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.slot='hotspot-'+i;b.dataset.position=s.p;b.textContent=i+1;b.onclick=()=>show(i);mv.appendChild(b);return b;});
+const items=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.onclick=()=>show(i);$('list').appendChild(b);return b;});
+function fill(){
+  const u=UI[lang]; document.documentElement.lang=lang; document.title=u.title;
+  for(const k of ['title','jmap','reset','tower','gate','vine','specs','foot']) $(k).textContent=u[k]; $('lang').textContent=u.other;
+  const n=lang==='ko'?{N:'북',E:'동',S:'남',W:'서'}:{N:'N',E:'E',S:'S',W:'W'}; for(const k in n) $('cmp'+k).textContent=n[k];
+  dots.forEach((d,i)=>d.setAttribute('aria-label',S[i][lang][0]));
+  items.forEach((b,i)=>{b.querySelector('span').textContent=S[i][lang][0];b.setAttribute('aria-label',(i+1)+'. '+S[i][lang][0]);b.classList.toggle('on',i===cur);});
+  if(cur<0){card.hidden=true;return;}
+  const s=S[cur], src=(lang==='ko'&&s.kosrc)||s.src, a=card.querySelector('a');
+  card.querySelector('h2').textContent=(cur+1)+'. '+s[lang][0]; card.querySelector('p').textContent=s[lang][1];
+  a.href=src[1]; a.textContent=(lang==='ko'?'본문: ':'Read: ')+src[0]; card.hidden=false;
+}
+const wide=()=>mv.clientWidth/mv.clientHeight>=1.15;
+function go(v,zoomOut){
+  const o=v.o.split(' '); if(zoomOut&&!wide()) o[2]=(parseFloat(o[2])*1.45).toFixed(0)+'m';
+  mv.cameraTarget=v.t; mv.cameraOrbit=o.join(' '); mv.fieldOfView='30deg';
+}
+function home(){go(D.home,true);}
+function close(){cur=-1;dots.forEach(d=>d.classList.remove('on'));fill();}
+function show(i){
+  cur=i; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); go(S[i].v,true); fill();
+  card.scrollTop=0; if(matchMedia('(max-width:600px),(max-height:500px)').matches) scrollTo({top:0,behavior:'smooth'});
+}
+$('close').onclick=close;
+for(const k of ['tower','gate','vine']) $(k).onclick=()=>{close();go(D.views[k],false);};
+$('reset').onclick=()=>{close();home();};
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';history.replaceState(null,'',lang==='ko'?'?lang=ko':location.pathname);fill();};
+fill(); customElements.whenDefined('model-viewer').then(home);
+</script>
+</body>
+</html>
