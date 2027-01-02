@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔로몬 성전 놋바다 3D (왕상 7:23-26) · The Bronze Sea</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#1d1712;color:#f3e9d2;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#6a5844 0%,#2a2119 55%,#140f0b 100%);--progress-bar-color:#e9c46a;--min-hotspot-opacity:0}
+  header{position:fixed;left:0;right:0;top:0;padding:12px 16px;pointer-events:none;text-shadow:0 1px 4px #000}
+  h1{margin:0;font-size:18px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  nav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+  nav button{padding:10px 14px;border:1px solid #b99a55;border-radius:8px;background:#2a2119cc;color:#f3e9d2;font-size:14px}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff3cf;background:#2a2119e6;color:#ffe7a6;font:600 13px system-ui;padding:0;cursor:pointer;box-shadow:0 1px 6px #000a}
+  .dot:not([data-visible]){opacity:0;pointer-events:none}
+  .dot.on{background:#e9c46a;color:#201810}
+  .tag{pointer-events:none;white-space:nowrap;text-align:center;font-size:12px;line-height:1.35;padding:4px 8px;border-radius:6px;background:#17110ddd;border:1px solid #b99a5588;color:#f3e9d2}
+  .end{width:5px;height:5px;border-radius:50%;background:#ffe7a6;pointer-events:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #lines line{stroke:#ffe7a6;stroke-width:1.5;stroke-dasharray:5 4}
+  .nolabels .dot,.nolabels .tag,.nolabels .end,.nolabels #lines{display:none}
+  .short,#dims{display:none}
+  @media (max-width:600px){
+    .full{display:none} .short{display:inline} .dot{width:24px;height:24px;font-size:12px}
+    #dims{display:block;position:fixed;left:16px;right:16px;top:128px;padding:8px 10px;border-radius:8px;background:#17110dcc;border:1px solid #b99a5566;font-size:12px;line-height:1.6;pointer-events:none}
+    .nolabels~#dims{display:none}
+  }
+  #card{position:fixed;left:12px;bottom:66px;width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:12px 40px 12px 14px;border-radius:10px;background:#17110df2;border:1px solid #b99a55}
+  #card h2{margin:0 0 6px;font-size:15px;color:#ffe7a6} #card p{margin:4px 0 0;font-size:13px;line-height:1.5} #card .en{opacity:.75}
+  #close{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:#f3e9d2;font-size:20px}
+  .note{position:fixed;left:12px;bottom:14px;font-size:11px;opacity:.65;max-width:calc(100% - 250px);pointer-events:none}
+  #card{max-height:46vh;max-height:46svh;overflow:auto} #card .src{font-size:12px} #card a{color:#9fc4ff}
+  @media (max-width:600px){ h1{font-size:15px} header p{font-size:12px} #dims{top:auto!important;bottom:104px} .note{bottom:62px;max-width:calc(100% - 24px)} #card{bottom:66px;z-index:2} }
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="sea.glb?v=1" alt="열두 놋 소가 받친 솔로몬 성전의 놋바다, 옆에 키 170cm 사람"
+  camera-controls touch-action="none" interaction-prompt="none"
+  camera-orbit="-32deg 72deg 24m" camera-target="0m 2m 0m" field-of-view="30deg"
+  min-camera-orbit="auto 0deg 1.2m" max-camera-orbit="auto 180deg 110m" min-field-of-view="10deg" max-field-of-view="40deg"
+  environment-image="neutral" tone-mapping="commerce" exposure="0.95" shadow-intensity="1.2" shadow-softness="0.8">
+  <button class="dot" slot="hotspot-size" data-position="0.000 2.730 2.468" data-normal="0 0 1" data-visibility-attribute="visible" data-card="size" aria-label="놋바다 · The Sea">1</button>
+  <button class="dot" slot="hotspot-brim" data-position="-1.859 4.069 1.859" data-normal="-.7 0 .7" data-visibility-attribute="visible" data-card="brim" aria-label="백합 테두리 · Lily brim">2</button>
+  <button class="dot" slot="hotspot-gourds" data-position="1.260 3.491 2.131" data-normal="0.5 0 .86" data-visibility-attribute="visible" data-card="gourds" aria-label="박 장식 · Gourds">3</button>
+  <button class="dot" slot="hotspot-oxen" data-position="-0.866 1.208 3.413" data-normal="0 0 1" data-visibility-attribute="visible" data-card="oxen" aria-label="열두 소 · Twelve oxen">4</button>
+  <button class="dot" slot="hotspot-water" data-position="0.000 3.859 0.000" data-normal="0 1 0" data-visibility-attribute="visible" data-card="water" aria-label="담는 양 · Capacity">5</button>
+  <button class="dot" slot="hotspot-story" data-position="-2.468 2.310 -0.315" data-normal="-1 0 0" data-visibility-attribute="visible" data-card="story" aria-label="놋바다의 기록 · Its story">6</button>
+  <div class="end" slot="hotspot-wid-a" data-position="-2.625 4.463 0.000"></div><div class="end" slot="hotspot-wid-b" data-position="2.625 4.463 0.000"></div>
+  <div class="tag" id="tag-wid" slot="hotspot-wid-m" data-position="0.0000 4.4630 0.0000"><span class="full">지름 10규빗 cubits<br>5.25 m · 17′3″</span><span class="short">5.25 m</span></div>
+  <div class="end" slot="hotspot-hei-a" data-position="-3.990 1.470 -1.575"></div><div class="end" slot="hotspot-hei-b" data-position="-3.990 4.095 -1.575"></div>
+  <div class="tag" id="tag-hei" slot="hotspot-hei-m" data-position="-3.9900 2.7825 -1.5750"><span class="full">놋바다 높이 Sea · 5규빗 cubits<br>2.6 m · 8′7″</span><span class="short">높이 2.6 m</span></div>
+  <div class="tag man" slot="hotspot-man" data-position="-4.410 2.310 3.465">사람 Adult man<br>170 cm · 5′7″</div>
+  <svg id="lines" xmlns="http://www.w3.org/2000/svg"><line id="line-len"/><line id="line-wid"/><line id="line-hei"/></svg>
+</model-viewer>
+<header>
+  <h1>놋바다 (왕상 7:23-26) · The Bronze Sea</h1>
+  <p style="color:#ffe7a6;opacity:1;font-weight:600">솔로몬 성전의 기구입니다<br>Furnishings of Solomon's temple</p>
+  <p>끌어서 돌리기 · 휠/두 손가락으로 확대 · 번호를 누르면 설명<br>Drag to rotate · pinch to zoom · tap a number</p>
+</header>
+<div id="dims">지름 10 · 높이 5 · 둘레 30규빗 ◎<br>5.25 m across, 2.6 m deep · 전체 Overall 약 4.1 m △</div>
+<div class="note">◎ 성경 · ○ 해석 · △ 추정 | 1규빗 ≈ 52.5 cm (추정)<br>◎ Bible · ○ interpretation · △ our estimate | 1 cubit ≈ 52.5 cm</div>
+<div id="card" hidden><button type="button" id="close" aria-label="닫기">×</button>
+<div class="c" data-for="size" hidden><h2>놋바다 · The Sea</h2><p>놋을 부어 만든 거대한 물통입니다. 지름 10규빗, 높이 5규빗, 둘레는 30규빗 줄로 잰다고 했습니다 (왕상 7:23) ◎. 지름 10이면 둘레는 약 31.4이므로 30은 어림수이거나 테두리 안쪽을 잰 것으로 봅니다 ○. 두께는 한 손 너비, 약 7.5~9 cm였습니다 (왕상 7:26) ◎. 옆면의 곡선은 추정입니다 △.</p><p class="en">A huge basin of cast bronze: 10 cubits across, 5 high, and a line of 30 cubits went round it (1 Kgs 7:23) ◎. A 10-cubit circle measures about 31.4, so 30 is either a round number or measured inside the flared rim ○. It was a handbreadth thick, about 7.5 to 9 cm (1 Kgs 7:26) ◎. The curve of the sides is our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A23-26" target="_blank" rel="noopener">왕상 7:23, 26</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A23-26" target="_blank" rel="noopener">1 Kgs 7:23, 26</a></p></div>
+<div class="c" data-for="brim" hidden><h2>백합 테두리 · The lily brim</h2><p>테두리는 잔의 가장자리처럼, 백합꽃처럼 만들었습니다 (왕상 7:26; 대하 4:5) ◎. 꽃잎의 수와 모양은 추정입니다 △.</p><p class="en">The rim was like the rim of a cup, like a lily blossom (1 Kgs 7:26; 2 Chr 4:5) ◎. The number and shape of the petals are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A26%3B+2+Chronicles+4%3A5" target="_blank" rel="noopener">왕상 7:26</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A26%3B+2+Chronicles+4%3A5" target="_blank" rel="noopener">1 Kgs 7:26; 2 Chr 4:5</a></p></div>
+<div class="c" data-for="gourds" hidden><h2>두 줄의 장식 · The gourds</h2><p>테두리 아래에는 박 모양 장식이 두 줄로, 1규빗에 열 개씩 둘려 있었고 바다와 한 덩어리로 부어 만들었습니다 (왕상 7:24) ◎. 역대하는 같은 자리를 소 모양이라고 적었습니다 (대하 4:3) ◎. 여기서는 열왕기의 박을 따랐습니다 ○.</p><p class="en">Two rows of gourds ran below the rim, ten to a cubit, cast in one piece with the Sea (1 Kgs 7:24) ◎. Chronicles calls the figures in the same place bulls (2 Chr 4:3) ◎. We follow the gourds of Kings ○.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A24%3B+2+Chronicles+4%3A3" target="_blank" rel="noopener">왕상 7:24 · 대하 4:3</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A24%3B+2+Chronicles+4%3A3" target="_blank" rel="noopener">1 Kgs 7:24; 2 Chr 4:3</a></p></div>
+<div class="c" data-for="oxen" hidden><h2>열두 소 · The twelve oxen</h2><p>바다는 놋 소 열두 마리 위에 놓였습니다. 셋은 북, 셋은 서, 셋은 남, 셋은 동을 향했고 엉덩이는 모두 안쪽이었습니다 (왕상 7:25) ◎. 소의 크기와 모습은 본문에 없어 추정입니다 △.</p><p class="en">The Sea rested on twelve bronze bulls: three facing north, three west, three south and three east, their hindquarters toward the centre (1 Kgs 7:25) ◎. Their size and form are not described and are our estimate △.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A25%3B+1+Kings+7%3A44" target="_blank" rel="noopener">왕상 7:25, 44</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A25%3B+1+Kings+7%3A44" target="_blank" rel="noopener">1 Kgs 7:25, 44</a></p></div>
+<div class="c" data-for="water" hidden><h2>담는 양 · Capacity</h2><p>열왕기는 2000밧 (약 44,000리터), 역대하는 3000밧을 담는다고 적었습니다 (왕상 7:26; 대하 4:5) ◎. 차이의 이유는 본문이 말하지 않습니다. 제사장들이 씻는 물이었습니다 (대하 4:6) ◎.</p><p class="en">Kings says it held 2,000 baths (about 44,000 litres), Chronicles 3,000 (1 Kgs 7:26; 2 Chr 4:5) ◎. The text does not explain the difference. It was the water for the priests to wash in (2 Chr 4:6) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A26%3B+2+Chronicles+4%3A5-6" target="_blank" rel="noopener">왕상 7:26 · 대하 4:5-6</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A26%3B+2+Chronicles+4%3A5-6" target="_blank" rel="noopener">1 Kgs 7:26; 2 Chr 4:5-6</a></p></div>
+<div class="c" data-for="story" hidden><h2>놋바다의 기록 · Its story</h2><p>성전 남동쪽에 두었습니다 (왕상 7:39) ◎. 아하스 왕은 바다를 놋 소에서 내려 돌 받침 위에 놓았고 (왕하 16:17) ◎, 바벨론은 성전을 헐 때 바다를 깨뜨려 놋을 가져갔습니다 (왕하 25:13-16) ◎.</p><p class="en">It stood at the south-east corner of the house (1 Kgs 7:39) ◎. King Ahaz took it down from the bronze bulls and set it on a stone base (2 Kgs 16:17) ◎, and the Babylonians broke it up and carried the bronze away (2 Kgs 25:13-16) ◎.</p><p class="src"><a href="https://www.biblegateway.com/passage/?version=KLB&search=1+Kings+7%3A39%3B+2+Kings+16%3A17%3B+2+Kings+25%3A13-16" target="_blank" rel="noopener">왕상 7:39 · 왕하 25:13-16</a> · <a href="https://www.biblegateway.com/passage/?version=NIV&search=1+Kings+7%3A39%3B+2+Kings+16%3A17%3B+2+Kings+25%3A13-16" target="_blank" rel="noopener">1 Kgs 7:39; 2 Kgs 16:17; 25:13-16</a></p></div>
+</div>
+<nav><button type="button" id="labels" aria-pressed="true">설명 끄기</button><button type="button" id="reset">처음 화면</button></nav>
+<script>
+  const m=document.getElementById('mv'), card=document.getElementById('card');
+  const dots=[...m.querySelectorAll('.dot')];
+  // 세로 화면(휴대폰)에서는 사람과 채까지 다 보이도록 카메라를 더 뒤로 둔다
+  const home=()=>{
+    const a=innerWidth/innerHeight;
+    m.cameraTarget='0m 2m 0m';
+    m.cameraOrbit='-32deg 72deg '+(a<1?Math.min(40,Math.max(24,14/a)):24).toFixed(2)+'m';
+    m.fieldOfView='30deg';
+  };
+  const draw=()=>{
+    document.getElementById('lines').style.visibility=m.getCameraOrbit().phi>Math.PI/2?'hidden':'';
+    for(const k of ['len','wid','hei']){
+      const a=m.queryHotspot('hotspot-'+k+'-a'), b=m.queryHotspot('hotspot-'+k+'-b'), l=document.getElementById('line-'+k);
+      if(!a||!b)continue;
+      l.setAttribute('x1',a.canvasPosition.x); l.setAttribute('y1',a.canvasPosition.y);
+      l.setAttribute('x2',b.canvasPosition.x); l.setAttribute('y2',b.canvasPosition.y);
+    }
+  };
+  const loop=()=>{draw(); requestAnimationFrame(loop)};
+  const show=id=>{
+    card.hidden=!id;
+    card.querySelectorAll('.c').forEach(c=>c.hidden=c.dataset.for!==id);
+    dots.forEach(d=>d.classList.toggle('on',d.dataset.card===id));
+    document.querySelector('.note').style.visibility=id&&innerWidth<600?'hidden':'';
+  };
+  dots.forEach(d=>d.addEventListener('click',()=>show(d.classList.contains('on')?null:d.dataset.card)));
+  document.getElementById('close').addEventListener('click',()=>show(null));
+  document.getElementById('labels').addEventListener('click',e=>{
+    const off=m.classList.toggle('nolabels'); show(null);
+    e.target.textContent=off?'설명 보기':'설명 끄기'; e.target.setAttribute('aria-pressed',String(!off));
+  });
+  document.getElementById('reset').addEventListener('click',()=>{show(null); home();});
+  home(); m.addEventListener('load',()=>{home(); m.jumpCameraToGoal(); loop();},{once:true});
+</script>
+<style id="panelcss">
+@media (min-width:900px), (min-width:600px) and (orientation:landscape){
+ body #card{position:fixed;left:auto;right:0;top:0;bottom:0;width:360px;max-width:360px;max-height:none;box-sizing:border-box;border-radius:0;border-width:0 0 0 1px;overflow:auto;z-index:5;padding:16px 44px 24px 18px}
+ body.cardopen model-viewer{width:calc(100% - 360px)}
+ body.cardopen header{right:360px} body.cardopen nav{right:372px} body.cardopen .note{max-width:calc(100% - 610px)}
+}
+@media (max-width:599px), (max-width:899px) and (orientation:portrait){
+ body #card{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:46vh;height:46svh;max-height:none;box-sizing:border-box;border-radius:14px 14px 0 0;border-width:1px 0 0;overflow:auto;z-index:5}
+ body #card[hidden]{display:none}
+ body.cardopen model-viewer{display:block;margin-top:58px;height:calc(54vh - 58px);height:calc(54svh - 58px);min-height:0}
+ body.cardopen{background:radial-gradient(ellipse at 50% 27%,#6a5844 0%,#2a2119 40%,#1d1712 70%)}
+ body.cardopen model-viewer{background:transparent}
+ body.cardopen header p, body.cardopen .note, body.cardopen #dims, body.cardopen nav button:not(#open){display:none!important}
+ body.cardopen nav{bottom:calc(46svh + 8px);z-index:6}
+}
+</style>
+<script id="paneljs">
+(()=>{const c=document.getElementById('card'),m=document.querySelector('model-viewer');if(!c||!m)return;let on=false,mine=null,k=1;
+// beside-panel layout narrows the view: step the camera back so the whole model stays in frame, and undo it on close
+const zoom=f=>{const o=m.getCameraOrbit();m.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*f).toFixed(3)+'m';return m.cameraOrbit;};
+const f=()=>{const v=!c.hidden;if(v===on)return;on=v;const w0=m.clientWidth;document.body.classList.toggle('cardopen',v);const w1=m.clientWidth;
+ if(v){mine=null;if(w1<w0&&!document.body.classList.contains('isopen')){k=1+(w0/w1-1)*.75;mine=zoom(k);}}
+ else if(mine&&m.cameraOrbit===mine){zoom(1/k);mine=null;}};
+new MutationObserver(f).observe(c,{attributes:true,attributeFilter:['hidden']});f();})();
+</script>
+</body>
+</html>
