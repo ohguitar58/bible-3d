@@ -55,10 +55,12 @@
   @media (max-width:600px){ #ground{left:6px;right:auto;transform:none;padding:0 10px;font-size:12px} #fate{right:6px;bottom:12px;padding:0 9px;font-size:12px} html[lang=en] #fate{bottom:62px} }
   #mv.near .cmp{display:none!important}
   model-viewer.stood .dot,model-viewer.stood .cmp{display:none}
+ .hb a{display:flex;align-items:center;justify-content:center;min-width:64px;height:34px;box-sizing:border-box;padding:0 8px;font-size:13px;color:#f4efe2;background:#222a3a;border:1px solid #c9a860;border-radius:8px;text-decoration:none;white-space:nowrap}
+ @media (max-width:600px){ .hb{gap:4px} .hb button{width:52px;white-space:nowrap;padding:0} .hb a{min-width:40px;padding:0 5px;font-size:12px} h1 small{letter-spacing:-.2px} }
 </style>
 </head>
 <body>
-<header><h1 id="title"></h1><div class="hb"><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
+<header><h1 id="title"></h1><div class="hb"><a id="cmpbtn" href="../">Compare</a><button type="button" id="lang"></button><button type="button" id="reset"></button></div></header>
 <main>
 <model-viewer id="mv" src="temple.glb?v=11" camera-controls touch-action="none" interaction-prompt="none"
   camera-orbit="-65deg 57deg 1200m" camera-target="-16m 8m 5m" field-of-view="30deg"
@@ -196,5 +198,6 @@ function under(force){
 mv.addEventListener('camera-change',()=>under());
 fill(); customElements.whenDefined('model-viewer').then(home);
 </script>
+<script>(()=>{const a=document.getElementById('cmpbtn'),f=()=>{const ko=document.documentElement.lang==='ko';a.textContent=ko?(innerWidth<600?'비교':'성전 비교'):'Compare';a.href=ko?'../?lang=ko':'../';a.title=ko?'네 성전 비교':'Compare the four temples';};new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f();})();</script>
 </body>
 </html>
